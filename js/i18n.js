@@ -1255,3 +1255,13 @@ Object.assign(I18N.ru, {
 
 // FAQ page (English only for now; other languages fall back to it).
 (function () { I18N.en.faq = "FAQ"; })();
+
+// Version picker countdown and the citation link option (English only for now;
+// other languages fall back to it until the translation pass).
+(function () {
+  Object.assign(I18N.en, {
+    lockedIn: "public domain in {time}",
+    lockedLiving: "protected while the translator lives",
+    citeIncludeLink: "Add the Mouseion link and date of access",
+  });
+})();

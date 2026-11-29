@@ -234,7 +234,9 @@
           "id": "medieval"
         }
       ],
-      "note": "The first printed edition of Homer, containing both the Iliad and the Odyssey."
+      "note": "The first printed edition of Homer, containing both the Iliad and the Odyssey.",
+      "edition": "editio princeps",
+      "publisher": "Florence: Bernardo and Neri Nerli"
     },
     {
       "id": "wolf",
@@ -258,7 +260,8 @@
           "approx": true
         }
       ],
-      "note": "Wolf's edition of the Homeric poems, following his Prolegomena ad Homerum (1795)."
+      "note": "Wolf's edition of the Homeric poems, following his Prolegomena ad Homerum (1795).",
+      "publisher": "Leipzig: Göschen"
     },
     {
       "id": "murray",
@@ -333,7 +336,9 @@
         "wikisource": [
           "https://en.wikisource.org/wiki/Odyssey_(Pope)"
         ]
-      }
+      },
+      "edition": "with William Broome and Elijah Fenton, 5 vols.",
+      "publisher": "London: Bernard Lintot"
     },
     {
       "id": "voss",
@@ -358,7 +363,9 @@
           "edition": "Hamburg 1781",
           "scan": "https://www.deutschestextarchiv.de/book/view/voss_oduessee_1781?p={scan}"
         }
-      }
+      },
+      "edition": "first version",
+      "publisher": "Hamburg: published by the author"
     },
     {
       "id": "cowper",
@@ -380,7 +387,9 @@
         "gutenberg": [
           "24269"
         ]
-      }
+      },
+      "edition": "blank verse, with the Iliad",
+      "publisher": "London: J. Johnson"
     },
     {
       "id": "pindemonte",
@@ -426,7 +435,9 @@
           "died": 1894
         }
       ],
-      "wikidata": "Q21705251"
+      "wikidata": "Q21705251",
+      "edition": "prose",
+      "publisher": "Paris: A. Lemerre"
     },
     {
       "id": "butler",
@@ -448,7 +459,9 @@
         "internetArchive": [
           "odysseyrenderedi00homerich"
         ]
-      }
+      },
+      "edition": "prose",
+      "publisher": "London: Longmans, Green"
     },
     {
       "id": "segala",
@@ -473,7 +486,9 @@
         "internetArchive": [
           "odisea_images"
         ]
-      }
+      },
+      "edition": "prose",
+      "publisher": "Barcelona: Montaner y Simón"
     },
     {
       "id": "murray",
@@ -492,7 +507,9 @@
         "format": "prose",
         "source": "Perseus Digital Library, Tufts University (CC BY-SA 4.0)",
         "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-eng3.xml"
-      }
+      },
+      "edition": "Loeb Classical Library, Greek and English, 2 vols.",
+      "publisher": "London: Heinemann; New York: Putnam"
     },
     {
       "id": "lattimore",
@@ -506,7 +523,8 @@
           "died": 1984
         }
       ],
-      "wikidata": "Q131403609"
+      "wikidata": "Q131403609",
+      "publisher": "New York: Harper & Row"
     },
     {
       "id": "fagles",
@@ -520,7 +538,8 @@
           "died": 2008
         }
       ],
-      "wikidata": "Q131428357"
+      "wikidata": "Q131428357",
+      "publisher": "New York: Viking"
     },
     {
       "id": "wilson",
@@ -534,7 +553,8 @@
           "died": null
         }
       ],
-      "wikidata": "Q60320583"
+      "wikidata": "Q60320583",
+      "publisher": "New York: W. W. Norton"
     },
     {
       "id": "wd-q19090449",

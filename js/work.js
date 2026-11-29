@@ -84,14 +84,44 @@ const Work = (() => {
     return ed.text ? "read" : "notext";
   }
 
+  // "Richmond Lattimore, Chicago: University of Chicago Press, 1951":
+  // translator or editor, what is special about this edition, place and
+  // publisher, year of this edition. Records with no edition details yet
+  // show their title instead, when it says more than the work's name.
+  const fold = (x) => String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function tellingTitle(ed) {
+    const title = fold(ed.title || "");
+    if (!title) return false;
+    return !Object.values(work.titles || {}).some((w) => title.includes(fold(w)) && title.length < fold(w).length + 14);
+  }
+
   function optionLabel(ed) {
     const who = (ed.creators || []).map((c) => c.name).join(", ");
-    let s = (who ? who + ", " : "") + ed.date;
+    const parts = [who];
+    if (ed.edition) parts.push(ed.edition);
+    else if (!ed.publisher && tellingTitle(ed)) parts.push(ed.title);
+    if (ed.publisher) parts.push(ed.publisher);
+    parts.push(ed.published || ed.date);
+    let s = parts.filter(Boolean).join(", ");
     const st = status(ed);
-    if (st === "locked") s += " · " + t("lockedShort");
+    if (st === "locked") s += " · " + lockedText(ed);
     else if (st === "notext") s += " · " + t("notDigitisedShort");
     if (ed.needsReview) s += " · " + t("unreviewed");
     return s;
+  }
+
+  // "public domain in 28 years, 41 days", counted to 1 January of the year it
+  // becomes free in the visitor's country.
+  function lockedText(ed) {
+    const year = Rights.pdYear(ed, Rights.country());
+    if (year == null) return t("lockedLiving");
+    const until = Rights.startOf(year);
+    const now = Date.now();
+    let years = 0;
+    while (addYears(now, years + 1) <= until) years++;
+    const days = Math.floor((until - addYears(now, years)) / DAY);
+    const time = [years ? fmtUnit(years, "year") : "", days || !years ? fmtUnit(days, "day") : ""].filter(Boolean).join(", ");
+    return t("lockedIn", { time });
   }
 
   // ---------- countdown ----------
@@ -330,7 +360,8 @@ const Work = (() => {
     }
     const og = el("optgroup");
     og.label = t("originalGroup", { language: langName(work.originalLanguage) });
-    for (const ed of editions().filter((e) => e.lang === work.originalLanguage)) {
+    const byYear = (a, b) => (a.year ?? Infinity) - (b.year ?? Infinity);
+    for (const ed of editions().filter((e) => e.lang === work.originalLanguage).sort(byYear)) {
       const o = el("option", null, optionLabel(ed));
       o.value = "o:" + ed.id;
       o.disabled = status(ed) !== "read" && o.value !== current;
@@ -344,7 +375,7 @@ const Work = (() => {
     for (const l of langs) {
       const g = el("optgroup");
       g.label = langName(l);
-      for (const tr of work.translations.filter((x) => x.lang === l)) {
+      for (const tr of work.translations.filter((x) => x.lang === l).sort(byYear)) {
         const o = el("option", null, optionLabel(tr));
         o.value = "t:" + tr.id;
         o.disabled = status(tr) !== "read" && o.value !== current;

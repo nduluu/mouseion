@@ -297,7 +297,9 @@
           "id": "medieval"
         }
       ],
-      "note": "The first printed edition of Homer, edited by Demetrios Chalkokondyles in Florence."
+      "note": "The first printed edition of Homer, edited by Demetrios Chalkokondyles in Florence.",
+      "edition": "editio princeps",
+      "publisher": "Florence: Bernardo and Neri Nerli"
     },
     {
       "id": "aldine",
@@ -321,7 +323,8 @@
           "approx": true
         }
       ],
-      "note": "Homer printed by Aldus Manutius in Venice."
+      "note": "Homer printed by Aldus Manutius in Venice.",
+      "publisher": "Venice: Aldus Manutius"
     },
     {
       "id": "wolf",
@@ -348,7 +351,8 @@
           "id": "venetusA"
         }
       ],
-      "note": "Wolf's Prolegomena ad Homerum (1795) argued that the poems were composed orally and written down later, opening the modern ‘Homeric Question’. He used the Venetus A scholia, which had been published in 1788."
+      "note": "Wolf's Prolegomena ad Homerum (1795) argued that the poems were composed orally and written down later, opening the modern ‘Homeric Question’. He used the Venetus A scholia, which had been published in 1788.",
+      "publisher": "Leipzig: Göschen"
     },
     {
       "id": "leaf",
@@ -372,7 +376,9 @@
           "approx": true
         }
       ],
-      "note": "Greek text with English commentary."
+      "note": "Greek text with English commentary.",
+      "edition": "2nd edition, with commentary",
+      "publisher": "London: Macmillan"
     },
     {
       "id": "monroallen",
@@ -409,7 +415,10 @@
         "format": "verse",
         "source": "Perseus Digital Library, Tufts University (CC BY-SA 4.0)",
         "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml"
-      }
+      },
+      "edition": "Oxford Classical Texts, 3rd edition (first 1902)",
+      "publisher": "Oxford: Clarendon Press",
+      "published": "1920"
     },
     {
       "id": "west",
@@ -436,7 +445,9 @@
           "id": "papyri"
         }
       ],
-      "note": "A modern critical edition that draws extensively on the papyri as well as the medieval manuscripts."
+      "note": "A modern critical edition that draws extensively on the papyri as well as the medieval manuscripts.",
+      "edition": "Bibliotheca Teubneriana, 2 vols.",
+      "publisher": "Stuttgart & Leipzig: Teubner; Munich & Leipzig: Saur"
     }
   ],
   "translations": [
@@ -452,7 +463,8 @@
           "died": 1634
         }
       ],
-      "wikidata": "Q30918410"
+      "wikidata": "Q30918410",
+      "publisher": "London: Nathaniel Butter"
     },
     {
       "id": "pope",
@@ -471,7 +483,9 @@
         "wikisource": [
           "https://en.wikisource.org/wiki/The_Iliad_of_Homer_(Pope)"
         ]
-      }
+      },
+      "edition": "6 vols.",
+      "publisher": "London: Bernard Lintot"
     },
     {
       "id": "cowper",
@@ -490,7 +504,9 @@
         "wikisource": [
           "https://en.wikisource.org/wiki/The_Iliad_and_Odyssey_of_Homer_(Cowper)/Volume_1/The_Iliad"
         ]
-      }
+      },
+      "edition": "blank verse, with the Odyssey",
+      "publisher": "London: J. Johnson"
     },
     {
       "id": "voss",
@@ -503,7 +519,9 @@
           "name": "Johann Heinrich Voß",
           "died": 1826
         }
-      ]
+      ],
+      "edition": "in Homers Werke, with the Odyssey",
+      "publisher": "Altona: Hammerich"
     },
     {
       "id": "monti",
@@ -534,7 +552,10 @@
         "wikisource": [
           "https://it.wikisource.org/wiki/Iliade_(Monti)"
         ]
-      }
+      },
+      "edition": "4th edition (first 1810), 2 vols.",
+      "publisher": "Milan: Società Tipografica de’ Classici Italiani",
+      "published": "1825"
     },
     {
       "id": "gnedich",
@@ -560,7 +581,8 @@
         "wikisource": [
           "https://ru.wikisource.org/wiki/%D0%98%D0%BB%D0%B8%D0%B0%D0%B4%D0%B0_(%D0%93%D0%BE%D0%BC%D0%B5%D1%80;_%D0%93%D0%BD%D0%B5%D0%B4%D0%B8%D1%87)"
         ]
-      }
+      },
+      "publisher": "Saint Petersburg"
     },
     {
       "id": "lecontedelisle",
@@ -590,7 +612,9 @@
         "wikisource": [
           "https://fr.wikisource.org/wiki/Iliade_(trad._Leconte_de_Lisle)"
         ]
-      }
+      },
+      "edition": "prose",
+      "publisher": "Paris: A. Lemerre"
     },
     {
       "id": "butler",
@@ -609,7 +633,9 @@
         "wikisource": [
           "https://en.wikisource.org/wiki/The_Iliad_(Butler)"
         ]
-      }
+      },
+      "edition": "prose",
+      "publisher": "London: Longmans, Green"
     },
     {
       "id": "segala",
@@ -645,7 +671,9 @@
         "internetArchive": [
           "lailadaversindi00estagoog"
         ]
-      }
+      },
+      "edition": "prose",
+      "publisher": "Barcelona: Montaner y Simón"
     },
     {
       "id": "murray",
@@ -670,7 +698,9 @@
         "wikisource": [
           "https://en.wikisource.org/wiki/The_Iliad_(Murray)"
         ]
-      }
+      },
+      "edition": "Loeb Classical Library, Greek and English, 2 vols.",
+      "publisher": "London: Heinemann; New York: Putnam"
     },
     {
       "id": "lattimore",
@@ -683,7 +713,8 @@
           "name": "Richmond Lattimore",
           "died": 1984
         }
-      ]
+      ],
+      "publisher": "Chicago: University of Chicago Press"
     },
     {
       "id": "schadewaldt",
@@ -696,7 +727,8 @@
           "name": "Wolfgang Schadewaldt",
           "died": 1974
         }
-      ]
+      ],
+      "publisher": "Frankfurt am Main: Insel"
     },
     {
       "id": "fagles",
@@ -710,7 +742,8 @@
           "died": 2008
         }
       ],
-      "wikidata": "Q138411281"
+      "wikidata": "Q138411281",
+      "publisher": "New York: Viking"
     },
     {
       "id": "wilson",
@@ -723,7 +756,8 @@
           "name": "Emily Wilson",
           "died": null
         }
-      ]
+      ],
+      "publisher": "New York: W. W. Norton"
     },
     {
       "id": "roure",
@@ -754,7 +788,8 @@
           "edition": "Barcelona, 1879",
           "scan": "https://ca.wikisource.org/wiki/P%C3%A0gina:Iliada_(1879).djvu/{scan}"
         }
-      }
+      },
+      "publisher": "Barcelona"
     },
     {
       "id": "wd-q17566229",

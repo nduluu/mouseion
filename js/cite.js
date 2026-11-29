@@ -86,7 +86,10 @@ const Cite = (() => {
       workLocal: (w.titles && pick(w.titles)) || "",
       title: ed.title,
       people: (ed.creators || []).map((c) => c.name),
-      edition: ed.text.pages ? ed.text.pages.edition : "",
+      // "Oxford: Clarendon Press, 1920": the imprint the text records, else
+      // the catalogue's place, publisher and year.
+      edition: (ed.text.pages && ed.text.pages.edition) ||
+        (ed.publisher ? ed.publisher + ", " + (ed.published || ed.date) : ""),
       date: ed.date,
       source: ed.text.source,
       lineFrom: verse ? lines.from : start && start.from,
@@ -138,7 +141,8 @@ const Cite = (() => {
       h = esc(f.author) + ", <i>" + esc(f.title) + "</i>, trans. " + esc(names(f.people)) + " (" + esc(pub) + "), " +
         (pages ? esc(pages) + " (" + esc(whereEn(f)) + ")" : esc(whereEn(f)));
     }
-    h += ", digital text from " + esc(f.source) + ", via Mouseion, accessed " + esc(today.en) + ", " + esc(url) + ".";
+    // The link, source and date only when the reader asks for them.
+    h += url ? ", digital text from " + esc(f.source) + ", via Mouseion, accessed " + esc(today.en) + ", " + esc(url) + "." : ".";
     return h;
   }
 
@@ -149,8 +153,8 @@ const Cite = (() => {
       esc(names(f.people)) + ", " + esc(stop(pub)) + " ";
     h += f.orig ? esc(f.workEn) + " " + esc(canon(f)) + (pages ? ", " + esc(pages) : "") + ". "
       : (pages ? esc(pages.charAt(0).toUpperCase() + pages.slice(1)) + ", " : "") + esc(whereEn(f)) + ". ";
-    h += "<i>Mouseion</i>, " + esc(url) + ". Accessed " + esc(today.mla) + ".";
-    return h;
+    if (url) h += "<i>Mouseion</i>, " + esc(url) + ". Accessed " + esc(today.mla) + ".";
+    return h.trim();
   }
 
   function bibtex(f, url, today) {
@@ -165,9 +169,9 @@ const Cite = (() => {
       ["title", "{" + f.title + "}"],
       ["year", year],
       ["note", [String(f.edition || f.date).replace(/\.$/, ""), "Book " + f.book + (f.lineFrom ? (f.lineTo && f.lineTo !== f.lineFrom ? ", lines " + f.lineFrom + "--" + f.lineTo : ", line " + f.lineFrom) : ""),
-        "Digital text: " + f.source].filter(Boolean).join(". ")],
+        url ? "Digital text: " + f.source : ""].filter(Boolean).join(". ")],
       ["url", url],
-      ["urldate", today.iso],
+      ["urldate", url ? today.iso : ""],
     ];
     if (f.pageFrom) {
       if (f.pageFrom.vol) fields.splice(4, 0, ["volume", f.pageFrom.vol]);
@@ -191,7 +195,7 @@ const Cite = (() => {
     s += " — " + esc(role) + " " + esc(f.people.join(", ")) + ", <i>" + esc(f.title) + "</i>, " + esc(f.edition || f.date);
     if (pg) s += ", " + esc(pg);
     if (own) s += ", " + esc(t("citeLinesShort")) + " " + esc(range(f.lineFrom, f.lineTo));
-    s += " — Mouseion, " + esc(today.local) + ": " + esc(url);
+    if (url) s += " — Mouseion, " + esc(today.local) + ": " + esc(url);
     return s;
   }
 
@@ -222,9 +226,10 @@ const Cite = (() => {
       ref: canon(f),
       volume: (f.pageFrom && f.pageFrom.vol) || "",
       pages,
-      source: f.source || "",
+      // Without the link, the online parts are empty, so the [brackets] around them drop out.
+      source: url ? f.source || "" : "",
       url,
-      accessed: today.local,
+      accessed: url ? today.local : "",
     };
   }
 
@@ -242,17 +247,19 @@ const Cite = (() => {
       i = re.lastIndex;
     }
     html += render(template.slice(i));
-    return html.replace(/\*([^*\n]+)\*/g, "<i>$1</i>").replace(/\n/g, "<br>").replace(/ {2,}/g, " ").trim();
+    return html.replace(/\*([^*\n]+)\*/g, "<i>$1</i>").replace(/\n/g, "<br>")
+      // Tidy what an empty field leaves behind: "( )", ", ." or a trailing comma.
+      .replace(/\(\s*\)/g, "").replace(/\s*[,;:]\s*(?=[.,;]|$)/g, "").replace(/ {2,}/g, " ").trim();
   }
 
   // Starting points for a personal format. Common conventions, to be
   // adjusted to what a university or journal asks for.
   const PRESETS = {
-    chicago: "{author}, *{title}*[, trans. {translator}][, ed. {editor}] ({edition})[, vol. {volume}][, {pages}], bk. {book}[, ll. {lines}], {url}.",
-    mla: "{author}. *{title}*.[ Translated by {translator},][ Edited by {editor},] {edition}.[ Vol. {volume},][ p. {pages},] bk. {book}[, ll. {lines}]. *Mouseion*, {url}. Accessed {accessed}.",
-    apa: "{author}. ({year}). *{title}*[ ({translator}, Trans.)][ ({editor}, Ed.)]. Mouseion. {url}",
-    harvard: "{author} ({year}) *{title}*.[ Translated by {translator}.][ Edited by {editor}.] {edition}.[ Vol. {volume},][ p. {pages}.] Available at: {url} (Accessed: {accessed}).",
-    de: "{author}: *{title}*.[ Übers. von {translator}.][ Hrsg. von {editor}.] {edition}[, Bd. {volume}][, S. {pages}] ({ref}). Online: Mouseion, {url} (Zugriff: {accessed}).",
+    chicago: "{author}, *{title}*[, trans. {translator}][, ed. {editor}] ({edition})[, vol. {volume}][, {pages}], bk. {book}[, ll. {lines}][, {url}].",
+    mla: "{author}. *{title}*.[ Translated by {translator},][ Edited by {editor},] {edition}.[ Vol. {volume},][ p. {pages},] bk. {book}[, ll. {lines}].[ *Mouseion*, {url}. Accessed {accessed}.]",
+    apa: "{author}. ({year}). *{title}*[ ({translator}, Trans.)][ ({editor}, Ed.)]. {edition}.[ Mouseion. {url}]",
+    harvard: "{author} ({year}) *{title}*.[ Translated by {translator}.][ Edited by {editor}.] {edition}.[ Vol. {volume},][ p. {pages}.][ Available at: {url} (Accessed: {accessed}).]",
+    de: "{author}: *{title}*.[ Übers. von {translator}.][ Hrsg. von {editor}.] {edition}[, Bd. {volume}][, S. {pages}] ({ref}).[ Online: Mouseion, {url} (Zugriff: {accessed}).]",
     blank: "",
   };
 
@@ -269,6 +276,8 @@ const Cite = (() => {
     const c = userFormat();
     return c ? fill(c.template, fieldValues(f, url, today)) : "";
   }
+
+  const WEB_KEY = "mouseion.citeWeb";
 
   const STYLES = [
     ["mine", "styleMine", mine],
@@ -393,6 +402,15 @@ const Cite = (() => {
     out.setAttribute("aria-live", "polite");
     form.appendChild(out);
 
+    // Off by default: a reference names the printed book, as in any citation.
+    const webLabel = el("label", "dl-choice cite-web");
+    const webBox = el("input");
+    webBox.type = "checkbox";
+    webBox.id = "cite-web";
+    try { webBox.checked = localStorage.getItem(WEB_KEY) === "1"; } catch (e) { /* off */ }
+    webLabel.append(webBox, el("span", null, t("citeIncludeLink")));
+    form.appendChild(webLabel);
+
     const linkLabel = el("label", "dl-field cite-link");
     linkLabel.appendChild(el("span", "dl-legend", t("citeLink")));
     const linkIn = el("input");
@@ -457,7 +475,7 @@ const Cite = (() => {
       const f = facts(panes[col], loc, lines);
       const url = link(f);
       const fn = STYLES.find((x) => x[0] === style)[2];
-      const html = fn(f, url, dates);
+      const html = fn(f, webBox.checked ? url : "", dates);
       const tmp = el("div");
       tmp.innerHTML = html;
       current = { html: style === "bibtex" ? "<pre>" + html + "</pre>" : html, text: tmp.textContent, url };
@@ -473,6 +491,10 @@ const Cite = (() => {
       loc = api.locate(range, col);
       await loadData();
       setLinesFromLoc();
+      update();
+    });
+    webBox.addEventListener("change", () => {
+      try { localStorage.setItem(WEB_KEY, webBox.checked ? "1" : "0"); } catch (e) { /* not kept */ }
       update();
     });
     fromIn.addEventListener("input", update);
