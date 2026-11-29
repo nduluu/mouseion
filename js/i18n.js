@@ -1275,3 +1275,6 @@ Object.assign(I18N.ru, {
     dlLicenceOwn: "The work is in the public domain. Mouseion made this digital text from scans of the printed edition and checked it against the printed pages. No rights are reserved: you may copy, change and share it for any purpose, without asking and without credit (CC0).",
   });
 })();
+
+// Footer: the texts are free (English now; other languages in the translation pass).
+(function () { I18N.en.textsFree = "The texts are free to use."; })();

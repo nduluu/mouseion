@@ -832,7 +832,8 @@ html[dir="rtl"] .nav-btn { transform: scaleX(-1); }
   color: var(--muted);
 }
 
-.copyright { white-space: nowrap; }
+.copyright .nowrap { white-space: nowrap; }
+.copyright a { color: inherit; }
 
 .footer-links {
   display: flex;

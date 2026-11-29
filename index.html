@@ -21,7 +21,7 @@
     })();
   </script>
   <title>Mouseion</title>
-  <link rel="stylesheet" href="css/style.css?v=48">
+  <link rel="stylesheet" href="css/style.css?v=49">
   <script>
     // Some browsers (private windows, embedded previews) refuse localStorage.
     // Fall back to an in-memory store so the site still works, just without
@@ -501,7 +501,7 @@
     </main>
 
     <footer class="site-footer">
-      <span class="copyright">© <span id="copyright-year">2026</span> MOUSEION. <span data-i18n="rightsReserved">All rights reserved.</span></span>
+      <span class="copyright"><span class="nowrap">© <span id="copyright-year">2026</span> MOUSEION.</span> <a href="#/faq" data-i18n="textsFree">The texts are free to use.</a></span>
       <nav class="footer-links">
         <a href="#/about" data-i18n="about">About</a>
         <a href="#/faq" data-i18n="faq">FAQ</a>
@@ -520,7 +520,7 @@
     // Interface text: the picker's phrases in every language, English (the
     // fallback), and the visitor's own language. One small file each, built
     // from js/i18n.js by tools/build_i18n.js (which also sets this version).
-    var I18N_V = "785bd9d2ba";
+    var I18N_V = "16ca8052e8";
     (function () {
       var l = null;
       try { l = localStorage.getItem("mouseion.lang"); } catch (e) {}
