@@ -845,13 +845,17 @@ const Work = (() => {
 
     // Credits for the digital texts shown.
     credit.textContent = "";
+    // A text Mouseion made itself has source "Mouseion" and links to its scans.
     for (const p of readable) {
-      const line = el("span", null, p.ed.title + ": " + t("digitalText") + " ");
-      const a = el("a", null, p.ed.text.source);
-      a.href = p.ed.text.sourceUrl;
-      a.target = "_blank";
-      a.rel = "noopener";
-      line.appendChild(a);
+      const own = p.ed.text.source === "Mouseion";
+      const line = el("span", null, p.ed.title + ": " + t("digitalText") + " " + (own ? "Mouseion" : ""));
+      if (!own || p.ed.text.sourceUrl) {
+        const a = el("a", null, own ? t("fromScans") : p.ed.text.source);
+        a.href = p.ed.text.sourceUrl;
+        a.target = "_blank";
+        a.rel = "noopener";
+        if (own) line.append(" (", a, ")"); else line.appendChild(a);
+      }
       credit.appendChild(line);
     }
     startTicker();

@@ -40,6 +40,12 @@ const Download = (() => {
     return l;
   }
 
+  // Texts digitised by others are shared under their licence (CC BY-SA);
+  // a text Mouseion made itself (source "Mouseion") says so instead.
+  function licenceText(ed) {
+    return W().t(ed.text && ed.text.source === "Mouseion" ? "dlLicenceOwn" : "dlLicence");
+  }
+
   function open() {
     const { t, panes, resolvePane, shortName, book, bookLabel } = W();
     const ids = readableTexts();
@@ -89,7 +95,9 @@ const Download = (() => {
     fmt.appendChild(radio("dl-format", "view", t("fmtView")));
     form.appendChild(fmt);
 
-    form.appendChild(el("p", "dl-note", t("dlLicence")));
+    const licence = el("p", "dl-note", licenceText(resolvePane(sel.value).ed));
+    sel.addEventListener("change", () => { licence.textContent = licenceText(resolvePane(sel.value).ed); });
+    form.appendChild(licence);
     const status = el("p", "dl-status");
     status.setAttribute("role", "status");
     form.appendChild(status);
@@ -173,7 +181,7 @@ const Download = (() => {
       source: ed.text.source,
       sourceUrl: ed.text.sourceUrl,
       credit: digital.charAt(0).toUpperCase() + digital.slice(1) + " " + ed.text.source + ".",
-      licence: t("dlLicence"),
+      licence: licenceText(ed),
       pagesNote: ed.text.pages ? t("dlPagesNote", { edition: ed.text.pages.edition }) : "",
       page: (label) => "[" + label + "]",
       pd: t("pdIn", { country }),
@@ -302,7 +310,8 @@ const Download = (() => {
     const credit = $("reader-credit").cloneNode(true);
     credit.removeAttribute("id");
     a.appendChild(credit);
-    a.appendChild(el("p", "credit", W().t("dlLicence")));
+    const shownEds = W().panes().map(W().resolvePane).filter((p) => p && p.st === "read").map((p) => p.ed);
+    a.appendChild(el("p", "credit", [...new Set(shownEds.map(licenceText))].join(" ")));
     doPrint();
   }
 

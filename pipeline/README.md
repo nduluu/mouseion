@@ -19,3 +19,7 @@ The step-by-step guide is `docs/mouseion-pipeline-guide.pdf`.
 | `check_cards.py` | Checks that every card on the drive can be read, and lists the fields still empty. |
 
 Everything writes to the external drive (default `/Volumes/Mouseion`; change it with `export MOUSEION_DRIVE=/Volumes/YourDrive`).
+
+When a text you digitised goes into the website, its record gets `"source": "Mouseion"` and
+`"sourceUrl"` pointing to the scans it was made from. The site then credits it as
+"digitised by Mouseion" (with a link to the scans), in the reader, in citations and in downloads.

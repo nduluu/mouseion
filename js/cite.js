@@ -142,7 +142,11 @@ const Cite = (() => {
         (pages ? esc(pages) + " (" + esc(whereEn(f)) + ")" : esc(whereEn(f)));
     }
     // The link, source and date only when the reader asks for them.
-    h += url ? ", digitised by " + esc(f.source) + ", via Mouseion, accessed " + esc(today.en) + ", " + esc(url) + "." : ".";
+    if (url) {
+      h += f.source === "Mouseion"
+        ? ", digitised by Mouseion, accessed " + esc(today.en) + ", " + esc(url) + "."
+        : ", digitised by " + esc(f.source) + ", via Mouseion, accessed " + esc(today.en) + ", " + esc(url) + ".";
+    } else h += ".";
     return h;
   }
 

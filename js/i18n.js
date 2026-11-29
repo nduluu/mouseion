@@ -1265,3 +1265,13 @@ Object.assign(I18N.ru, {
     citeIncludeLink: "Add the Mouseion link and date of access",
   });
 })();
+
+// Credits: "digitised by" (English now; other languages in the translation
+// pass), and texts that Mouseion digitises itself from scans.
+(function () {
+  Object.assign(I18N.en, {
+    digitalText: "digitised by",
+    fromScans: "from these scans",
+    dlLicenceOwn: "The work is in the public domain. Mouseion made this digital text from scans of the printed edition and checked it against the printed pages.",
+  });
+})();
