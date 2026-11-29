@@ -23,3 +23,4 @@ Everything writes to the external drive (default `/Volumes/Mouseion`; change it 
 When a text you digitised goes into the website, its record gets `"source": "Mouseion"` and
 `"sourceUrl"` pointing to the scans it was made from. The site then credits it as
 "digitised by Mouseion" (with a link to the scans), in the reader, in citations and in downloads.
+Mouseion's own texts are released with no rights reserved (CC0).

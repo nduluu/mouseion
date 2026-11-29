@@ -1272,6 +1272,6 @@ Object.assign(I18N.ru, {
   Object.assign(I18N.en, {
     digitalText: "digitised by",
     fromScans: "from these scans",
-    dlLicenceOwn: "The work is in the public domain. Mouseion made this digital text from scans of the printed edition and checked it against the printed pages.",
+    dlLicenceOwn: "The work is in the public domain. Mouseion made this digital text from scans of the printed edition and checked it against the printed pages. No rights are reserved: you may copy, change and share it for any purpose, without asking and without credit (CC0).",
   });
 })();
