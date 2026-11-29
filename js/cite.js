@@ -142,7 +142,7 @@ const Cite = (() => {
         (pages ? esc(pages) + " (" + esc(whereEn(f)) + ")" : esc(whereEn(f)));
     }
     // The link, source and date only when the reader asks for them.
-    h += url ? ", digital text from " + esc(f.source) + ", via Mouseion, accessed " + esc(today.en) + ", " + esc(url) + "." : ".";
+    h += url ? ", digitised by " + esc(f.source) + ", via Mouseion, accessed " + esc(today.en) + ", " + esc(url) + "." : ".";
     return h;
   }
 
@@ -169,7 +169,7 @@ const Cite = (() => {
       ["title", "{" + f.title + "}"],
       ["year", year],
       ["note", [String(f.edition || f.date).replace(/\.$/, ""), "Book " + f.book + (f.lineFrom ? (f.lineTo && f.lineTo !== f.lineFrom ? ", lines " + f.lineFrom + "--" + f.lineTo : ", line " + f.lineFrom) : ""),
-        url ? "Digital text: " + f.source : ""].filter(Boolean).join(". ")],
+        url ? "Digitised by " + f.source : ""].filter(Boolean).join(". ")],
       ["url", url],
       ["urldate", url ? today.iso : ""],
     ];
