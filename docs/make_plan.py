@@ -187,7 +187,7 @@ s += [P("3. Before launch: changes to the website", h2)]
 s += checks([
     "DONE <b>Plain web addresses</b> instead of “#”: mouseion.org/iliad/ita-monti/1/7-10 (lines), "
     "/iliad/fra-leconte/1/p5 (printed page). Google can index them and citations stay clean. Old links still work.",
-    "<b>Links that never break, and versioned texts.</b> A link to “Iliad 1.7” must still work in 20 years. "
+    "DONE <b>Links that never break, and versioned texts.</b> A link to “Iliad 1.7” must still work in 20 years. "
     "When a text is corrected, keep the old version available and let a reference name the version it cites.",
     "DONE <b>Language files split:</b> one small file per language, loaded only when needed.",
     "DONE <b>Catalogue split</b> into small files per work, author, subject and search prefix.",
@@ -301,7 +301,7 @@ phases = [
              "Find a lawyer for the public-domain rules and the legal pages."]),
     ("Prepare (website)", ["DONE Plain web addresses.",
                            "DONE Split language and catalogue files.",
-                           "Text versions and permanent-link policy.",
+                           "DONE Text versions and permanent-link policy (see data/works/README.md).",
                            "Metadata file and TEI master copy per text; archive the sources.",
                            "Interface text: 137 of 170 languages done; finish the rest and have native speakers review them."]),
     ("Launch", ["Buy the domain; set up Cloudflare Pages as in section 6.",
