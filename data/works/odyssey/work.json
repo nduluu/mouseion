@@ -293,7 +293,14 @@
         "path": "texts/grc-murray",
         "format": "verse",
         "source": "Perseus Digital Library, Tufts University (CC BY-SA 4.0)",
-        "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-grc2.xml"
+        "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-grc2.xml",
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-11-21",
+            "note": "First published on Mouseion."
+          }
+        ]
       }
     }
   ],
@@ -362,7 +369,14 @@
         "pages": {
           "edition": "Hamburg 1781",
           "scan": "https://www.deutschestextarchiv.de/book/view/voss_oduessee_1781?p={scan}"
-        }
+        },
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-11-21",
+            "note": "First published on Mouseion."
+          }
+        ]
       },
       "edition": "first version",
       "publisher": "Hamburg: published by the author"
@@ -506,7 +520,14 @@
         "path": "texts/eng-murray",
         "format": "prose",
         "source": "Perseus Digital Library, Tufts University (CC BY-SA 4.0)",
-        "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-eng3.xml"
+        "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg002/tlg0012.tlg002.perseus-eng3.xml",
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-11-21",
+            "note": "First published on Mouseion."
+          }
+        ]
       },
       "edition": "Loeb Classical Library, Greek and English, 2 vols.",
       "publisher": "London: Heinemann; New York: Putnam"

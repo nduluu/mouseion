@@ -414,7 +414,14 @@
         "path": "texts/grc-monro-allen",
         "format": "verse",
         "source": "Perseus Digital Library, Tufts University (CC BY-SA 4.0)",
-        "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml"
+        "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-grc2.xml",
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-11-21",
+            "note": "First published on Mouseion."
+          }
+        ]
       },
       "edition": "Oxford Classical Texts, 3rd edition (first 1902)",
       "publisher": "Oxford: Clarendon Press",
@@ -545,7 +552,14 @@
         "pages": {
           "edition": "Milano, Società Tipografica de' Classici Italiani, 1825, quarta edizione, 2 voll.",
           "scan": "https://it.wikisource.org/wiki/Pagina:Iliade_(Monti).djvu/{scan}"
-        }
+        },
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-11-21",
+            "note": "First published on Mouseion."
+          }
+        ]
       },
       "wikidata": "Q3796407",
       "sources": {
@@ -574,7 +588,14 @@
         "format": "verse",
         "align": "lines",
         "source": "Wikisource, from the Moscow 1978 edition (Khudozhestvennaya literatura) (CC BY-SA 4.0)",
-        "sourceUrl": "https://ru.wikisource.org/wiki/%D0%98%D0%BB%D0%B8%D0%B0%D0%B4%D0%B0_%28%D0%93%D0%BE%D0%BC%D0%B5%D1%80%3B_%D0%93%D0%BD%D0%B5%D0%B4%D0%B8%D1%87%29"
+        "sourceUrl": "https://ru.wikisource.org/wiki/%D0%98%D0%BB%D0%B8%D0%B0%D0%B4%D0%B0_%28%D0%93%D0%BE%D0%BC%D0%B5%D1%80%3B_%D0%93%D0%BD%D0%B5%D0%B4%D0%B8%D1%87%29",
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-11-21",
+            "note": "First published on Mouseion."
+          }
+        ]
       },
       "wikidata": "Q60552957",
       "sources": {
@@ -605,7 +626,14 @@
         "pages": {
           "edition": "Paris, A. Lemerre, 1866",
           "scan": "https://fr.wikisource.org/wiki/Page:Hom%C3%A8re_-_Iliade,_trad._Leconte_de_Lisle.djvu/{scan}"
-        }
+        },
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-11-21",
+            "note": "First published on Mouseion."
+          }
+        ]
       },
       "wikidata": "Q21666067",
       "sources": {
@@ -658,7 +686,14 @@
         "pages": {
           "edition": "Barcelona, Montaner y Simón, 1908",
           "scan": "https://es.wikisource.org/wiki/P%C3%A1gina:La_Il%C3%ADada_(Luis_Segal%C3%A1_y_Estalella).djvu/{scan}"
-        }
+        },
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-11-21",
+            "note": "First published on Mouseion."
+          }
+        ]
       },
       "wikidata": "Q32845498",
       "sources": {
@@ -691,7 +726,14 @@
         "path": "texts/eng-murray",
         "format": "prose",
         "source": "Perseus Digital Library, Tufts University (CC BY-SA 4.0)",
-        "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng3.xml"
+        "sourceUrl": "https://github.com/PerseusDL/canonical-greekLit/blob/master/data/tlg0012/tlg001/tlg0012.tlg001.perseus-eng3.xml",
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-11-21",
+            "note": "First published on Mouseion."
+          }
+        ]
       },
       "wikidata": "Q19090444",
       "sources": {
@@ -787,7 +829,14 @@
         "pages": {
           "edition": "Barcelona, 1879",
           "scan": "https://ca.wikisource.org/wiki/P%C3%A0gina:Iliada_(1879).djvu/{scan}"
-        }
+        },
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-11-21",
+            "note": "First published on Mouseion."
+          }
+        ]
       },
       "publisher": "Barcelona"
     },

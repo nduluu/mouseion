@@ -301,15 +301,41 @@ const Work = (() => {
     localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
   }
 
+  // Earlier versions are opened by a link only; next visit starts on the current one.
   function savePanes() {
-    localStorage.setItem("mouseion.panes." + work.id, JSON.stringify(state.panes));
+    localStorage.setItem("mouseion.panes." + work.id, JSON.stringify(state.panes.map(baseId)));
+  }
+
+  // ---------- versions ----------
+  //
+  // A text's record lists its versions: text.versions = [{ v, date, note }],
+  // the last one current. Earlier versions keep their files in texts/<folder>/v<n>/.
+  // A pane id may pin one: "t:monti@1". The current version needs no pin.
+  const baseId = (id) => String(id).split("@")[0];
+  function versionsOf(ed) {
+    return (ed && ed.text && ed.text.versions) || [];
+  }
+  function currentVersion(ed) {
+    const vs = versionsOf(ed);
+    return vs.length ? vs[vs.length - 1] : null;
+  }
+  // The folder a pane's files are in: the text's folder, or v<n> inside it.
+  function textDir(p) {
+    return p.ed.text.path + (p.v ? "/v" + p.v : "");
+  }
+  function fmtDay(iso) {
+    return new Intl.DateTimeFormat(lang(), { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
   }
 
   function resolvePane(id) {
     if (id === "none") return { id, kind: "none" };
-    const [k, ref] = id.split(":");
+    const [k, rest] = id.split(":");
+    const [ref, pin] = String(rest).split("@");
     const ed = k === "o" ? byId(ref) : transById(ref);
     if (!ed) return null;
+    // A pinned earlier version; a pin on the current version is no pin.
+    const cur = currentVersion(ed);
+    const v = pin && cur && Number(pin) !== cur.v && versionsOf(ed).some((x) => x.v === Number(pin)) ? Number(pin) : null;
     const isOrig = k === "o";
     return {
       id, ed, kind: isOrig ? "orig" : "trans",
@@ -317,6 +343,8 @@ const Work = (() => {
       st: status(ed),
       // How a text lines up with the original's line numbers.
       align: isOrig ? "lines" : (ed.text && ed.text.align) || "passages",
+      v,
+      version: v ? versionsOf(ed).find((x) => x.v === v) : currentVersion(ed),
     };
   }
 
@@ -382,6 +410,16 @@ const Work = (() => {
         g.appendChild(o);
       }
       sel.appendChild(g);
+    }
+    // A pinned earlier version gets its own entry, right after the current one.
+    if (String(current).includes("@")) {
+      const p = resolvePane(current);
+      const after = sel.querySelector('option[value="' + baseId(current) + '"]');
+      if (p && p.v && after) {
+        const o = el("option", null, optionLabel(p.ed) + " · " + t("versionN", { v: p.v, date: fmtDay(p.version.date) }));
+        o.value = current;
+        after.after(o);
+      }
     }
     sel.value = current;
     return sel;
@@ -485,8 +523,8 @@ const Work = (() => {
     return box;
   }
 
-  async function bookText(ed) {
-    return getJSON(base() + ed.text.path + "/" + String(state.book).padStart(2, "0") + ".json");
+  async function bookText(p) {
+    return getJSON(base() + textDir(p) + "/" + String(state.book).padStart(2, "0") + ".json");
   }
 
   // Printed page breaks: data.pages is [[first line, page, scan image], …].
@@ -768,6 +806,44 @@ const Work = (() => {
     return s;
   }
 
+  // "You are reading version 1 of this text (21 November 2026)." with a way back.
+  function versionNotice(p) {
+    const box = el("div", "reader-msg version-msg");
+    const cur = currentVersion(p.ed);
+    box.appendChild(el("p", null, shortName(p) + ": " + t("versionOld", { v: p.v, date: fmtDay(p.version.date) })));
+    if (cur && cur.note) box.appendChild(el("p", "version-what", t("versionChanged", { v: cur.v, date: fmtDay(cur.date) }) + " " + cur.note));
+    const b = el("button", "btn btn-small", t("versionShowCurrent"));
+    b.type = "button";
+    b.addEventListener("click", () => {
+      Router.go(Router.current().replace(/([?&])v=\d+&?/, "$1").replace(/[?&]$/, ""), true);
+      setPanes(state.panes.map((id) => (id === p.id ? baseId(id) : id)));
+    });
+    box.appendChild(b);
+    return box;
+  }
+
+  // "Version 2, 29 November 2026 · earlier: 1" in the credit line.
+  function versionLine(p) {
+    const vs = versionsOf(p.ed);
+    if (!vs.length) return null;
+    const shown = p.version;
+    const span = el("span", "credit-version", t("versionN", { v: shown.v, date: fmtDay(shown.date) }));
+    const others = vs.filter((x) => x.v !== shown.v);
+    if (others.length) {
+      span.append(" · " + t("versionOthers") + " ");
+      const slug = p.ed.text.path.split("/").pop();
+      others.forEach((x, i) => {
+        const a = el("a", null, String(x.v));
+        const cur = x === currentVersion(p.ed);
+        a.href = Router.href("/" + work.id + "/" + slug + "/" + state.book + (cur ? "" : "?v=" + x.v));
+        if (x.note) a.title = fmtDay(x.date) + ": " + x.note;
+        if (i) span.append(", ");
+        span.appendChild(a);
+      });
+    }
+    return span;
+  }
+
   async function renderReader() {
     const token = ++renderToken;
     const reader = $("reader");
@@ -777,7 +853,7 @@ const Work = (() => {
     reader.setAttribute("aria-busy", "true");
     try {
       await Promise.all(panes.map(async (p) => {
-        p.data = p.st === "read" ? await bookText(p.ed) : null;
+        p.data = p.st === "read" ? await bookText(p) : null;
       }));
     } catch (e) {
       console.error(e);
@@ -791,6 +867,7 @@ const Work = (() => {
 
     const readable = panes.filter((p) => p.data);
     const unreadable = panes.filter((p) => !p.data);
+    for (const p of readable.filter((x) => x.v)) reader.appendChild(versionNotice(p));
     panes.forEach((p, i) => { p.col = i; });
     marked = [];
     // A translation with its own line count can only be shown book by book.
@@ -856,6 +933,8 @@ const Work = (() => {
         a.rel = "noopener";
         if (own) line.append(" (", a, ")"); else line.appendChild(a);
       }
+      const ver = versionLine(p);
+      if (ver) line.append(" · ", ver);
       credit.appendChild(line);
     }
     startTicker();
@@ -1199,10 +1278,16 @@ const Work = (() => {
     const slug = params.get("slug");
     if (slug) {
       // A text named by its folder (texts/ita-monti → "ita-monti").
-      const hit = [...work.nodes.map((n) => ["o:" + n.id, n]), ...work.translations.map((x) => ["t:" + x.id, x])]
-        .find(([, e]) => e.text && e.text.path && e.text.path.split("/").pop() === slug);
+      // A folder never changes its name; if it ever must, the old name goes
+      // into text.formerNames so that old links still work.
+      const all = [...work.nodes.map((n) => ["o:" + n.id, n]), ...work.translations.map((x) => ["t:" + x.id, x])]
+        .filter(([, e]) => e.text && e.text.path);
+      const hit = all.find(([, e]) => e.text.path.split("/").pop() === slug) ||
+        all.find(([, e]) => (e.text.formerNames || []).includes(slug));
       text = hit ? hit[0] : null;
     }
+    const v = Number(params.get("v")) || null;
+    if (text && v) text = baseId(text) + "@" + v;
     const p = text && resolvePane(text);
     return {
       book,
@@ -1212,6 +1297,7 @@ const Work = (() => {
       page: params.get("page"),
       vol: params.get("vol"),
       slug: text ? resolvePane(text).ed.text.path.split("/").pop() : null,
+      v: text && resolvePane(text).v ? resolvePane(text).v : null,
     };
   }
 
@@ -1222,14 +1308,20 @@ const Work = (() => {
     r += "/" + tg.slug + "/" + tg.book;
     if (tg.line) r += "/" + tg.line + (tg.to && tg.to !== tg.line ? "-" + tg.to : "");
     else if (tg.page) r += "/" + (tg.vol ? tg.vol + "-" : "") + "p" + encodeURIComponent(tg.page);
+    if (tg.v) r += "?v=" + tg.v;
     return r;
   }
 
   function applyTarget(tg) {
     state.book = tg.book;
     if (tg.text && !state.panes.includes(tg.text)) {
-      state.panes.splice(Math.min(1, state.panes.length), 0, tg.text);
-      state.panes = state.panes.slice(0, MAX_PANES);
+      // The same text in another version is swapped, not shown twice.
+      const same = state.panes.findIndex((id) => baseId(id) === baseId(tg.text));
+      if (same >= 0) state.panes[same] = tg.text;
+      else {
+        state.panes.splice(Math.min(1, state.panes.length), 0, tg.text);
+        state.panes = state.panes.slice(0, MAX_PANES);
+      }
     }
   }
 
@@ -1512,7 +1604,9 @@ const Work = (() => {
     pageLabel, locate,
     reader: () => $("reader"),
     bookLabel: (n) => t("book") + " " + n + " · " + (work.bookLetters || BOOK_LETTERS)[n - 1],
-    bookData: (ed, n) => getJSON(base() + ed.text.path + "/" + String(n).padStart(2, "0") + ".json"),
+    // bookData(pane or edition, book): a pane may pin an earlier version.
+    bookData: (x, n) => getJSON(base() + (x.ed ? textDir(x) : x.text.path) + "/" + String(n).padStart(2, "0") + ".json"),
+    versionsOf, currentVersion, fmtDay,
   };
   return { render, api };
 })();

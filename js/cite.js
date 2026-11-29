@@ -79,6 +79,7 @@ const Cite = (() => {
     const verse = !!lines;
     return {
       p, ed, book,
+      version: p.version || null, // { v, date, note }: the version read
       orig: p.kind === "orig",
       author: (w.author && (w.author.en || pick(w.author))) || "",
       authorLocal: (w.author && pick(w.author)) || "",
@@ -111,6 +112,8 @@ const Cite = (() => {
     let r = "/" + W().work().id + "/" + slug + "/" + f.book;
     if (f.lineFrom) r += "/" + f.lineFrom + (f.lineTo && f.lineTo !== f.lineFrom ? "-" + f.lineTo : "");
     else if (f.pageFrom) r += "/" + (f.pageFrom.vol ? f.pageFrom.vol + "-" : "") + "p" + encodeURIComponent(f.pageFrom.page);
+    // A reference names the version it cites, so later corrections never change it.
+    if (f.version) r += "?v=" + f.version.v;
     return r;
   }
 
@@ -126,6 +129,9 @@ const Cite = (() => {
     if (f.lineKind === "from") return s + ", at " + (f.orig ? "" : "Greek ") + (many ? "ll. " : "l. ") + range(f.lineFrom, f.lineTo);
     return s + (many ? ", ll. " : ", l. ") + range(f.lineFrom, f.lineTo);
   }
+
+  // "29 November 2026" for a version date (YYYY-MM-DD).
+  const dayEn = (iso) => new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(iso + "T00:00:00Z"));
 
   // Join parts into sentences without doubling a full stop ("2 voll.").
   const stop = (s) => (/[.!?]$/.test(s) ? s : s + ".");
@@ -143,9 +149,10 @@ const Cite = (() => {
     }
     // The link, source and date only when the reader asks for them.
     if (url) {
+      const ver = f.version ? " (version " + f.version.v + ", " + esc(dayEn(f.version.date)) + ")" : "";
       h += f.source === "Mouseion"
-        ? ", digitised by Mouseion, accessed " + esc(today.en) + ", " + esc(url) + "."
-        : ", digitised by " + esc(f.source) + ", via Mouseion, accessed " + esc(today.en) + ", " + esc(url) + ".";
+        ? ", digitised by Mouseion" + ver + ", accessed " + esc(today.en) + ", " + esc(url) + "."
+        : ", digitised by " + esc(f.source) + ", via Mouseion" + ver + ", accessed " + esc(today.en) + ", " + esc(url) + ".";
     } else h += ".";
     return h;
   }
@@ -157,7 +164,7 @@ const Cite = (() => {
       esc(names(f.people)) + ", " + esc(stop(pub)) + " ";
     h += f.orig ? esc(f.workEn) + " " + esc(canon(f)) + (pages ? ", " + esc(pages) : "") + ". "
       : (pages ? esc(pages.charAt(0).toUpperCase() + pages.slice(1)) + ", " : "") + esc(whereEn(f)) + ". ";
-    if (url) h += "<i>Mouseion</i>, " + esc(url) + ". Accessed " + esc(today.mla) + ".";
+    if (url) h += "<i>Mouseion</i>" + (f.version ? ", version " + f.version.v + ", " + esc(dayEn(f.version.date)) : "") + ", " + esc(url) + ". Accessed " + esc(today.mla) + ".";
     return h.trim();
   }
 
@@ -174,6 +181,7 @@ const Cite = (() => {
       ["year", year],
       ["note", [String(f.edition || f.date).replace(/\.$/, ""), "Book " + f.book + (f.lineFrom ? (f.lineTo && f.lineTo !== f.lineFrom ? ", lines " + f.lineFrom + "--" + f.lineTo : ", line " + f.lineFrom) : ""),
         url ? "Digitised by " + f.source : ""].filter(Boolean).join(". ")],
+      ["version", url && f.version ? f.version.v + " (" + f.version.date + ")" : ""],
       ["url", url],
       ["urldate", url ? today.iso : ""],
     ];
@@ -211,7 +219,7 @@ const Cite = (() => {
   // the fields in it have a value (a page number, a translator …).
 
   const FIELDS = ["author", "work", "title", "translator", "editor", "edition", "year", "book", "lines", "ref",
-    "volume", "pages", "source", "url", "accessed"];
+    "volume", "pages", "source", "url", "version", "accessed"];
 
   function fieldValues(f, url, today) {
     const pages = f.pageFrom
@@ -233,6 +241,7 @@ const Cite = (() => {
       // Without the link, the online parts are empty, so the [brackets] around them drop out.
       source: url ? f.source || "" : "",
       url,
+      version: url && f.version ? String(f.version.v) : "",
       accessed: url ? today.local : "",
     };
   }
@@ -450,7 +459,7 @@ const Cite = (() => {
     async function loadData() {
       const p = resolvePane(panes[col]);
       data = null;
-      try { data = await api.bookData(p.ed, api.book()); } catch (e) { /* no data: no pages from lines */ }
+      try { data = await api.bookData(p, api.book()); } catch (e) { /* no data: no pages from lines */ }
     }
 
     function setLinesFromLoc() {
@@ -662,7 +671,7 @@ const Cite = (() => {
     const p = api.resolvePane(id);
     if (!p || p.st !== "read") return null;
     let data = null;
-    try { data = await api.bookData(p.ed, api.book()); } catch (e) { /* prose without data */ }
+    try { data = await api.bookData(p, api.book()); } catch (e) { /* prose without data */ }
     let lines = null;
     if (data && data.lines && loc.start && loc.start.line) {
       const a = loc.start.line;

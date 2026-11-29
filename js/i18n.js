@@ -1278,3 +1278,15 @@ Object.assign(I18N.ru, {
 
 // Footer: the texts are free (English now; other languages in the translation pass).
 (function () { I18N.en.textsFree = "The texts are free to use."; })();
+
+// Text versions (English now; other languages in the translation pass).
+(function () {
+  Object.assign(I18N.en, {
+    versionN: "Version {v}, {date}",
+    versionOthers: "other versions:",
+    versionOld: "you are reading version {v} of this text ({date}), an earlier version.",
+    versionChanged: "Version {v} ({date}):",
+    versionShowCurrent: "Show the current version",
+    cf_version: "Version of the digital text",
+  });
+})();

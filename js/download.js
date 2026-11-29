@@ -159,7 +159,7 @@ const Download = (() => {
     const numbers = only ? [only] : Array.from({ length: BOOKS }, (_, i) => i + 1);
     const books = [];
     for (const n of numbers) {
-      const d = await bookData(ed, n);
+      const d = await bookData(p, n);
       books.push({ n, label: bookLabel(n), lines: d.lines || null,
         pages: new Map((d.pages || []).map(([line, label, , vol]) => [line, pageLabel(String(label).replace(/^\[(.*)\]$/, "$1"), vol)])),
         // prose: the page marks put into the text, "[p. 12]" where each page begins
@@ -180,7 +180,8 @@ const Download = (() => {
       language: langName(p.lang),
       source: ed.text.source,
       sourceUrl: ed.text.sourceUrl,
-      credit: digital.charAt(0).toUpperCase() + digital.slice(1) + " " + ed.text.source + ".",
+      credit: digital.charAt(0).toUpperCase() + digital.slice(1) + " " + ed.text.source + "." +
+        (p.version ? " " + t("versionN", { v: p.version.v, date: W().fmtDay(p.version.date) }) + "." : ""),
       licence: licenceText(ed),
       pagesNote: ed.text.pages ? t("dlPagesNote", { edition: ed.text.pages.edition }) : "",
       page: (label) => "[" + label + "]",
