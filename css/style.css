@@ -1669,3 +1669,26 @@ a.pb-inline:hover, a.pb-inline:focus-visible { color: var(--ink); border-color: 
 .acc-notes { margin: 0 0 1rem; }
 .btn-small { padding: 0.25rem 0.8rem; font-size: 0.8rem; }
 a.btn { text-decoration: none; }
+
+/* ---------- FAQ ---------- */
+
+.faq { margin-top: 1rem; line-height: 1.6; }
+.faq h2 { font-size: 1.05rem; font-weight: 600; margin: 2rem 0 0.4rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+  font-weight: 500;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--muted); font-weight: 400; }
+.faq details[open] summary::after { content: "−"; }
+.faq details > :not(summary) { margin: 0 0 0.8rem; }
+.faq ul { padding-inline-start: 1.2rem; }
+.faq li { margin-bottom: 0.3rem; }
+.faq code { font-size: 0.9em; }
+.faq .legal-note { margin-top: 0; }

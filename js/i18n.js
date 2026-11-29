@@ -1252,3 +1252,6 @@ Object.assign(I18N.ru, {
   };
   for (const l in S) if (I18N[l]) keys.forEach((k, i) => { I18N[l][k] = S[l][i]; });
 })();
+
+// FAQ page (English only for now; other languages fall back to it).
+(function () { I18N.en.faq = "FAQ"; })();

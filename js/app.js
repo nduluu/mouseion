@@ -325,6 +325,7 @@
     browse: document.getElementById("browse"),
     account: accountSection,
     about: document.getElementById("about"),
+    faq: document.getElementById("faq"),
     privacy: document.getElementById("privacy"),
     terms: document.getElementById("terms"),
     app: document.getElementById("app"),

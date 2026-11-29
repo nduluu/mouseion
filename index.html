@@ -21,7 +21,7 @@
     })();
   </script>
   <title>Mouseion</title>
-  <link rel="stylesheet" href="css/style.css?v=46">
+  <link rel="stylesheet" href="css/style.css?v=47">
   <script>
     // Some browsers (private windows, embedded previews) refuse localStorage.
     // Fall back to an in-memory store so the site still works, just without
@@ -317,6 +317,98 @@
           <p>Notes about the works, such as dates and how the manuscripts are related, are marked as drafts until they have been checked by scholars.</p>
         </div>
       </section>
+      <section id="faq" class="page" hidden>
+        <h1 class="page-title" data-i18n="faq">FAQ</h1>
+        <div class="faq" lang="en" dir="ltr">
+          <h2>About Mouseion</h2>
+          <details>
+            <summary>What is Mouseion?</summary>
+            <p>A free library of the world's classics in the public domain. You can read a work in its original language next to its translations, matched line by line, and see the whole family of a text: the lost original, the manuscripts, the printed editions and the translations made from them.</p>
+          </details>
+          <details>
+            <summary>Does it cost anything?</summary>
+            <p>No. Reading, citing and downloading are free, and there are no advertisements.</p>
+          </details>
+          <details>
+            <summary>Was AI used to make the texts or translations?</summary>
+            <p>No, never. Every text and translation is a published edition, copied from the printed book and checked by people. The website's interface was built with the help of AI; the <a href="#/about">About</a> page explains exactly what that covers.</p>
+          </details>
+          <details>
+            <summary>How accurate are the texts?</summary>
+            <p>Each text follows one printed edition, named on its page. Texts made from scans are read by character recognition and then corrected by people against the printed page. If you find a mistake, please tell us which text, book and line it is in.</p>
+          </details>
+
+          <h2>Reading</h2>
+          <details>
+            <summary>Why are some versions greyed out?</summary>
+            <p>A greyed-out version exists in print but cannot be read here yet. Either it has not been digitised, or it is not yet in the public domain in the country selected under “Copyright rules for”. Where it is still protected, the work page shows when it becomes free.</p>
+          </details>
+          <details>
+            <summary>Why does the country matter?</summary>
+            <p>Copyright lasts for different lengths of time in different countries. In most of Europe a translation becomes free 70 years after the death of its translator; in the United States what counts is the year it was published. Mouseion shows each edition only where it is free to read.</p>
+          </details>
+          <details>
+            <summary>Do I need an account?</summary>
+            <p>Not for reading. An account lets you keep notes on passages and create your own citation format. For now, accounts and notes are stored only in the browser you use, so they do not move to another device.</p>
+          </details>
+          <details>
+            <summary>How do I make a note or cite a passage?</summary>
+            <p>Select a few words in the reader and choose “Make a note” or “Cite” in the bar that appears. Your notes are listed under My notes in your account, each with a link back to the passage. The Cite window gives ready-made references and a permanent link to the lines you selected.</p>
+          </details>
+          <details>
+            <summary>Can I download or print a text?</summary>
+            <p>Yes. “Download / print” in the reader gives one book or the whole work as PDF, EPUB or plain text, with the printed page numbers wherever the edition records them.</p>
+          </details>
+          <details>
+            <summary>The interface in my language looks wrong. Why?</summary>
+            <p>The menus and buttons in languages other than English are first drafts that native speakers have not yet reviewed. Corrections are very welcome.</p>
+          </details>
+
+          <h2 id="contribute">Contributing</h2>
+          <details open>
+            <summary>Can I contribute texts?</summary>
+            <p>Yes, and we would be glad of your help. We accept two kinds of contribution:</p>
+            <ul>
+              <li><b>Text files (.txt)</b> of a printed edition, typed or corrected by you against the printed book.</li>
+              <li><b>Scans</b> of a printed edition: page images or a PDF of the scanned pages. We turn them into text and check it.</li>
+            </ul>
+            <p>Both must be in the public domain, as explained below.</p>
+          </details>
+          <details>
+            <summary>What counts as public domain?</summary>
+            <p>Everything you send must be free of copyright: the original work, the translation, and any notes or introduction you include. As a rule of thumb, the author, the translator and any editor whose notes are included all died more than 70 years ago, and the edition was published before 1931. Please tell us their names and dates; we check the rights for every country before anything is published.</p>
+            <p>We cannot accept modern editions or translations still under copyright, text copied from websites whose licence does not allow it, or anything produced by machine translation or AI.</p>
+          </details>
+          <details>
+            <summary>How should a text file be prepared?</summary>
+            <ul>
+              <li>Plain text (.txt) in UTF-8, the way any modern editor saves it.</li>
+              <li>Exactly as printed: keep the spelling, punctuation and accents of the edition, and do not modernise or correct the author.</li>
+              <li>Verse keeps one printed line per line.</li>
+              <li>One file per book or chapter, or a clear heading where each one begins.</li>
+              <li>If you can, mark where each printed page begins, like <code>[p. 12]</code>.</li>
+              <li>If the text came from character recognition, correct it word by word against the scan and say so.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>What makes a good scan?</summary>
+            <ul>
+              <li>The whole book, with no missing pages, including the title page and the page behind it with the date and publisher.</li>
+              <li>Sharp and straight, at 300 pixels per inch or more, in colour or greyscale.</li>
+              <li>If the scan comes from a library or a website, tell us where, so we can check its terms of use.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>What information should I send with it?</summary>
+            <p>The title, author and translator (with their dates if you know them), the year, place and publisher of the edition, where the scan or book came from, and what you did: typed, corrected, or scanned. Tell us too whether you would like to be credited by name.</p>
+          </details>
+          <details>
+            <summary>How do I send it, and what happens next?</summary>
+            <p class="legal-note">Contributions cannot be sent through the website yet. Until they can, write to: [email address]</p>
+            <p>We check the rights and compare the text with the printed pages. When it is ready, it appears in the library with its source and, if you wish, your name.</p>
+          </details>
+        </div>
+      </section>
       <section id="privacy" class="page" hidden>
         <h1 class="page-title" data-i18n="privacyPolicy">Privacy Policy</h1>
       </section>
@@ -408,6 +500,7 @@
       <span class="copyright">© <span id="copyright-year">2026</span> MOUSEION. <span data-i18n="rightsReserved">All rights reserved.</span></span>
       <nav class="footer-links">
         <a href="#/about" data-i18n="about">About</a>
+        <a href="#/faq" data-i18n="faq">FAQ</a>
         <a href="#/privacy" data-i18n="privacyPolicy">Privacy Policy</a>
         <a href="#/terms" data-i18n="termsOfUse">Terms of Use</a>
         <a href="#/app" data-i18n="app">App</a>
@@ -423,7 +516,7 @@
     // Interface text: the picker's phrases in every language, English (the
     // fallback), and the visitor's own language. One small file each, built
     // from js/i18n.js by tools/build_i18n.js (which also sets this version).
-    var I18N_V = "719f3b5afc";
+    var I18N_V = "e54631ee31";
     (function () {
       var l = null;
       try { l = localStorage.getItem("mouseion.lang"); } catch (e) {}
@@ -441,6 +534,6 @@
   <script src="js/notes.js?v=1"></script>
   <script src="js/search.js?v=25"></script>
   <script src="js/browse.js?v=5"></script>
-  <script src="js/app.js?v=34"></script>
+  <script src="js/app.js?v=35"></script>
 </body>
 </html>
