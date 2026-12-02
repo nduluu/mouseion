@@ -195,7 +195,7 @@ s += checks([
     "start out right. The visitor can still change it.",
     "<b>Server setting:</b> every page address must be answered with index.html. Cloudflare Pages does this "
     "automatically when the site has no 404.html; the local test server already does it.",
-    "<b>Master copies and metadata:</b> a metadata file per text folder, the TEI master copy, and the original sources archived.",
+    "DONE <b>Master copies and metadata:</b> every text has a plain-text master copy with a card and a source note in library/ (TEI can be generated from it later if a partner needs it); see docs/mouseion-library-guide.pdf.",
     "<b>Accounts:</b> postpone. Launch without sign-in.",
 ])
 
@@ -302,7 +302,7 @@ phases = [
     ("Prepare (website)", ["DONE Plain web addresses.",
                            "DONE Split language and catalogue files.",
                            "DONE Text versions and permanent-link policy (see data/works/README.md).",
-                           "Metadata file and TEI master copy per text; archive the sources.",
+                           "DONE Master copy, card and source note per text (library/).",
                            "Interface text: 137 of 170 languages done; finish the rest and have native speakers review them."]),
     ("Launch", ["Buy the domain; set up Cloudflare Pages as in section 6.",
                 "Publish terms of use, privacy policy, imprint and takedown process.",
