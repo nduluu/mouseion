@@ -34,9 +34,12 @@ Each text's record lists its versions, the last one being the current text:
 - Citations with the Mouseion link, notes and downloads name the version they
   were made from, so what they quote can always be found again.
 
-To publish a correction: put the corrected book files in place, then run
+The master copy of every text is in `library/` (see `library/README.md`); the
+files here are made from it. To publish a correction, correct the master copy,
+then run
 
-    node tools/new_version.js <work> <folder> "What changed"
+    python3 tools/import_library.py library/<letter>/<author>/<work>/<folder> --note "What changed"
 
-and commit. The tool keeps the previous files in `v<n>/` and records the new
-version with today's date and the books that changed.
+and commit. The tool keeps the previous website files in `v<n>/` and records the
+new version with today's date and the books that changed. (`tools/new_version.js`
+does the same for website files edited directly; prefer the master copy.)

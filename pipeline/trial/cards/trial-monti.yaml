@@ -1,0 +1,39 @@
+# PRACTICE CARD for the trial run (see docs/mouseion-library-guide.pdf).
+# It belongs to a small sample of Monti's Iliad, which is already on the site,
+# so nothing here can harm the real library. One field below is left empty on
+# purpose: the check will find it, and you will fill it in.
+id: trial-monti
+trial: true                      # marks the practice text: it can never go onto the website
+work: iliad
+author: homer
+kind: translation
+folder: ita-trial                # the text's folder name: language (3 letters) + a name
+format: verse
+record: trial
+language: it
+script: Latn
+title: "Iliade (practice text)"
+translator: "Vincenzo Monti"
+translator_died: 1828
+published: 1825
+edition: "4th edition (first 1810)"
+place_publisher: "Milan: Società Tipografica de' Classici Italiani"
+
+rights:
+  pd_reason: "translator died 1828, more than 70 years ago"
+  checked_by: "practice"
+  checked_on: "2026-12-02"
+
+sources:
+  digital_text: none
+  scans: "https://it.wikisource.org/wiki/Iliade_(Monti)"
+  scan_terms: "Wikisource scan of a public-domain book"
+
+proof:
+  checked_by: ""                 # ← write your name here during the trial
+  checked_on: "2026-12-02"
+  notes: "practice run"
+
+status: proofing
+log:
+  - "2026-12-02 practice card created"

@@ -1,0 +1,21 @@
+# Card for this text in the library. The master copy is 01.txt … next to it.
+folder: grc-murray
+work: odyssey
+author: homer
+kind: original
+record: murray
+language: grc
+script: Grek
+format: verse
+title: The Odyssey, with an English translation (Loeb Classical Library)
+editors:
+- name: A. T. Murray
+  died: 1940
+published: '1919'
+edition: ''
+place_publisher: ''
+rights:
+  pd_reason: creators died 1940; checked by Mouseion's per-country rules
+digitised_by: Perseus Digital Library, Tufts University (CC BY-SA 4.0)
+checked_by: the source project (Perseus Digital Library)
+status: published

@@ -1,0 +1,32 @@
+# Where this digital text came from. 'files' are fingerprints (SHA-256) of the master copy:
+# if a file changes, its fingerprint changes too.
+source: Wikisource, from the Moscow 1978 edition (Khudozhestvennaya literatura) (CC BY-SA 4.0)
+url: https://ru.wikisource.org/wiki/%D0%98%D0%BB%D0%B8%D0%B0%D0%B4%D0%B0_%28%D0%93%D0%BE%D0%BC%D0%B5%D1%80%3B_%D0%93%D0%BD%D0%B5%D0%B4%D0%B8%D1%87%29
+licence: CC BY-SA 4.0
+retrieved: '2026-11-21'
+converted_with: tools/import_wikisource.py
+files:
+  01.txt: 62489d435a106611b2cad61c20fbf713836b822764416c67bc832ea73a8ec325
+  02.txt: e22b54aca24f947dc13338bef1bb4fb7662291f298963639dc92f2e45b77422d
+  03.txt: 355214ff276eafc8551badad4649c63a21158e8676705d24ec782777965534f7
+  04.txt: 9536e37f79615276f84137fb8b812a37e918aaf67001466e346e7fce4ebbb068
+  05.txt: adf6e736d34ca0ac39afcba4ad7a41230b2d65c7edaab8387093407b19dbbd3d
+  06.txt: facea3d99c07d5ebb15283c20655b7c68d143ad76ab4d5739c3c0848f380e1c7
+  07.txt: 0084cb63e312361194b7b203fa5f3fdf7cebdf36c5d11855e62f22fc0df5236f
+  08.txt: e3c0567c0a3704622ce678b69a7631ea43eb387c99c7d273d9d6df15e0d8ff2f
+  09.txt: c643f904153b933faa68c54bd0e4f70b35c2d20684da0f6e579b97786f8f00aa
+  10.txt: 6d4b2a040a582a4b852758c94f9ee143e5c0b10b87428fef9d25a00be397d6ca
+  11.txt: aae769ce028045a9796d181a9ff439e0ed674b4530009902c3e01fe56ae84ec1
+  12.txt: 4650f3e365a6b56cdfbb72870726f843aaeaf1f6728a7547b802aa46d915a8b3
+  13.txt: bf8c5aae8880a05bc8dcbab39d2c5aeebebb0000725ea94bd662caec67e37d5a
+  14.txt: 0b17211cbd452560a5d64b3cd2236056532ab89c658fa5a5db5c8b6463b5285d
+  15.txt: c1fcf9ca76c3d02f8fe255b0573558b4f3e07f94a271ad71416d6b10a6e3b7d7
+  16.txt: 4fbc7804bbf264417b5283cb2f709a65e0c461a107cb7e6d8839e4d5781565d4
+  17.txt: 28c90d9227de83d774969018a681e8d0ef6ea88da710c1453b77b1bdaaf08866
+  18.txt: 84fe3238d2e1f97c9d3e9d9cfdaacbefe1547e03eb533bda951a79be61d604a5
+  19.txt: 64eed7e88c8505ecc160d7dcb4d74797c40502c887b70969eeaab73d9afc419f
+  20.txt: 38d9f5c6f8c2bbb954223eb296ae201a2e07dc5ce6e1150ea7dfe9f1c7091aa1
+  21.txt: 3606ac0946f0fea7be43b6e82e0489920976de3c1f579d6fe775ecf412ea2ecd
+  22.txt: b34bd237b9816413d3de5bdb50f1201d511a89f4abf1790e24fe34bb1b9ac610
+  23.txt: ab8b0a11aee9a04ad1d6a3971920c56ddc2bd8c5ecc4800b544bf92eb7afdfb5
+  24.txt: 0cec46d78b383c4b2ddff4dc6ec8b5dbbfe9ffb05829552b52ae99c019a4cedd

@@ -1,7 +1,10 @@
 # Work card. Empty fields ("") are filled in later, when you know the answer.
 id: bustani-iliad
 work: iliad
+author: homer
 kind: translation
+folder: ara-bustani                # the text's folder name: language (3 letters) + translator
+format: verse
 language: ar
 script: Arab
 title: "إلياذة هوميروس معربة نظما وعليها شرح تاريخي أدبي"
@@ -37,6 +40,11 @@ ocr:
   cer_kraken: ""
   cer_archive: ""
   chosen: ""
+
+proof:                           # filled in when the whole text has been read against the scans
+  checked_by: ""                 # who did the final reading
+  checked_on: ""                 # when it was finished, e.g. 2027-01-15
+  notes: ""                      # anything a later reader should know
 
 status: queued
 log:

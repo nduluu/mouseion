@@ -1,0 +1,22 @@
+# Card for this text in the library. The master copy is 01.txt … next to it.
+folder: cat-roure
+work: iliad
+author: homer
+kind: translation
+record: roure
+language: ca
+script: Latn
+format: prose
+align: book
+title: Iliada
+translators:
+- name: Conrad Roure i Bofill
+  died: 1928
+published: '1879'
+edition: ''
+place_publisher: Barcelona
+rights:
+  pd_reason: creators died 1928; checked by Mouseion's per-country rules
+digitised_by: Wikisource, transcription of the Barcelona 1879 edition (CC BY-SA 4.0)
+checked_by: the source project (Wikisource)
+status: published

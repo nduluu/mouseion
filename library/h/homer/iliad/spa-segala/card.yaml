@@ -1,0 +1,22 @@
+# Card for this text in the library. The master copy is 01.txt … next to it.
+folder: spa-segala
+work: iliad
+author: homer
+kind: translation
+record: segala
+language: es
+script: Latn
+format: prose
+align: passages
+title: La Ilíada
+translators:
+- name: Luis Segalá y Estalella
+  died: 1938
+published: '1908'
+edition: prose
+place_publisher: 'Barcelona: Montaner y Simón'
+rights:
+  pd_reason: creators died 1938; checked by Mouseion's per-country rules
+digitised_by: Wikisource, transcription of the 1908 Barcelona edition (Montaner y Simón) (CC BY-SA 4.0)
+checked_by: the source project (Wikisource)
+status: published

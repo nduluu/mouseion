@@ -1,0 +1,7 @@
+# The work. Its editions and translations are listed in the record named below.
+id: odyssey
+titles:
+  en: Odyssey
+  grc: Ὀδύσσεια
+original_language: grc
+record: data/works/odyssey/work.json

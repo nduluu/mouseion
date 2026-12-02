@@ -1,0 +1,7 @@
+# The work. Its editions and translations are listed in the record named below.
+id: iliad
+titles:
+  en: Iliad
+  grc: Ἰλιάς
+original_language: grc
+record: data/works/iliad/work.json

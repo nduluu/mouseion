@@ -1,7 +1,8 @@
 # Mouseion text pipeline (laptop)
 
 Small scripts for collecting public-domain texts on a Mac (Apple Silicon, 8 GB RAM is enough).
-The step-by-step guide is `docs/mouseion-pipeline-guide.pdf`.
+The step-by-step guides are `docs/mouseion-pipeline-guide.pdf` (scans to text) and
+`docs/mouseion-library-guide.pdf` (from a checked text to the website, with GitHub Desktop and a trial run).
 
 | Script | What it does |
 |---|---|
@@ -17,6 +18,8 @@ The step-by-step guide is `docs/mouseion-pipeline-guide.pdf`.
 | `workcard.yaml` | Template: one card per work, recording sources, rights and progress. |
 | `cards/` | Ready-made cards for the three pilot books (copy them to the drive). |
 | `check_cards.py` | Checks that every card on the drive can be read, and lists the fields still empty. |
+| `publish.sh` | Checks a finished book (card and text) and copies it into the library, on the drive and in `~/mouseion/library/` for GitHub. `--check` only checks. |
+| `trial/` | A practice card and text for the trial run in `docs/mouseion-library-guide.pdf`. |
 
 Everything writes to the external drive (default `/Volumes/Mouseion`; change it with `export MOUSEION_DRIVE=/Volumes/YourDrive`).
 

@@ -1,0 +1,32 @@
+# Where this digital text came from. 'files' are fingerprints (SHA-256) of the master copy:
+# if a file changes, its fingerprint changes too.
+source: Wikisource, transcription of the 1908 Barcelona edition (Montaner y Simón) (CC BY-SA 4.0)
+url: https://es.wikisource.org/wiki/La_Il%C3%ADada_%28Luis_Segal%C3%A1_y_Estalella%29
+licence: CC BY-SA 4.0
+retrieved: '2026-11-21'
+converted_with: tools/import_wikisource.py
+files:
+  01.txt: 2c5f9f3a4eba2ce438a01dc6b0671ffb73c08cb9da08823b22b077936c610295
+  02.txt: 8203fe54b5f985585a027cec32510636effd5ca2d4b8a4ead4ab76d0d90eeebf
+  03.txt: c45020f8e74e16603922bbfe29acbb4ea2f220aea5b9870153522005489cc92f
+  04.txt: 9e21b317659238fc3e6dabcf1687d4128966d30b887a3714d21eab7cff778bd3
+  05.txt: b214e661feed1eff1e0fcd8961bd2d056f43842e151c885ed77924c995203d2a
+  06.txt: 882890b486db5c6d2cefc8af415f5ceb1e9599f17a2cbeb665034285cc860ae5
+  07.txt: 2aa9cce3569aa570457c6e024d794a67d09d4cbfef4bfba286cb77bc8e4ddee1
+  08.txt: 65efc87fefe4929ef5e7466554e330ef5252b4a01e51953b5350e7e329da2073
+  09.txt: 0a1f8c3caa7c7e64a87bbe50cd175f88e73f5c0afe7ebbda8eea8ff174e8e23d
+  10.txt: eabda3b5593d120e78b435213f111ec1ab441dce46bbb93ea851fb61d38f064e
+  11.txt: 07b1391f5bc387bd26d0b32d7fb4754c8e9f547d2953fba2f28aaee1d29c93bf
+  12.txt: 4cdaa64b184585255efcb5f6fd1bfc553acb958981486285508d6c0aeb2afde5
+  13.txt: 3a80624e3a4944d42bbd3b21c753ae3cbdde3d0e5d7a446925198e1126b31ba0
+  14.txt: dff4a203995bd93a9735af12cdf907c8d1a3f689a4acbf6bf723d96b71506d54
+  15.txt: f783c0cebb408c088c98f8bcde78a8ca5fc8b369c20fb67ad53cd052b900dccd
+  16.txt: 2432b8a0d0b29af59c1cc7ef920e0fb50f33ec3615699abcef41dbd966925791
+  17.txt: eaa9d2282eb9a56aebdbe77840290407fc99e88a36762b26cad226d062d472aa
+  18.txt: de87e7314173a912812cbb39c269404892faf57c457afae59ec227d9f63393ae
+  19.txt: aba16b803cc9755f0642b4f54bf531fc478824f61432bcbfbc69d5e854be93e4
+  20.txt: 5694e0b6cffea295763c0ff8157904749da6cadfb3ba4c0616bf28fdf462bab9
+  21.txt: 3422dfb37f595830cb8b210be110e3be80e84bcbdabd23d9e02cf9fe0928ed1b
+  22.txt: 248261fbef865364611d8aaa1c7875aad58e19d9b99df1ce5274888430a0c13c
+  23.txt: 5cd2d509911f03e8675d779d07868a515c34d6b8ddb3fc3a8d4a6bf8d56bdf14
+  24.txt: 54747906063b20d7e7a50f49c46d0269101d4a6b78bbe3bc665e6b3824011f95

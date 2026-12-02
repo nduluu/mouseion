@@ -1,0 +1,22 @@
+# Card for this text in the library. The master copy is 01.txt … next to it.
+folder: rus-gnedich
+work: iliad
+author: homer
+kind: translation
+record: gnedich
+language: ru
+script: Cyrl
+format: verse
+align: lines
+title: Илиада
+translators:
+- name: Николай Гнедич
+  died: 1833
+published: '1829'
+edition: ''
+place_publisher: Saint Petersburg
+rights:
+  pd_reason: creators died 1833; checked by Mouseion's per-country rules
+digitised_by: Wikisource, from the Moscow 1978 edition (Khudozhestvennaya literatura) (CC BY-SA 4.0)
+checked_by: the source project (Wikisource)
+status: published

@@ -1,0 +1,21 @@
+# Card for this text in the library. The master copy is 01.txt … next to it.
+folder: eng-murray
+work: iliad
+author: homer
+kind: translation
+record: murray
+language: en
+script: Latn
+format: prose
+title: The Iliad, with an English translation (Loeb Classical Library)
+translators:
+- name: A. T. Murray
+  died: 1940
+published: 1924–1925
+edition: Loeb Classical Library, Greek and English, 2 vols.
+place_publisher: 'London: Heinemann; New York: Putnam'
+rights:
+  pd_reason: creators died 1940; checked by Mouseion's per-country rules
+digitised_by: Perseus Digital Library, Tufts University (CC BY-SA 4.0)
+checked_by: the source project (Perseus Digital Library)
+status: published

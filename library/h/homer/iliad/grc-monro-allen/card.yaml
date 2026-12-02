@@ -1,0 +1,23 @@
+# Card for this text in the library. The master copy is 01.txt … next to it.
+folder: grc-monro-allen
+work: iliad
+author: homer
+kind: original
+record: monroallen
+language: grc
+script: Grek
+format: verse
+title: Homeri Opera (Oxford Classical Texts)
+editors:
+- name: David B. Monro
+  died: 1905
+- name: Thomas W. Allen
+  died: 1950
+published: '1920'
+edition: Oxford Classical Texts, 3rd edition (first 1902)
+place_publisher: 'Oxford: Clarendon Press'
+rights:
+  pd_reason: creators died 1905, 1950; checked by Mouseion's per-country rules
+digitised_by: Perseus Digital Library, Tufts University (CC BY-SA 4.0)
+checked_by: the source project (Perseus Digital Library)
+status: published

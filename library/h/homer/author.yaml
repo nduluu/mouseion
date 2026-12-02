@@ -1,0 +1,6 @@
+# The author. Names in every language are in the record named below.
+id: homer
+names:
+  en: Homer
+  grc: Ὅμηρος
+record: data/authors/homer.json

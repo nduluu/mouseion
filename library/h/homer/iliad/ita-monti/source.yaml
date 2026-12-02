@@ -1,0 +1,32 @@
+# Where this digital text came from. 'files' are fingerprints (SHA-256) of the master copy:
+# if a file changes, its fingerprint changes too.
+source: Wikisource, transcription of the 4th edition (1825), revised by the translator (CC BY-SA 4.0)
+url: https://it.wikisource.org/wiki/Iliade_%28Monti%29
+licence: CC BY-SA 4.0
+retrieved: '2026-11-21'
+converted_with: tools/import_wikisource.py
+files:
+  01.txt: bae98d24c24ac77bdb3d741d339049584d4751377f48bf4e289d90c4ba212dec
+  02.txt: 9e5f9cfc8a767b71f347eb80532affb61af1ebdbd17772b7e07a4bceaee0aae2
+  03.txt: 71ae2891428d0c0beba097f410ee5392cdea8effbe579d06df12bf80c7016aff
+  04.txt: 67947aa1da09ce18311fff7eb1194f9d7b510c48373ce880be7e461fcebbf536
+  05.txt: e903674015bb662f12d74bfd4b7b69d8cd3cda998d13a3b33ddff8d461ffc77c
+  06.txt: 6d97db8534fbc32b46f104970ea00bf38861563109ddb2523975d789c5eaa892
+  07.txt: 5f386d05828f1a73a09d13608fd9b5de1426c4898b9a67a65d6b5c7ad59933ad
+  08.txt: 2761856cbc81fb55e671551b064e57e67e89931c8e32f89c58aa665f90275af3
+  09.txt: bb83c9418f818b3ef9baa8a93ca95b87ac52cd30282bc5c8e32e6cd98395c55c
+  10.txt: 3e35427a67c44f1acb1519224a44c7d8f3ef4d486b3eb9c894cefefc5a6c89f1
+  11.txt: 141ecdde48b938aff717f634c746e265042b9b153bc0d3b849eccbe56529d573
+  12.txt: d7d6de014a4c09ef9c134b6dc599954afd70d5a1555ee5f47aad21e74c42c63d
+  13.txt: b9c07570517719b388062514e7b8bcd920e1f2fbf99ff1b3e5bcbc8d7164b837
+  14.txt: f0a47362e3e841ba8eae8f61322470c1e38f4a2f715bcc3f0520dbae10fe7867
+  15.txt: 77207e7e9a3bac8ac8f8558a5371d9dfa1ee6bfa35e36d096145ddb037f1b921
+  16.txt: 7922ddee03c0cb6fd5bad5a07e0d3120c5aa4f70a1942eb466a316ef1728db70
+  17.txt: 787b5f771a373e517fe752e02f3fcdddcb09626c09e73fe48c8f41ab7cde8fee
+  18.txt: 4c23fbc024b1219d8e43ad0addd0ff4f6f5823ff3a23c89d9b58e9bb97d29632
+  19.txt: b395a4caf9f1f58ea2f6c017b60d1b7c10c02f510a54c065debe896b80389a56
+  20.txt: e8c82c31dce80b52157dc9e032ffdce82372953382a9a8c60a360f746bb70ebc
+  21.txt: 11bd09614c2d4ae3dcdaef5aecbd12b4023c1882f97a3045c984c6e8bf897b21
+  22.txt: c6c34618b9a5d9ebbc651d6ffba0dad39001ddce4ca12f9045bc1faa5856268f
+  23.txt: f56e45e4f11b090d6c91e8b19dad60fe8b8681fafe9843cd3f80fef6069bd8a2
+  24.txt: 747edd82adb410d3bb49c4bc2e6b44ae35501f7abda9962cf4c9ee5807640464

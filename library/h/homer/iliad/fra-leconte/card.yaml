@@ -1,0 +1,22 @@
+# Card for this text in the library. The master copy is 01.txt … next to it.
+folder: fra-leconte
+work: iliad
+author: homer
+kind: translation
+record: lecontedelisle
+language: fr
+script: Latn
+format: prose
+align: book
+title: Iliade
+translators:
+- name: Leconte de Lisle
+  died: 1894
+published: '1866'
+edition: prose
+place_publisher: 'Paris: A. Lemerre'
+rights:
+  pd_reason: creators died 1894; checked by Mouseion's per-country rules
+digitised_by: Wikisource, transcription of the Paris 1866 edition (Alphonse Lemerre) (CC BY-SA 4.0)
+checked_by: the source project (Wikisource)
+status: published

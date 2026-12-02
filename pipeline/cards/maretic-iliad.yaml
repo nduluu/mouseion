@@ -1,7 +1,10 @@
 # Work card. Empty fields ("") are filled in later, when you know the answer.
 id: maretic-iliad
 work: iliad
+author: homer
 kind: translation
+folder: hrv-maretic                # the text's folder name: language (3 letters) + translator
+format: verse
 language: hr
 script: Latn
 title: "Iliada"
@@ -36,6 +39,11 @@ ocr:
   cer_tesseract_standard: ""
   cer_archive: ""
   chosen: ""
+
+proof:                           # filled in when the whole text has been read against the scans
+  checked_by: ""                 # who did the final reading
+  checked_on: ""                 # when it was finished, e.g. 2027-01-15
+  notes: ""                      # anything a later reader should know
 
 status: queued
 log:

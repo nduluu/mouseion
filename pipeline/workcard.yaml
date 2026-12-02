@@ -2,7 +2,10 @@
 # Ready-made cards for the pilot books are in pipeline/cards/. Check cards with pipeline/check_cards.py.
 id: mendes-iliad                 # short, lowercase, no spaces; becomes the folder name
 work: iliad                      # Mouseion work id (data/works/<id>)
+author: homer                    # Mouseion author id (small letters, no spaces)
 kind: translation                # original | translation | commentary
+folder: por-mendes               # the text's folder name: language (3 letters) + translator, never changed later
+format: verse                    # verse | prose
 language: pt                     # ISO 639 code of the text
 script: Latn                     # Latn, Grek, Arab, Cyrl, Hebr, Deva, Hans, Hant, Jpan, …
 title: "Iliada de Homero: em verso portuguez"
@@ -36,6 +39,11 @@ ocr:
   cer_tesseract: ""
   cer_vision: ""
   chosen: ""
+
+proof:                           # filled in when the whole text has been read against the scans
+  checked_by: ""                 # who did the final reading
+  checked_on: ""                 # when it was finished, e.g. 2027-01-15
+  notes: ""                      # anything a later reader should know
 
 status: queued                   # queued | fetched | pages | ocr | proofing | structured | imported
 log:

@@ -1,0 +1,22 @@
+# Card for this text in the library. The master copy is 01.txt … next to it.
+folder: deu-voss
+work: odyssey
+author: homer
+kind: translation
+record: voss
+language: de
+script: Latn
+format: verse
+align: lines
+title: Homers Odüßee
+translators:
+- name: Johann Heinrich Voß
+  died: 1826
+published: '1781'
+edition: first version
+place_publisher: 'Hamburg: published by the author'
+rights:
+  pd_reason: creators died 1826; checked by Mouseion's per-country rules
+digitised_by: Deutsches Textarchiv, Berlin-Brandenburgische Akademie der Wissenschaften (CC BY-SA 4.0)
+checked_by: the source project (Deutsches Textarchiv)
+status: published
