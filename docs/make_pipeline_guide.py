@@ -171,10 +171,10 @@ s += [table([
     ["Book", "<i>Iliada de Homero: em verso portuguez</i>, Manuel Odorico Mendes (died 1864)",
      "<i>Iliada</i> (1883); catalogue gives no translator, probably Tomo Maretić (died 1938): confirm on the title page",
      "<i>Ilyādhat Hūmīrūs</i>, Sulaymān al-Bustānī (died 1925): verse translation with a long historical commentary"],
-    ["Archive item", C("iliadadehomeroe00mendgoog"), C("homerova-iliada-1883"), C("20221225_20221225_1724")],
-    ["What it offers", "Google scan, 357 pages; PDF and the Archive's own OCR text; no full-quality page images",
+    ["Archive item", C("iliadadehomer00home"), C("homerova-iliada-1883"), C("20221225_20221225_1724")],
+    ["What it offers", "Library of Congress copy: full-quality page images at 500 ppi (357 MB), PDF, the Archive's own OCR text",
      "Full-quality page images (104 MB), PDF, the Archive's OCR text", "600 ppi page images (1.08 GB), PDF, the Archive's OCR text"],
-    ["What it teaches", "The basic loop: pages → OCR → measure → proofread. Latin script with accents; long s possible; Google-scan artefacts",
+    ["What it teaches", "The basic loop: pages → OCR → measure → proofread. Latin script with accents; long s possible; an existing transcription in modern spelling to compare with",
      "Diacritics (č ć š ž đ); metadata that cannot be trusted (it claims 72 ppi)",
      "Right-to-left, connected script, vowel signs; separating verse from commentary; the catalogue says the language is Urdu (wrong)"],
     ["Engines to compare", "Tesseract " + C("por") + " vs Apple Vision " + C("pt-BR"), "Tesseract " + C("hrv") + " (best) vs standard " + C("hrv") + " vs the Archive’s OCR (Apple Vision has no Croatian)",
@@ -294,19 +294,19 @@ s += [P("<b>Evening 5: a Track A import, to see the whole road once.</b> Polylas
 
 # ---------------------------------------------------------------- 8 pilot 1
 s += [CondPageBreak(70 * mm), P("8. Week 2: pilot 1, Portuguese 1874 (the basic loop)", h2)]
-s += [P("<b>Step 1: download.</b> This scan has no full-quality page images, so take the PDF and the Archive's own OCR text.")]
+s += [P("<b>Step 1: download.</b> Take the Library of Congress copy: full-quality page images at 500 ppi (357 MB), and the Archive's own OCR text.")]
 s += block("""
 cd ~/mouseion
-bash pipeline/fetch_ia.sh iliadadehomeroe00mendgoog pdf
-bash pipeline/fetch_ia.sh iliadadehomeroe00mendgoog txt
+bash pipeline/fetch_ia.sh iliadadehomer00home jp2
+bash pipeline/fetch_ia.sh iliadadehomer00home txt
 """)
-s += [P("<b>Step 2: look before you OCR.</b> Open the PDF (Preview, sidebar thumbnails). On the work card note: where book 1 starts "
+s += [P("<b>Step 2: look before you OCR.</b> Leaf through the book on archive.org/details/iliadadehomer00home. On the work card note: where book 1 starts "
         "(page number of the file), whether pages are missing or doubled, footnotes, running headers, curved pages. "
         "This 10-minute look prevents most surprises.")]
-s += [P("<b>Step 3: pages.</b> Turn the PDF into page images (a few minutes):")]
+s += [P("<b>Step 3: pages.</b> Turn the download into page images (a while: 360 large pages):")]
 s += block("""
-IN=/Volumes/Mouseion/inbox/iliadadehomeroe00mendgoog
-bash pipeline/pages.sh mendes-iliad $IN/iliadadehomeroe00mendgoog.pdf
+IN=/Volumes/Mouseion/inbox/iliadadehomer00home
+bash pipeline/pages.sh mendes-iliad $IN/iliadadehomer00home_jp2.zip
 """)
 s += [P("<b>Step 4: OCR a sample of 5 pages with two engines.</b> Pick 5 ordinary pages of verse, e.g. 40–44:")]
 s += block("""
@@ -420,7 +420,7 @@ s += [P("Docling OCR engines: docling-project.github.io/docling/concepts/OCR/ ·
         "developer.apple.com/documentation/vision/recognizetextrequest, WWDC 2025 session 272 · OCRmyPDF Apple Vision plugin: "
         "github.com/mkyt/OCRmyPDF-AppleOCR · Surya: pypi.org/project/surya-ocr · Kraken: github.com/mittagessen/kraken, kraken.re · "
         "Kraken models for many scripts (Zenodo record 21788405) · OCR of classical commentaries with polytonic Greek: arXiv 2110.06817 · "
-        "Pilot items: archive.org/details/iliadadehomeroe00mendgoog, …/homerova-iliada-1883, …/20221225_20221225_1724 (checked 25 November 2026).", small)]
+        "Pilot items: archive.org/details/iliadadehomer00home, …/homerova-iliada-1883, …/20221225_20221225_1724 (checked 25 December 2026).", small)]
 
 doc.build(s)
 print("written", OUT)

@@ -11,7 +11,7 @@ title: "Iliada de Homero: em verso portuguez"
 translator: "Manuel Odorico Mendes"
 translator_died: 1864
 published: 1874
-place_publisher: ""
+place_publisher: "Rio de Janeiro: Typ. Guttemberg"
 
 rights:
   pd_reason: "translator died 1864, more than 70 years ago"
@@ -20,10 +20,10 @@ rights:
   checked_on: ""
 
 sources:
-  digital_text: "not searched yet"
-  scans: "https://archive.org/details/iliadadehomeroe00mendgoog"
-  scan_quality: "Google scan, 357 pages; no full-quality page images, PDF only"
-  scan_terms: "Google Books scan: Google asks for non-commercial use"
+  digital_text: "https://pt.wikisource.org/wiki/Ilíada_(Odorico_Mendes) (complete, 13116 verses, but in modern spelling; the 1874 spelling is not transcribed)"
+  scans: "https://archive.org/details/iliadadehomer00home"
+  scan_quality: "Library of Congress copy, 360 images at 500 ppi (jp2). Weaker second copy: iliadadehomeroe00mendgoog"
+  scan_terms: "Library of Congress: unaware of any copyright restrictions"
 
 layout:
   columns: ""
