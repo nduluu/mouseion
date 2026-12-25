@@ -1,0 +1,27 @@
+# Card for this text in the library. The master copy is 01.txt … next to it.
+folder: por-mendes-moderna
+work: iliad
+author: homer
+kind: translation
+record: mendes-moderna
+language: pt
+script: Latn
+format: verse
+align: book
+title: Ilíada (grafia moderna)
+translators:
+- name: Manuel Odorico Mendes
+  died: 1864
+published: '1874'
+edition: in modern spelling
+place_publisher: 'Rio de Janeiro: Typ. Guttemberg'
+rights:
+  pd_reason: translator died 1864, more than 70 years ago
+  checked_by: ''
+  checked_on: ''
+digitised_by: Wikisource, with the spelling modernised by its volunteers (CC BY-SA 4.0)
+source_url: https://pt.wikisource.org/wiki/Il%C3%ADada_%28Odorico_Mendes%29
+checked_by: the source project (Wikisource); compared by computer with the 1874 edition
+checked_on: '2026-12-25'
+notes: 'Text of the 1874 edition in modern spelling. All 13116 verses, the number the 1874 edition gives, were found in the same order in the machine reading of the Library of Congress copy (one line unreadable there: 1.8). 73 damaged apostrophes repaired. The notes Mendes printed after each book are not included. The 1874 spelling is prepared separately as por-mendes.'
+status: published

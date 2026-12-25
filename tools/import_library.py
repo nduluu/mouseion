@@ -100,8 +100,10 @@ def text_info(card, existing):
         t["source"] = "Mouseion"
         if card.get("scans"):
             t["sourceUrl"] = card["scans"]
-    elif not t.get("source"):
-        t["source"] = card.get("digitised_by", "")
+    else:
+        t["source"] = t.get("source") or card.get("digitised_by", "")
+        if card.get("source_url"):
+            t["sourceUrl"] = card["source_url"]
     if card.get("pages_edition") or card.get("pages_scan"):
         t["pages"] = {k: v for k, v in (("edition", card.get("pages_edition")), ("scan", card.get("pages_scan"))) if v}
     return t

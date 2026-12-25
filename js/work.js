@@ -716,7 +716,10 @@ const Work = (() => {
         const c = p.data.lineCounts;
         head.appendChild(el("p", "reader-note", t("lineDrift", { a: c.translation, b: c.original })));
       } else if (p.align === "book" && p.data.lines) {
-        head.appendChild(el("p", "reader-note", t("numberPairing")));
+        // Mendes, for one, needs fewer lines than Homer; most need more.
+        const orig = panes.find((x) => x.data && x.kind === "orig" && x.data.lines);
+        const count = (x) => x.data.lines[x.data.lines.length - 1][0];
+        head.appendChild(el("p", "reader-note", t(orig && count(p) < count(orig) ? "numberPairingShorter" : "numberPairing")));
       } else if (p.data.passages && p.data.passages.every((x) => x.from == null)) {
         head.appendChild(el("p", "reader-note", t("bookOnly")));
       }

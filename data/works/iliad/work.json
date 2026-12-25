@@ -1364,6 +1364,50 @@
         }
       ],
       "needsReview": true
+    },
+    {
+      "id": "mendes",
+      "lang": "pt",
+      "title": "Iliada de Homero: em verso portuguez",
+      "date": "1874",
+      "year": 1874,
+      "creators": [
+        {
+          "name": "Manuel Odorico Mendes",
+          "died": 1864
+        }
+      ],
+      "edition": "in the spelling of 1874",
+      "publisher": "Rio de Janeiro: Typ. Guttemberg"
+    },
+    {
+      "id": "mendes-moderna",
+      "lang": "pt",
+      "title": "Ilíada (grafia moderna)",
+      "date": "1874",
+      "year": 1874,
+      "creators": [
+        {
+          "name": "Manuel Odorico Mendes",
+          "died": 1864
+        }
+      ],
+      "edition": "in modern spelling",
+      "publisher": "Rio de Janeiro: Typ. Guttemberg",
+      "text": {
+        "path": "texts/por-mendes-moderna",
+        "format": "verse",
+        "align": "book",
+        "source": "Wikisource, with the spelling modernised by its volunteers (CC BY-SA 4.0)",
+        "sourceUrl": "https://pt.wikisource.org/wiki/Il%C3%ADada_%28Odorico_Mendes%29",
+        "versions": [
+          {
+            "v": 1,
+            "date": "2026-12-25",
+            "note": "First published on Mouseion."
+          }
+        ]
+      }
     }
   ]
 }

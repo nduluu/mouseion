@@ -1316,3 +1316,9 @@ Object.assign(I18N.ru, {
     pdUnknown: "The date of death of its creator is not recorded yet, so its public-domain date cannot be worked out.",
   });
 })();
+
+// A translation with fewer lines than the original (e.g. Mendes, in Portuguese).
+(function () {
+  I18N.en.numberPairingShorter = "Lines are paired by number, as in the original. This translation numbers its own lines and is shorter, so its content runs ahead of the Greek line with the same number.";
+  I18N.pt.numberPairingShorter = "Os versos são emparelhados pelo número, como no original. Esta tradução numera os seus próprios versos e é mais curta, por isso o seu conteúdo adianta-se ao verso grego com o mesmo número.";
+})();
