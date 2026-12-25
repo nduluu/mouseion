@@ -4,8 +4,10 @@
 const Search = (() => {
   const { t, el, searchCatalog, workCard, authorCard } = M;
   let els = null;
+  let token = 0;
 
   async function run(q) {
+    const my = ++token;
     q = (q || "").trim();
     els.input.value = q;
     els.results.textContent = "";
@@ -19,6 +21,7 @@ const Search = (() => {
     } catch (e) {
       console.error(e);
     }
+    if (my !== token) return; // a newer search started meanwhile
     els.results.textContent = "";
     if (!works.length && !authors.length) {
       els.results.appendChild(el("p", "search-empty", t("nothingFound")));

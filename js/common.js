@@ -9,7 +9,7 @@ const M = (() => {
   function t(key, vars) {
     const l = lang();
     let s = (I18N[l] && I18N[l][key]) || I18N.en[key] || key;
-    for (const k in vars || {}) s = s.replace("{" + k + "}", vars[k]);
+    for (const k in vars || {}) s = s.split("{" + k + "}").join(vars[k]);
     return s;
   }
 
@@ -48,6 +48,89 @@ const M = (() => {
     return known ? known.n : code;
   }
 
+  // ---------- the signed-in account ----------
+  //
+  // Accounts live in this browser for now: "mouseion.user" is who is signed
+  // in. Settings (theme, first day of the week, citation format) are also
+  // kept per e-mail address, so signing out and in again brings them back.
+  // Lists (notes, favourites) are kept per e-mail address under their own key.
+  const USER_KEY = "mouseion.user", SETTINGS_KEY = "mouseion.settings";
+
+  function readStore(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key) || "null") || fallback; } catch (e) { return fallback; }
+  }
+
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+
+  const user = () => {
+    const u = readStore(USER_KEY, null);
+    return u && u.email ? u : null;
+  };
+  const accountId = () => { const u = user(); return u && u.email.toLowerCase(); };
+
+  function keepSettings(u) {
+    const all = readStore(SETTINGS_KEY, {});
+    const { name, email, ...settings } = u;
+    all[email.toLowerCase()] = settings;
+    writeStore(SETTINGS_KEY, all);
+  }
+
+  function signIn(name, email) {
+    const u = Object.assign({ theme: "system" }, readStore(SETTINGS_KEY, {})[email.toLowerCase()], { name, email });
+    writeStore(USER_KEY, u);
+    keepSettings(u);
+    return u;
+  }
+
+  // Change settings of the signed-in account.
+  function updateUser(patch) {
+    const u = user();
+    if (!u) return null;
+    Object.assign(u, patch);
+    writeStore(USER_KEY, u);
+    keepSettings(u);
+    return u;
+  }
+
+  function signOut() {
+    const u = user();
+    if (u) keepSettings(u);
+    localStorage.removeItem(USER_KEY);
+  }
+
+  // The signed-in account's list under a key ([] when signed out).
+  function accountList(key) {
+    const id = accountId();
+    const list = id && readStore(key, {})[id];
+    return Array.isArray(list) ? list : [];
+  }
+
+  function saveAccountList(key, list) {
+    const id = accountId();
+    if (!id) return false;
+    const all = readStore(key, {});
+    all[id] = list;
+    return writeStore(key, all);
+  }
+
+  // A short message at the foot of the page, with an optional link.
+  function toast(text, linkText, href) {
+    document.querySelectorAll(".toast").forEach((x) => x.remove());
+    const box = el("div", "toast");
+    box.setAttribute("role", "status");
+    box.appendChild(el("span", null, text + " "));
+    if (linkText) {
+      const a = el("a", null, linkText);
+      a.href = href;
+      a.addEventListener("click", () => box.remove());
+      box.appendChild(a);
+    }
+    document.body.appendChild(box);
+    setTimeout(() => box.remove(), 5000);
+  }
+
   // ---------- the catalogue (built by tools/build_catalog.py) ----------
   // Many small files, fetched as a page needs them and kept for the visit.
   const cache = new Map();
@@ -57,6 +140,8 @@ const M = (() => {
         if (!r.ok) throw new Error(path + ": HTTP " + r.status);
         return r.json();
       }));
+      // A failed download is not remembered, so the next try can succeed.
+      cache.get(path).catch(() => cache.delete(path));
     }
     return cache.get(path);
   }
@@ -136,7 +221,8 @@ const M = (() => {
     return card;
   }
 
-  return { lang, t, pick, el, langName, catalogIndex, workInfo, authorInfo, termInfo, authorsByLetter, cards,
+  return { user, accountId, signIn, signOut, updateUser, accountList, saveAccountList, toast, getData,
+    lang, t, pick, el, langName, catalogIndex, workInfo, authorInfo, termInfo, authorsByLetter, cards,
     searchCatalog, termName, workCard, authorCard };
 })();
 window.M = M;

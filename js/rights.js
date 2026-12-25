@@ -55,12 +55,18 @@ const Rights = (() => {
   function pdYear(edition, country) {
     const creators = edition.creators || [];
     if (!creators.length) return -Infinity;
-    if (creators.some((c) => c.died == null)) return null;
-    const died = Math.max(...creators.map((c) => c.died));
     if (country === "US" && edition.year != null && edition.year < 1978) {
       return edition.year + 96; // 95 years from publication
     }
+    if (creators.some((c) => c.died == null)) return null;
+    const died = Math.max(...creators.map((c) => c.died));
     return died + termFor(country, died) + 1;
+  }
+
+  // With no death year recorded: a recent edition's creator may be alive; an
+  // old one's dates are simply not known (yet).
+  function mayBeLiving(edition) {
+    return edition.year == null || edition.year > currentYear() - 80;
   }
 
   function currentYear() {
@@ -133,6 +139,6 @@ const Rights = (() => {
     return country === "US" ? 70 : LIFE_PLUS[country] || 50;
   }
 
-  return { lifeTerm, pdYear, isPD, survey, country, setCountry, countryName, countriesByName, startOf, COUNTRIES };
+  return { lifeTerm, mayBeLiving, pdYear, isPD, survey, country, setCountry, countryName, countriesByName, startOf, COUNTRIES };
 })();
 window.Rights = Rights;

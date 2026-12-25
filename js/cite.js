@@ -277,12 +277,8 @@ const Cite = (() => {
   };
 
   function userFormat() {
-    try {
-      const u = JSON.parse(localStorage.getItem("mouseion.user") || "null");
-      return u && u.citation && u.citation.template ? u.citation : null;
-    } catch (e) {
-      return null;
-    }
+    const u = M.user();
+    return u && u.citation && u.citation.template ? u.citation : null;
   }
 
   function mine(f, url, today) {
@@ -404,7 +400,7 @@ const Cite = (() => {
     }
     form.appendChild(styles);
     // Where to set up one's own format.
-    const signedIn = !!localStorage.getItem("mouseion.user");
+    const signedIn = !!M.user();
     const mineLink = el("a", "cite-mine-link", t(own ? "citeEditMine" : signedIn ? "citeMakeMine" : "citeSignInMine"));
     mineLink.href = "#/account";
     mineLink.addEventListener("click", () => dialog && dialog.close());

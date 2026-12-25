@@ -9,7 +9,6 @@
 // they are kept per account e-mail until there is a server.
 const Notes = (() => {
   const KEY = "mouseion.notes";
-  const USER_KEY = "mouseion.user";
   const MAX_QUOTE = 2000;
   const RTL = new Set(["ar", "arc", "dv", "fa", "he", "ps", "sd", "syr", "ug", "ur", "yi", "ckb"]);
 
@@ -23,10 +22,6 @@ const Notes = (() => {
     return e;
   }
 
-  function user() {
-    try { return JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch (e) { return null; }
-  }
-
   function dirOf(code) {
     const base = String(code || "").split("-")[0];
     const known = typeof LANGUAGES !== "undefined" && LANGUAGES.find((l) => l.c === base);
@@ -35,24 +30,9 @@ const Notes = (() => {
 
   // ---------- storage ----------
 
-  function readAll() {
-    try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; }
-  }
-
-  function list() {
-    const u = user();
-    if (!u) return [];
-    const mine = readAll()[u.email.toLowerCase()];
-    return Array.isArray(mine) ? mine : [];
-  }
-
-  function store(notes) {
-    const u = user();
-    if (!u) return false;
-    const all = readAll();
-    all[u.email.toLowerCase()] = notes;
-    try { localStorage.setItem(KEY, JSON.stringify(all)); return true; } catch (e) { return false; }
-  }
+  const user = () => M.user();
+  const list = () => M.accountList(KEY);
+  const store = (notes) => M.saveAccountList(KEY, notes);
 
   function put(note) {
     const notes = list().filter((n) => n.id !== note.id);
@@ -234,27 +214,15 @@ const Notes = (() => {
       save.type = "button";
       save.addEventListener("click", () => {
         const saved = Object.assign({}, note, { body: area.value, updated: new Date().toISOString() });
-        if (!put(saved)) { status.textContent = t("copyFailed"); return; }
+        if (!put(saved)) { status.textContent = t("saveFailed"); return; }
         dialog.close();
         if (onDone) onDone();
-        else toast();
+        else M.toast(t("saved"), t("myNotes"), "#/notes");
       });
       actions.append(cancel, save);
       form.appendChild(actions);
       setTimeout(() => area.focus(), 0);
     });
-  }
-
-  // "Saved." with a link to the notes, for a few seconds.
-  function toast() {
-    const box = el("div", "note-toast");
-    box.setAttribute("role", "status");
-    box.append(el("span", null, t("saved") + " "));
-    const a = el("a", null, t("myNotes"));
-    a.href = "#/notes";
-    box.appendChild(a);
-    document.body.appendChild(box);
-    setTimeout(() => box.remove(), 4000);
   }
 
   // ---------- the "My notes" page ----------
@@ -312,6 +280,6 @@ const Notes = (() => {
   // Paged view moves the text without a selection change.
   document.addEventListener("scroll", () => { if (bar && !bar.hidden) { const r = selectionInReader(); if (r) showBar(r); else hideBar(); } }, true);
 
-  return { renderPage, list };
+  return { renderPage, list, hideBar };
 })();
 window.Notes = Notes;

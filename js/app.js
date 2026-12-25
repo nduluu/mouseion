@@ -1,6 +1,5 @@
 (function () {
   const LANG_KEY = "mouseion.lang";
-  const USER_KEY = "mouseion.user";
 
   const gate = document.getElementById("language-gate");
   const site = document.getElementById("site");
@@ -46,7 +45,7 @@
     document.documentElement.dir = lang.rtl ? "rtl" : "ltr";
     langBtnLabel.textContent = lang.n;
     translatePage();
-    if (window.TimeCal) TimeCal.setLanguage(lang.c, !!lang.rtl);
+    if (window.TimeCal) TimeCal.setLanguage(lang.c);
   }
 
   // ---------- Language gate ----------
@@ -286,34 +285,27 @@
 
   // ---------- Account ----------
 
-  function getUser() {
-    return JSON.parse(localStorage.getItem(USER_KEY) || "null");
-  }
+  const weekSelect = document.getElementById("week-select");
 
   function renderAccount() {
-    const user = getUser();
+    const user = M.user();
     signinForm.hidden = !!user;
     signedIn.hidden = !user;
-    if (user) {
-      accDisplay.textContent = user.name;
-      themeSelect.value = user.theme || "system";
-      // The personal citation format (js/cite.js).
-      if (window.Cite) {
-        Cite.renderSettings(document.getElementById("cite-settings"), user, (patch) => {
-          const now = getUser();
-          if (now) localStorage.setItem(USER_KEY, JSON.stringify(Object.assign(now, patch)));
-        });
-      }
-    }
+    if (!user) return;
+    accDisplay.textContent = user.name;
+    themeSelect.value = user.theme || "system";
+    for (const o of weekSelect.options) o.textContent = TimeCal.weekdayName(o.value);
+    weekSelect.value = user.weekStart || "monday";
+    Favorites.renderList(document.getElementById("favorites"));
+    // The personal citation format (js/cite.js).
+    Cite.renderSettings(document.getElementById("cite-settings"), user, M.updateUser);
   }
 
   themeSelect.addEventListener("change", () => {
-    const user = getUser();
-    if (!user) return;
-    user.theme = themeSelect.value;
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
-    applyTheme(user.theme);
+    if (M.updateUser({ theme: themeSelect.value })) applyTheme(themeSelect.value);
   });
+  // The calendar reads this when the home page is shown.
+  weekSelect.addEventListener("change", () => M.updateUser({ weekStart: weekSelect.value }));
 
   // ---------- Navigation (hash routing) ----------
 
@@ -336,10 +328,12 @@
 
   // Routes that share a section: author and category pages use "browse".
   const ALIASES = { authors: "browse", author: "browse" };
+  const isView = (name) => Object.hasOwn(VIEWS, name) || Object.hasOwn(ALIASES, name);
 
   function showView(route, params, args) {
-    let name = ALIASES[route] || route;
-    if (!VIEWS[name]) name = route = "home";
+    let name = isView(route) ? ALIASES[route] || route : "home";
+    if (name === "home") route = "home";
+    if (window.Notes) Notes.hideBar();
     for (const v in VIEWS) VIEWS[v].hidden = v !== name;
     document.title = "Mouseion"; // a work page sets its own title
     if (name === "browse" && window.Browse) Browse.render(route, args);
@@ -361,7 +355,7 @@
     if (!segs.length) return showView("home", params, []);
     const [name, ...args] = segs;
     if (name === "work") return args[0] ? showView("work", params, args) : showView("home", params, []);
-    if (VIEWS[name] || ALIASES[name]) return showView(name, params, args);
+    if (isView(name)) return showView(name, params, args);
     // Anything else names a work.
     const [text, book, ref] = args;
     if (text) params.set("slug", text);
@@ -413,19 +407,15 @@
       if (bad && !first) first = input;
     }
     if (first) { first.focus(); return; }
-    const existing = getUser();
-    const user = {
-      name: document.getElementById("acc-name").value.trim(),
-      email: document.getElementById("acc-email").value.trim(),
-      theme: (existing && existing.theme) || "system",
-    };
-    localStorage.setItem(USER_KEY, JSON.stringify(user));
+    const user = M.signIn(accName.value.trim(), accEmail.value.trim());
     applyTheme(user.theme);
     renderAccount();
+    Favorites.addPending();
+    Favorites.renderList(document.getElementById("favorites"));
   });
 
   document.getElementById("signout-btn").addEventListener("click", () => {
-    localStorage.removeItem(USER_KEY);
+    M.signOut();
     signinForm.reset();
     clearFieldErrors();
     applyTheme("system");
@@ -436,7 +426,7 @@
 
   document.getElementById("copyright-year").textContent = new Date().getFullYear();
 
-  const initUser = getUser();
+  const initUser = M.user();
   if (initUser && initUser.theme) applyTheme(initUser.theme);
 
   const saved = localStorage.getItem(LANG_KEY);

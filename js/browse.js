@@ -107,7 +107,10 @@ const Browse = (() => {
     const my = ++token;
     let a, idx, known;
     try {
-      [a, idx] = await Promise.all([fetch(`data/authors/${encodeURIComponent(id)}.json`).then((r) => r.json()), catalogIndex()]);
+      [a, idx] = await Promise.all([fetch(`data/authors/${encodeURIComponent(id)}.json`).then((r) => {
+        if (!r.ok) throw new Error("author " + id + ": HTTP " + r.status);
+        return r.json();
+      }), catalogIndex()]);
       known = await cards(a.works.filter((e) => e.work).map((e) => e.work), workInfo);
     } catch (e) {
       console.error(e);

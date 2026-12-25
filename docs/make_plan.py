@@ -303,7 +303,7 @@ phases = [
                            "DONE Split language and catalogue files.",
                            "DONE Text versions and permanent-link policy (see data/works/README.md).",
                            "DONE Master copy, card and source note per text (library/).",
-                           "Interface text: 137 of 170 languages done; finish the rest and have native speakers review them."]),
+                           "Interface text: translate the texts added since November (notes, versions, FAQ, ages, favourites) into every language, and have native speakers review all of it."]),
     ("Launch", ["Buy the domain; set up Cloudflare Pages as in section 6.",
                 "Publish terms of use, privacy policy, imprint and takedown process.",
                 "Deposit a first archived copy (Internet Archive or Zenodo)."]),

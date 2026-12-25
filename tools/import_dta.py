@@ -137,7 +137,8 @@ def convert(div, start_page=None):
         n += 1
         raw += 1
         counted[i] = raw
-        if i in printed and abs(printed[i] - n) <= 5:
+        # (a printed number lower than the count would repeat one: ignore it)
+        if i in printed and n <= printed[i] <= n + 5:
             n = printed[i]
         index_to_n[i] = n
         if start:

@@ -375,6 +375,14 @@
             "v": 1,
             "date": "2026-11-21",
             "note": "First published on Mouseion."
+          },
+          {
+            "v": 2,
+            "date": "2026-12-25",
+            "note": "Book 19: lines 91 to 94 renumbered; two different lines were both numbered 90.",
+            "books": [
+              19
+            ]
           }
         ]
       },

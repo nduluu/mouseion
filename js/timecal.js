@@ -28,13 +28,12 @@ const TimeCal = (() => {
     th: "buddhist", lo: "buddhist", km: "buddhist",
   };
 
-  const NEG_ERAS = new Set(["BC", "BCE", "B", "ERA0"]);
+  const NEG_ERAS = new Set(["BC", "BCE", "B", "BH", "ERA0"]);
   // 3400 BCE, noon UTC (astronomical year -3399)
   const START = (() => { const d = new Date(0); d.setUTCFullYear(-3399, 0, 1); return d.getTime() + DAY / 2; })();
-  const NOW = Date.now();
+  let NOW = Date.now(); // refreshed when the home page is shown again
 
-  let locale = "en";
-  // Locale actually used for month/weekday names and digits. Equals `locale`
+  // Locale actually used for month/weekday names and digits: the site language
   // when the browser has date data for it, else "en" — this avoids silently
   // falling back to the browser's own default locale (e.g. Italian) for the
   // ~100 languages without ICU calendar data.
@@ -66,7 +65,10 @@ const TimeCal = (() => {
       else if (p.type === "month") o.month = p.value;
       else if (p.type === "day") o.day = parseInt(p.value, 10);
     }
-    o.y = NEG_ERAS.has(o.era) ? 1 - o.year : o.year;
+    // Years before a calendar's own era, as signed numbers (1 before = 0).
+    if (c.id === "ethiopic" && o.era === "AA") o.y = o.year - 5500; // Amete Alem, counted from the Creation
+    else if (c.id === "coptic" && o.era !== "AM") o.y = 1 - o.year;
+    else o.y = NEG_ERAS.has(o.era) ? 1 - o.year : o.year;
     return o;
   }
 
@@ -152,9 +154,25 @@ const TimeCal = (() => {
   }
 
   function yearLabel(Y) {
+    if (cal.id === "coptic" && Y < 1) return nf().format(Y); // no name for the era before
     const s = yearStart(Y);
     if (s != null) return fmt(Y < 1 ? { year: "numeric", era: "short" } : { year: "numeric" }).format(s);
     return nf().format(Y);
+  }
+
+  // "501–402 BC", "1200–1299": a span of years. Before the common era the
+  // Gregorian years are counted backwards, with the era named.
+  function rangeLabel(a, b) {
+    if (cal.id !== "gregory" || a >= 1) return nf().format(a) + "–" + nf().format(b);
+    const f = fmt({ year: "numeric", era: "short" });
+    try { return f.formatRange(yearStart(a), yearStart(b)); } catch (e) { return f.format(yearStart(a)) + "–" + f.format(yearStart(b)); }
+  }
+
+  // The label at the start of a century on the strip: "500 BC", "1", "1200".
+  function centuryLabel(c) {
+    if (cal.id !== "gregory" || c > 0) return nf().format(c);
+    if (c === 0) return nf().format(1);
+    return fmt({ year: "numeric", era: "short" }).format(yearStart(c + 1));
   }
 
   function monthName(m) {
@@ -178,6 +196,7 @@ const TimeCal = (() => {
     const m = model();
     const c0 = Math.floor(m.startY / 100) * 100;
     els.track.textContent = "";
+    if (els.age) els.track.appendChild(els.age);
     for (let c = c0; c < m.endY; c += 100) {
       const cell = document.createElement("div");
       cell.className = "tl-cent";
@@ -185,14 +204,83 @@ const TimeCal = (() => {
       cell.style.width = w + "px";
       const lbl = document.createElement("span");
       lbl.className = "lbl";
-      lbl.textContent = nf().format(c);
+      lbl.textContent = centuryLabel(c);
       cell.appendChild(lbl);
       els.track.appendChild(cell);
     }
     els.track.appendChild(els.today);
     els.track.appendChild(els.marker);
     els.today.style.insetInlineStart = pos(m.endY, m) - 1 + "px";
+    placeAge();
     updateMarker();
+  }
+
+  // ---------- an age from the timeline viewer (js/ages.js) ----------
+
+  // Historical year (−800 = 800 BC, no year 0) → timestamp of its first day,
+  // or for `end` its last. null = today.
+  function yearTime(h, end) {
+    if (h == null) return NOW;
+    const d = new Date(0);
+    d.setUTCFullYear((h < 0 ? h + 1 : h) + (end ? 1 : 0), 0, 1);
+    return Math.min(NOW, d.getTime() - (end ? DAY / 2 : -DAY / 2));
+  }
+
+  // Years of the calendar in use, with a fraction: good to a year or so.
+  function yearsAt(ts) {
+    return model().endY - (NOW - ts) / DAY / cal.meanYear;
+  }
+
+  // "1492–1610", "800–52 BC", "1945–": an age's years in the calendar in use
+  // (years before that calendar begins are given in the common era).
+  function ageLabel(from, to) {
+    const inCal = cal.id === "gregory" || fields(yearTime(from)).y < 1 ? "gregory" : cal.id;
+    const one = (h) => {
+      const f = new Intl.DateTimeFormat(dispLocale + "-u-ca-" + inCal, {
+        year: "numeric", timeZone: "UTC", ...(h < 0 || inCal !== "gregory" || from < 0 ? { era: "short" } : {}),
+      });
+      return [f, yearTime(h) + DAY];
+    };
+    const [f, a] = one(from);
+    if (to == null) return f.format(a) + " –";
+    const [, b] = one(to);
+    if (from === to) return f.format(a);
+    try { return f.formatRange(a, b); } catch (e) { return f.format(a) + " – " + f.format(b); }
+  }
+
+  let shownAge = null;
+  function placeAge() {
+    if (!shownAge) return;
+    const m = model();
+    const a = Math.max(yearsAt(yearTime(shownAge.from)), Math.floor(m.startY / 100) * 100);
+    const b = yearsAt(yearTime(shownAge.to, true));
+    els.age.style.insetInlineStart = pos(a, m) + "px";
+    els.age.style.width = Math.max(3, pos(b, m) - pos(a, m)) + "px";
+  }
+
+  // Mark an age on the strip and open the calendar where it begins.
+  function showAge(age) {
+    if (els.age) els.age.remove();
+    shownAge = age;
+    els.age = document.createElement("div");
+    els.age.className = "tl-age";
+    const name = document.createElement("span");
+    name.textContent = age.name;
+    if (age.lang) name.lang = age.lang;
+    name.dir = "auto";
+    els.age.appendChild(name);
+    els.age.title = age.name + ", " + ageLabel(age.from, age.to);
+    els.track.prepend(els.age);
+    placeAge();
+    setState({ level: "century", Y: Math.floor(yearsAt(yearTime(age.from)) + 0.01) });
+    const width = parseFloat(els.age.style.width), box = els.track.parentElement;
+    const x = parseFloat(els.age.style.insetInlineStart);
+    scrollStrip(width < box.clientWidth - 40 ? x + width / 2 : x + box.clientWidth / 2 - 20);
+  }
+
+  function clearAge() {
+    if (els.age) els.age.remove();
+    els.age = shownAge = null;
   }
 
   function updateMarker() {
@@ -220,7 +308,12 @@ const TimeCal = (() => {
     const box = els.track.parentElement;
     if (!box.clientWidth) { pendingScroll = true; return; }
     pendingScroll = false;
-    const x = parseFloat(els.today.style.insetInlineStart) || 0;
+    scrollStrip(parseFloat(els.today.style.insetInlineStart) || 0);
+  }
+
+  // Bring a point of the strip (px from its start) to the middle.
+  function scrollStrip(x) {
+    const box = els.track.parentElement;
     const target = Math.max(0, x - box.clientWidth / 2);
     // In RTL the strip starts at the right and scrollLeft runs negative.
     box.scrollLeft = document.documentElement.dir === "rtl" ? -target : target;
@@ -228,7 +321,25 @@ const TimeCal = (() => {
 
   // Called when the home view becomes visible.
   function onShow() {
+    if (new Date(NOW).toDateString() !== new Date().toDateString()) {
+      // The page stayed open past midnight.
+      NOW = Date.now();
+      renderStrip();
+    }
+    render(); // the first day of the week may have been changed in the account
     if (pendingScroll) scrollToToday();
+  }
+
+  // First day of the week, chosen in the account: Monday (1) or Sunday (7).
+  function firstDayOfWeek() {
+    const u = window.M && M.user();
+    return u && u.weekStart === "sunday" ? 7 : 1;
+  }
+
+  // Monday's and Sunday's names in the visitor's language.
+  function weekdayName(which) {
+    return new Intl.DateTimeFormat(dispLocale, { weekday: "long", timeZone: "UTC" })
+      .format(Date.UTC(2024, 0, which === "sunday" ? 7 : 1, 12));
   }
 
   // ---------- calendar grid ----------
@@ -262,21 +373,21 @@ const TimeCal = (() => {
 
     if (state.level === "millennium") {
       const m0 = Math.floor(state.Y / 1000) * 1000;
-      title = nf().format(m0) + "–" + nf().format(m0 + 999);
+      title = rangeLabel(m0, m0 + 999);
       for (let c = m0; c < m0 + 1000; c += 100) {
         const isNow = curF.y >= c && curF.y < c + 100;
-        grid.appendChild(cell(nf().format(c) + "–" + nf().format(c + 99), isNow ? "now" : "", () => setState({ level: "century", Y: c })));
+        grid.appendChild(cell(rangeLabel(c, c + 99), isNow ? "now" : "", () => setState({ level: "century", Y: c })));
       }
     } else if (state.level === "century") {
       const c0 = Math.floor(state.Y / 100) * 100;
-      title = nf().format(c0) + "–" + nf().format(c0 + 99);
+      title = rangeLabel(c0, c0 + 99);
       for (let d = c0; d < c0 + 100; d += 10) {
         const isNow = curF.y >= d && curF.y < d + 10;
-        grid.appendChild(cell(nf().format(d) + "–" + nf().format(d + 9), isNow ? "now" : "", () => setState({ level: "decade", Y: d })));
+        grid.appendChild(cell(rangeLabel(d, d + 9), isNow ? "now" : "", () => setState({ level: "decade", Y: d })));
       }
     } else if (state.level === "decade") {
       const d0 = Math.floor(state.Y / 10) * 10;
-      title = nf().format(d0) + "–" + nf().format(d0 + 9);
+      title = rangeLabel(d0, d0 + 9);
       for (let y = d0; y < d0 + 10; y++) {
         grid.appendChild(cell(yearLabel(y), y === curF.y ? "now" : "", () => setState({ level: "year", Y: y })));
       }
@@ -296,12 +407,7 @@ const TimeCal = (() => {
       title = (approx ? "≈ " : "") + monthName(m) + " " + yearLabel(state.Y);
       grid.classList.add("days");
 
-      let firstDay = 1; // Monday
-      try {
-        const loc = new Intl.Locale(locale);
-        const wi = loc.getWeekInfo ? loc.getWeekInfo() : loc.weekInfo;
-        if (wi && wi.firstDay) firstDay = wi.firstDay;
-      } catch (e) { /* keep default */ }
+      const firstDay = firstDayOfWeek();
 
       const wdFmt = fmt({ weekday: "narrow" });
       const monday = Date.UTC(2024, 0, 1) + DAY / 2; // a known Monday
@@ -347,6 +453,7 @@ const TimeCal = (() => {
   }
 
   function goToday() {
+    clearAge();
     const f = fields(NOW);
     const ms = monthsOf(f.y);
     let M = 0;
@@ -368,8 +475,8 @@ const TimeCal = (() => {
     render();
   }
 
-  function setLanguage(lang, isRtl) {
-    locale = lang;
+  function setLanguage(lang) {
+    clearAge(); // the ages belong to the language
     dispLocale = resolveDispLocale(lang);
     for (const k in fmtCache) delete fmtCache[k];
     cal = byId[LANG_CAL[lang] || "gregory"];
@@ -416,6 +523,6 @@ const TimeCal = (() => {
   }
 
   init();
-  return { setLanguage, onShow };
+  return { setLanguage, onShow, weekdayName, ageLabel, yearTime, yearsAt, model, centuryLabel, showAge };
 })();
 window.TimeCal = TimeCal;

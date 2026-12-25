@@ -21,7 +21,7 @@
     })();
   </script>
   <title>Mouseion</title>
-  <link rel="stylesheet" href="css/style.css?v=49">
+  <link rel="stylesheet" href="css/style.css?v=50">
   <script>
     // Some browsers (private windows, embedded previews) refuse localStorage.
     // Fall back to an in-memory store so the site still works, just without
@@ -119,6 +119,10 @@
               </select>
             </label>
             <button id="cal-today" class="btn" data-i18n="today">Today</button>
+            <button type="button" id="ages-btn" class="btn ages-open" aria-haspopup="dialog">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              <span data-i18n="ages">Ages</span>
+            </button>
           </div>
 
           <div id="timeline" class="timeline">
@@ -158,6 +162,25 @@
           <a class="category" href="#/browse/religion" data-i18n="catReligion">Religious / Spiritual</a>
           <a class="category" href="#/browse/language" data-i18n="catLanguage">Language</a>
         </nav>
+
+        <!-- Timeline viewer: the ages of the chosen language's culture (js/ages.js) -->
+        <dialog id="ages" class="ages-dialog" aria-labelledby="ages-title">
+          <div class="ages-bar">
+            <h2 id="ages-title"><span data-i18n="ages">Ages</span> <span id="ages-of" class="ages-of"></span></h2>
+            <input id="ages-search" class="ages-search" type="search" autocomplete="off" data-i18n-placeholder="agesSearch" data-i18n-aria="agesSearch" placeholder="Search a name or a year" aria-label="Search a name or a year">
+            <button type="button" id="ages-out" class="pane-btn" data-i18n-title="zoomOut" data-i18n-aria="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+            <button type="button" id="ages-in" class="pane-btn" data-i18n-title="zoomIn" data-i18n-aria="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+            <button type="button" id="ages-close" class="pane-btn" data-i18n-title="close" data-i18n-aria="close" title="Close" aria-label="Close">×</button>
+          </div>
+          <div id="ages-scroll" class="ages-scroll"><div id="ages-track" class="ages-track"></div></div>
+          <div id="ages-detail" class="ages-detail" hidden>
+            <p id="ages-chosen" aria-live="polite"></p>
+            <button type="button" id="ages-show" class="btn btn-primary" data-i18n="agesShow">Show in calendar</button>
+          </div>
+          <ul id="ages-list" class="ages-list"></ul>
+          <p id="ages-none" class="search-empty" data-i18n="agesNone" hidden>No age found</p>
+          <p class="stemma-note" dir="auto" data-i18n="agesNote">Dates are the usual ones and often debated. This list is a draft, to be checked by historians.</p>
+        </dialog>
 
         <!-- Full-screen map viewer (zoom + pan; drift is paused while open) -->
         <div id="map-viewer" class="map-viewer" hidden>
@@ -226,6 +249,7 @@
                 <button type="button" id="text-smaller" data-i18n-title="smallerText" data-i18n-aria="smallerText" title="Smaller text" aria-label="Smaller text">A−</button>
                 <button type="button" id="text-larger" data-i18n-title="largerText" data-i18n-aria="largerText" title="Larger text" aria-label="Larger text">A+</button>
               </div>
+              <label class="check switch" id="toggle-sync-wrap"><input type="checkbox" id="toggle-sync" role="switch" checked> <span data-i18n="scrollTogether">Scroll together</span></label>
               <label class="check"><input type="checkbox" id="toggle-numbers" checked> <span data-i18n="lineNumbers">Line numbers</span></label>
               <label class="check" id="toggle-pages-wrap"><input type="checkbox" id="toggle-pages" checked> <span data-i18n="pageNumbers">Page numbers</span></label>
               <button type="button" id="add-pane" class="btn" data-i18n="addText">+ Add a text</button>
@@ -297,6 +321,14 @@
                 <option value="dark" data-i18n="themeDark">Dark</option>
               </select>
             </label>
+            <label class="setting">
+              <span data-i18n="weekStart">First day of the week</span>
+              <select id="week-select">
+                <option value="monday">Monday</option>
+                <option value="sunday">Sunday</option>
+              </select>
+            </label>
+            <div id="favorites" class="favorites"></div>
             <p class="acc-notes"><a href="#/notes" data-i18n="myNotes">My notes</a></p>
             <div id="cite-settings" class="cite-settings"></div>
             <button id="signout-btn" class="btn" data-i18n="signOut">Sign out</button>
@@ -380,7 +412,7 @@
           </details>
           <details>
             <summary>What counts as public domain?</summary>
-            <p>Everything you send must be free of copyright: the original work, the translation, and any notes or introduction you include. As a rule of thumb, the author, the translator and any editor whose notes are included all died more than 70 years ago, and the edition was published before 1931. Please tell us their names and dates; we check the rights for every country before anything is published.</p>
+            <p>Everything you send must be free of copyright: the original work, the translation, and any notes or introduction you include. As a rule of thumb, the author, the translator and any editor whose notes are included all died more than 70 years ago, and the edition was published more than 95 years ago. Please tell us their names and dates; we check the rights for every country before anything is published.</p>
             <p>We cannot accept modern editions or translations still under copyright, text copied from websites whose licence does not allow it, or anything produced by machine translation or AI.</p>
           </details>
           <details>
@@ -438,6 +470,9 @@
               <li><b>Page-by-page view</b>Read like a book instead of scrolling.</li>
               <li><b>Cite button</b>Ready-made citation styles, links to passages, your own format.</li>
               <li><b>Downloads</b>PDF, EPUB and plain text of any book of a work.</li>
+              <li><b>Notes and favourites</b>Write notes on any passage and keep the texts you love.</li>
+              <li><b>Text versions</b>Corrections without breaking citations: every link names its version.</li>
+              <li><b>Ages on the timeline</b>The periods each language's own culture speaks of.</li>
               <li><b>A web address for every passage</b>e.g. /iliad/ita-monti/1/7-10</li>
               <li><b>Interface in 169 languages</b>Drafts, to be reviewed by native speakers.</li>
             </ul>
@@ -455,7 +490,6 @@
             <ul lang="en" dir="ltr">
               <li><b>More works</b>Aeneid, Metamorphoses, Divine Comedy, Hesiod.</li>
               <li><b>World classics</b>Bhagavad Gita, Dhammapada, Tao Te Ching, Analects, Qur'an.</li>
-              <li><b>Text versions</b>Corrections without breaking citations: every link names its version.</li>
               <li><b>Work pages in every language</b>Manuscript history and author pages, translated.</li>
               <li><b>Legal review</b>Public-domain rules checked country by country.</li>
               <li><b>Community</b>A place for readers and volunteers to proofread, add translations, and share what they find.</li>
@@ -520,7 +554,7 @@
     // Interface text: the picker's phrases in every language, English (the
     // fallback), and the visitor's own language. One small file each, built
     // from js/i18n.js by tools/build_i18n.js (which also sets this version).
-    var I18N_V = "190cec707f";
+    var I18N_V = "5aeb1c19cd";
     (function () {
       var l = null;
       try { l = localStorage.getItem("mouseion.lang"); } catch (e) {}
@@ -528,16 +562,18 @@
       document.write(tag("gate") + tag("en") + (l && l !== "en" && /^[A-Za-z]{2,3}(-[A-Za-z]+)?$/.test(l) ? tag(l) : ""));
     })();
   </script>
-  <script src="js/timecal.js?v=20"></script>
+  <script src="js/timecal.js?v=21"></script>
   <script src="js/mapviewer.js?v=20"></script>
-  <script src="js/common.js?v=5"></script>
-  <script src="js/rights.js?v=21"></script>
-  <script src="js/work.js?v=47"></script>
-  <script src="js/download.js?v=6"></script>
-  <script src="js/cite.js?v=9"></script>
-  <script src="js/notes.js?v=1"></script>
-  <script src="js/search.js?v=25"></script>
-  <script src="js/browse.js?v=5"></script>
-  <script src="js/app.js?v=35"></script>
+  <script src="js/common.js?v=6"></script>
+  <script src="js/rights.js?v=22"></script>
+  <script src="js/work.js?v=48"></script>
+  <script src="js/download.js?v=7"></script>
+  <script src="js/cite.js?v=10"></script>
+  <script src="js/notes.js?v=2"></script>
+  <script src="js/favorites.js?v=1"></script>
+  <script src="js/ages.js?v=1"></script>
+  <script src="js/search.js?v=26"></script>
+  <script src="js/browse.js?v=6"></script>
+  <script src="js/app.js?v=36"></script>
 </body>
 </html>

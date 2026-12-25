@@ -1,7 +1,7 @@
 :root {
   --ink: #1a1a1a;
   --paper: #ffffff;
-  --muted: #777777;
+  --muted: #707070;
   --line: #e4e4e4;
   --tick: #bbbbbb;
   --accent: #b3402e;
@@ -52,6 +52,9 @@ body {
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
 }
+
+/* Links in the text's own colour, readable in light and dark. */
+a { color: inherit; }
 
 /* ---------- Language gate ---------- */
 
@@ -995,6 +998,8 @@ html[dir="rtl"] .nav-btn { transform: scaleX(-1); }
 
 /* Pane headers: one per text, in the same columns as the text below. */
 .pane-bar {
+  overflow-x: auto; /* moves with the text below (js/work.js) */
+  scrollbar-width: none;
   display: grid;
   gap: 1rem 2rem;
   padding: 1rem 0;
@@ -1004,8 +1009,9 @@ html[dir="rtl"] .nav-btn { transform: scaleX(-1); }
 .pane-bar.columns { grid-template-columns: repeat(var(--panes, 2), minmax(14rem, 1fr)); }
 .pane-bar.stacked { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
 
-.pane-head { display: flex; align-items: center; gap: 0.3rem; min-width: 0; }
-.pane-head .pane-select { flex: 1; min-width: 0; }
+.pane-bar::-webkit-scrollbar { display: none; }
+.pane-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.3rem; min-width: 0; }
+.pane-head .pane-select { flex: 1 1 9rem; min-width: 0; }
 
 .pane-btn {
   flex: none;
@@ -1091,6 +1097,7 @@ mark.echo { background: #ffe58a; color: #1a1a1a; border-radius: 3px; padding: 0 
 }
 
 .trans p:last-child { margin-bottom: 0; }
+.passages > .trans + .trans { margin-top: 0.8rem; }
 
 .detail-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
@@ -1647,7 +1654,7 @@ a.pb-inline:hover, a.pb-inline:focus-visible { color: var(--ink); border-color: 
 .note-text:focus { border-color: var(--ink); outline: none; }
 .note-signin { margin: 0 0 1rem; }
 .note-delete { margin-inline-end: auto; }
-.note-toast {
+.toast {
   position: fixed;
   bottom: 1.25rem;
   left: 50%;
@@ -1659,7 +1666,7 @@ a.pb-inline:hover, a.pb-inline:focus-visible { color: var(--ink); border-color: 
   border-radius: 999px;
   font-size: 0.9rem;
 }
-.note-toast a { color: inherit; }
+.toast a { color: inherit; }
 
 .notes-list { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
 .notes-empty { color: var(--muted); }
@@ -1694,3 +1701,208 @@ a.btn { text-decoration: none; }
 .faq code { font-size: 0.9em; }
 .faq .legal-note { margin-top: 0; }
 .cite-web { margin: 0.75rem 0 1.1rem; }
+
+/* An address that names no work: only the message. */
+#work.missing > :not(.work-head), #work.missing .work-country, #work.missing .work-sub, #work.missing .chips { display: none; }
+
+#signout-btn { justify-content: center; }
+
+/* ---------- Switches ---------- */
+
+.switch input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 2rem;
+  height: 1.15rem;
+  margin: 0;
+  border: 1px solid var(--tick);
+  border-radius: 999px;
+  background: var(--paper);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.switch input::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  inset-inline-start: 2px;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--tick);
+  transform: translateY(-50%);
+  transition: inset-inline-start 0.15s;
+}
+.switch input:checked { background: var(--ink); border-color: var(--ink); }
+.switch input:checked::before { inset-inline-start: calc(100% - 0.75rem - 2px); background: var(--paper); }
+.switch input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.switch.disabled input { cursor: default; }
+
+/* ---------- Texts scrolling by themselves ---------- */
+
+.reader-apart {
+  display: grid;
+  grid-template-columns: repeat(var(--panes, 2), minmax(14rem, 1fr));
+  column-gap: 2rem;
+  padding-top: 1rem;
+}
+.apart-col {
+  height: calc(100vh - 9rem);
+  min-height: 18rem;
+  overflow-y: auto;
+  padding-inline-end: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+.apart-col:focus-visible { outline: 2px solid var(--line); outline-offset: 4px; }
+
+/* ---------- Favourites ---------- */
+
+.heart { display: block; width: 1.05rem; height: 1.05rem; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.fav-btn[aria-pressed="true"] { border-color: var(--accent); }
+.fav-btn[aria-pressed="true"] .heart, .heart.flying { fill: var(--accent); stroke: var(--accent); }
+.heart.flying { position: fixed; top: 0; left: 0; z-index: 60; width: 1.4rem; height: 1.4rem; pointer-events: none; }
+.account-ghost { position: fixed; top: 0.75rem; z-index: 55; pointer-events: none; }
+.got-heart { animation: got-heart 1.4s ease; }
+.got-heart .icon { fill: var(--accent); stroke: var(--accent); transition: fill 0.2s, stroke 0.2s; }
+@keyframes got-heart {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }
+  20% { transform: scale(1.25); border-color: var(--accent); }
+  45% { transform: scale(1); }
+  100% { box-shadow: 0 0 0 0.9rem transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .got-heart { animation: none; border-color: var(--accent); } }
+.fav-list { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.fav-list li { display: flex; align-items: center; gap: 0.75rem; padding: 0.6rem 0; border-top: 1px solid var(--line); }
+.fav-list a { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; color: var(--ink); text-decoration: none; }
+.fav-list a:hover .fav-title { text-decoration: underline; }
+.fav-name { font-size: 0.8rem; color: var(--muted); }
+
+/* ---------- Ages: on the strip and in the timeline viewer ---------- */
+
+.tl-age {
+  position: absolute;
+  z-index: 1;
+  top: 24px;
+  height: 21px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.72rem;
+  line-height: 21px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tl-age span { padding: 0 0.4rem; }
+
+.ages-open .icon { width: 0.95rem; height: 0.95rem; }
+
+.ages-dialog {
+  width: min(76rem, calc(100vw - 2rem));
+  max-width: none;
+  height: min(48rem, calc(100vh - 2rem));
+  max-height: none;
+  padding: 1.25rem 1.5rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+}
+.ages-dialog[open] { display: flex; flex-direction: column; gap: 1rem; }
+.ages-dialog::backdrop { background: rgba(0, 0, 0, 0.35); }
+.ages-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.ages-bar h2 { flex: 1 1 auto; margin: 0; font-size: 1.15rem; font-weight: 500; }
+.ages-of { color: var(--muted); margin-inline-start: 0.35rem; }
+.ages-search {
+  flex: 0 1 17rem;
+  min-width: 9rem;
+  padding: 0.45rem 0.9rem;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.ages-search:focus { outline: none; border-color: var(--ink); }
+.ages-scroll { flex: none; max-height: 50%; overflow: auto; border: 1px solid var(--line); border-radius: 0.6rem; }
+.ages-track { position: relative; }
+.ages-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  padding: 5px 4px;
+  border-inline-start: 1px solid var(--line);
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ages-today { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); }
+.ages-band {
+  position: absolute;
+  height: 26px;
+  padding: 0;
+  overflow: clip;
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 24px;
+  text-align: start;
+  white-space: nowrap;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 9%, var(--paper));
+  border: 1px solid color-mix(in srgb, var(--ink) 22%, var(--paper));
+  border-radius: 5px;
+  cursor: pointer;
+}
+/* The name stays in view while a long age is scrolled past. */
+.ages-band span { position: sticky; inset-inline-start: 0; display: inline-block; max-width: 100%; padding: 0 0.45rem; overflow: hidden; text-overflow: ellipsis; }
+.ages-band:hover { border-color: var(--ink); }
+.ages-band.chosen { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ages-band.dim { opacity: 0.25; }
+.ages-detail { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+.ages-detail p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.75rem; }
+.ages-detail .ages-name { font-size: 1.1rem; font-weight: 500; }
+.ages-years { font-size: 0.8rem; color: var(--muted); }
+.ages-list {
+  flex: 1;
+  min-height: 6rem;
+  overflow-y: auto;
+  align-content: start;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ages-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.55rem 0.8rem;
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: start;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+.ages-card:hover, .ages-card[aria-pressed="true"] { border-color: var(--ink); }
+.ages-dialog .stemma-note, .ages-dialog .search-empty { margin: 0; }
+@media (max-width: 40rem) {
+  .ages-dialog { width: 100vw; height: 100dvh; margin: 0; padding: 1rem; border: 0; border-radius: 0; }
+  .ages-bar h2 { flex: 1 1 100%; order: -1; }
+  .ages-search { flex: 1; }
+  .ages-list { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+}
+
+@media print {
+  .print-view .reader-apart { grid-template-columns: repeat(var(--panes, 2), minmax(0, 1fr)); }
+  .print-view .apart-col { height: auto; overflow: visible; border: 0; }
+}

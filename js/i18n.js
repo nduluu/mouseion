@@ -1290,3 +1290,29 @@ Object.assign(I18N.ru, {
     cf_version: "Version of the digital text",
   });
 })();
+
+// Ages, first day of the week, scrolling together, favourites, and messages
+// (English now; other languages in the translation pass).
+(function () {
+  Object.assign(I18N.en, {
+    ages: "Ages",
+    agesSearch: "Search a name or a year",
+    agesShow: "Show in calendar",
+    agesNone: "No age found",
+    agesNote: "Dates are the usual ones and often debated. This list is a draft, to be checked by historians.",
+    weekStart: "First day of the week",
+    scrollTogether: "Scroll together",
+    scrollTogetherHint: "For two or more texts side by side, in the scrolling view",
+    favorites: "My favourites",
+    favAdd: "Add to my favourites",
+    favRemove: "Remove from my favourites",
+    favAdded: "Added to",
+    favNone: "No favourites yet. Press the heart beside a text in the reader.",
+    favSignIn: "Sign in to keep favourites.",
+    saveFailed: "This could not be saved in your browser.",
+    loadFailed: "This could not be loaded. Check your connection and try again.",
+    tryAgain: "Try again",
+    lockedUnknown: "not free yet: the translator's dates are not known",
+    pdUnknown: "The date of death of its creator is not recorded yet, so its public-domain date cannot be worked out.",
+  });
+})();

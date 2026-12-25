@@ -21,7 +21,7 @@ const Work = (() => {
   function t(key, vars) {
     const l = lang();
     let s = (I18N[l] && I18N[l][key]) || I18N.en[key] || key;
-    for (const k in vars || {}) s = s.replace("{" + k + "}", vars[k]);
+    for (const k in vars || {}) s = s.split("{" + k + "}").join(vars[k]);
     return s;
   }
 
@@ -46,6 +46,8 @@ const Work = (() => {
         if (!r.ok) throw new Error(url + ": HTTP " + r.status);
         return r.json();
       });
+      // A failed download is not remembered, so the next try can succeed.
+      cache[url].catch(() => { delete cache[url]; });
     }
     return cache[url];
   }
@@ -114,7 +116,7 @@ const Work = (() => {
   // becomes free in the visitor's country.
   function lockedText(ed) {
     const year = Rights.pdYear(ed, Rights.country());
-    if (year == null) return t("lockedLiving");
+    if (year == null) return t(Rights.mayBeLiving(ed) ? "lockedLiving" : "lockedUnknown");
     const until = Rights.startOf(year);
     const now = Date.now();
     let years = 0;
@@ -195,7 +197,7 @@ const Work = (() => {
         box.appendChild(p);
         box.appendChild(countdown(y));
       } else {
-        box.appendChild(el("p", "rights-when", t("pdLiving", { n: Rights.lifeTerm(here) })));
+        box.appendChild(el("p", "rights-when", Rights.mayBeLiving(ed) ? t("pdLiving", { n: Rights.lifeTerm(here) }) : t("pdUnknown")));
       }
     }
 
@@ -258,10 +260,12 @@ const Work = (() => {
   // Era, genre, fields and tradition as links to their category pages.
   async function renderChips() {
     const box = $("work-chips");
-    box.textContent = "";
+    const w = work;
     const c = work.classification || {};
     let taxonomy = {};
     try { taxonomy = (await M.catalogIndex()).taxonomy; } catch (e) { /* names fall back to ids */ }
+    if (w !== work) return; // another work (or language) was opened meanwhile
+    box.textContent = "";
     const add = (cat, id) => {
       const a = el("a", "chip", M.termName(cat, id, taxonomy));
       a.href = `#/browse/${cat}/${id}`;
@@ -289,9 +293,9 @@ const Work = (() => {
 
   function loadPrefs() {
     try {
-      return { layout: "columns", size: 0, numbers: true, pages: true, view: "scroll", ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}") };
+      return { layout: "columns", size: 0, numbers: true, pages: true, view: "scroll", sync: true, ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}") };
     } catch (e) {
-      return { layout: "columns", size: 0, numbers: true, pages: true, view: "scroll" };
+      return { layout: "columns", size: 0, numbers: true, pages: true, view: "scroll", sync: true };
     }
   }
 
@@ -457,6 +461,10 @@ const Work = (() => {
         setPanes(next);
       });
       box.appendChild(sel);
+      const p = resolvePane(id);
+      box.appendChild(Favorites.button(p && p.st === "read" ? {
+        work: work.id, slug: p.ed.text.path.split("/").pop(), titles: work.titles, name: shortName(p), lang: p.lang,
+      } : null));
       const swap = (a, b) => { const n = state.panes.slice(); [n[a], n[b]] = [n[b], n[a]]; setPanes(n); };
       const rtl = document.documentElement.dir === "rtl";
       const before = prefs.layout === "columns" ? (rtl ? "→" : "←") : "↑";
@@ -477,6 +485,13 @@ const Work = (() => {
     $("toggle-pages").disabled = !hasPages;
     $("toggle-pages-wrap").classList.toggle("disabled", !hasPages);
     $("toggle-pages-wrap").title = hasPages ? "" : t("noPageNumbers");
+    // Only texts side by side can scroll together or apart, and a page of the
+    // page-by-page view always holds them all.
+    const canSync = prefs.layout === "columns" && prefs.view === "scroll" && state.panes.length > 1;
+    $("toggle-sync").checked = prefs.sync || !canSync;
+    $("toggle-sync").disabled = !canSync;
+    $("toggle-sync-wrap").classList.toggle("disabled", !canSync);
+    $("toggle-sync-wrap").title = canSync ? "" : t("scrollTogetherHint");
     document.querySelectorAll("#reader-panel [data-view]").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.view === prefs.view));
     });
@@ -518,6 +533,14 @@ const Work = (() => {
       return box;
     }
     box.appendChild(el("p", "reader-msg-title", p.ed.title + " (" + p.ed.date + ")"));
+    if (p.failed) {
+      box.appendChild(el("p", null, t("loadFailed")));
+      const again = el("button", "btn btn-small", t("tryAgain"));
+      again.type = "button";
+      again.addEventListener("click", renderReader);
+      box.appendChild(again);
+      return box;
+    }
     if (p.st === "notext") box.appendChild(el("p", null, t("notDigitised")));
     if (p.st !== "notext") box.appendChild(rightsBlock(p.ed));
     return box;
@@ -631,8 +654,21 @@ const Work = (() => {
   function paneContent(p, data, from = -Infinity, end = Infinity) {
     const inRange = ([n]) => n >= from && n < end;
     if (data.passages) {
-      const ps = data.passages.filter((x) => x.from >= from && x.from < end);
-      return ps.length ? passageBlock(ps, p.lang, p) : null;
+      const whole = from === -Infinity && end === Infinity;
+      const at = data.passages.map((x, i) => [x, i]).filter(([x]) => whole || (x.from >= from && x.from < end));
+      if (!at.length) return null;
+      if (at.every(([x]) => x.from == null)) return passageBlock(at.map(([x]) => x), p.lang, p);
+      // Each passage keeps the original's lines it stands for, for citing
+      // and for marking the same lines in the other texts.
+      const box = el("div", "passages");
+      for (const [x, i] of at) {
+        const next = data.passages[i + 1];
+        const block = passageBlock([x], p.lang, p);
+        block.dataset.from = x.from;
+        block.dataset.to = next && next.from != null ? Math.max(x.from, next.from - 1) : x.from + 999;
+        box.appendChild(block);
+      }
+      return box;
     }
     const lines = data.lines.filter(inRange);
     if (!lines.length) return null;
@@ -647,8 +683,8 @@ const Work = (() => {
       if (p.data.passages) return p.data.passages.map((x) => x.from);
       if (p.data.breaks && p.kind === "trans") return p.data.breaks;
     }
-    const origLines = panes.find((p) => p.data && p.kind === "orig");
-    const last = origLines ? origLines.data.lines[origLines.data.lines.length - 1][0] : 0;
+    const verse = panes.filter((p) => p.data && p.data.lines && p.data.lines.length);
+    const last = Math.max(0, ...verse.map((p) => p.data.lines[p.data.lines.length - 1][0]));
     const starts = [];
     for (let n = 1; n <= last; n += 20) starts.push(n);
     return starts;
@@ -844,6 +880,76 @@ const Work = (() => {
     return span;
   }
 
+  // ---------- each text scrolling by itself ----------
+  // With "Scroll together" off, texts side by side are separate windows of the
+  // same height. All begin at the same line of the original.
+
+  function apart() {
+    return prefs.layout === "columns" && !prefs.sync && !paged() && state.panes.length > 1;
+  }
+
+  function apartColumns(panes) {
+    const row = el("div", "reader-apart");
+    for (const p of panes) {
+      const col = el("div", "apart-col");
+      col.tabIndex = 0; // so that it can be scrolled with the keyboard
+      col.setAttribute("role", "region");
+      col.setAttribute("aria-label", shortName(p));
+      if (!p.data) col.appendChild(messageBox(p));
+      else {
+        if (p.align === "book") col.appendChild(el("p", "reader-note", t(p.data.lines ? "ownNumbering" : "bookOnly")));
+        col.appendChild(paneContent(p, p.data));
+      }
+      row.appendChild(col);
+    }
+    return row;
+  }
+
+  const lineOf = (n) => Number(n.dataset.n ?? n.dataset.from);
+
+  // The original's line at the top of what is being read, whatever the layout.
+  function lineInView() {
+    const reader = $("reader");
+    for (let col = 0; col < state.panes.length; col++) {
+      const n = visibleStart(col);
+      const at = n && n.closest("[data-n], [data-from]");
+      if (at && reader.contains(at)) return lineOf(at);
+    }
+    return null;
+  }
+
+  // Bring line n to the top of every separately scrolling text.
+  function scrollApartTo(n, except) {
+    document.querySelectorAll("#reader .apart-col").forEach((col, i) => {
+      if (i === except) return;
+      let hit = null;
+      for (const x of col.querySelectorAll("[data-n], [data-from]")) {
+        if (lineOf(x) > n) break;
+        hit = x;
+      }
+      if (hit) col.scrollTop += hit.getBoundingClientRect().top - col.getBoundingClientRect().top - 8;
+    });
+  }
+
+  // Switching between together and apart keeps the reader at the same line.
+  async function setSync(on) {
+    const reader = $("reader");
+    const n = lineInView();
+    const begun = reader.getBoundingClientRect().top < 0 || (on && n > 1);
+    prefs.sync = on;
+    savePrefs();
+    renderPaneBar();
+    await renderReader();
+    if (!on) {
+      if (begun) $("pane-bar").scrollIntoView({ block: "start" });
+      if (n && begun) scrollApartTo(n);
+    } else if (n && begun) {
+      const at = [...reader.querySelectorAll("[data-n], [data-from]")].filter((x) => lineOf(x) <= n).pop();
+      const line = reader.querySelector('.line[data-n="' + n + '"]') || at;
+      if (line) line.scrollIntoView({ block: "start" });
+    }
+  }
+
   async function renderReader() {
     const token = ++renderToken;
     const reader = $("reader");
@@ -851,13 +957,16 @@ const Work = (() => {
     const panes = state.panes.map(resolvePane).filter(Boolean);
 
     reader.setAttribute("aria-busy", "true");
-    try {
-      await Promise.all(panes.map(async (p) => {
+    // One text that fails to load doesn't keep the others from showing.
+    await Promise.all(panes.map(async (p) => {
+      try {
         p.data = p.st === "read" ? await bookText(p) : null;
-      }));
-    } catch (e) {
-      console.error(e);
-    }
+      } catch (e) {
+        console.error(e);
+        p.data = null;
+        p.failed = true;
+      }
+    }));
     if (token !== renderToken) return; // a newer render started meanwhile
     reader.textContent = "";
     reader.removeAttribute("aria-busy");
@@ -874,7 +983,9 @@ const Work = (() => {
     const free = panes.length > 1 && readable.some((p) => p.align === "book");
     const columns = prefs.layout === "columns" && panes.length > 1;
 
-    if (prefs.layout === "columns" && readable.length) {
+    if (apart() && readable.length) {
+      reader.appendChild(apartColumns(panes));
+    } else if (prefs.layout === "columns" && readable.length) {
       reader.appendChild(alignedGrid(panes));
     } else if (free || !readable.length) {
       // Each text whole, side by side or one after another.
@@ -939,6 +1050,14 @@ const Work = (() => {
     }
     startTicker();
     setupPages();
+    alignPaneBar();
+  }
+
+  // On a narrow screen the columns are wider than the page and scroll
+  // sideways inside it; the row of headings above moves with them.
+  function alignPaneBar() {
+    const bar = $("pane-bar"), reader = $("reader");
+    if (bar.scrollLeft !== reader.scrollLeft) bar.scrollLeft = reader.scrollLeft;
   }
 
   // ---------- Page by page ----------
@@ -1079,6 +1198,7 @@ const Work = (() => {
       pager.toEnd = d < 0;
       state.book = b;
       $("ed-book").value = b;
+      Router.go("/" + work.id, true); // the address no longer names a passage
       renderReader();
     } else {
       showPage(i);
@@ -1200,7 +1320,7 @@ const Work = (() => {
     box.appendChild(el("h3", "detail-title", n.title));
     box.appendChild(el("p", "detail-date", [n.date, n.place].filter(Boolean).join(" · ")));
     if (n.creators) {
-      box.appendChild(el("p", "detail-creators", n.creators.map((c) => `${c.name} (†${c.died})`).join(", ")));
+      box.appendChild(el("p", "detail-creators", n.creators.map((c) => c.name + (c.died ? ` (†${c.died})` : "")).join(", ")));
     }
     box.appendChild(el("p", "detail-note", n.note));
 
@@ -1365,6 +1485,10 @@ const Work = (() => {
       $("reader").scrollIntoView({ block: "start" });
     } else {
       nodes[0].scrollIntoView({ block: "center" });
+      if (apart()) {
+        const at = nodes[0].closest("[data-n], [data-from]");
+        if (at) scrollApartTo(lineOf(at), col);
+      }
     }
   }
 
@@ -1403,9 +1527,11 @@ const Work = (() => {
   // The first line or paragraph of a text that is in view.
   function visibleStart(col) {
     const reader = $("reader");
-    const top = Math.max(reader.getBoundingClientRect().top, 0);
+    const page = Math.max(reader.getBoundingClientRect().top, 0);
     for (const n of reader.querySelectorAll(".line, .trans p")) {
       if (colOf(n) !== col) continue;
+      const own = n.closest(".apart-col"); // a text that scrolls by itself
+      const top = own ? Math.max(page, own.getBoundingClientRect().top) : page;
       const r = n.getBoundingClientRect();
       if (r.height && r.top >= top - 2) return n;
     }
@@ -1436,18 +1562,28 @@ const Work = (() => {
     return { col, selected: false, start: a, end: a };
   }
 
+  let openToken = 0;
   async function render(id, params) {
     const page = $("work");
+    const my = ++openToken;
+    let opened;
     try {
+      const dir = "data/works/" + encodeURIComponent(id);
       const [raw, tr] = await Promise.all([
-        getJSON("data/works/" + id + "/work.json"),
-        getJSON("data/works/" + id + "/i18n.json").catch(() => ({})),
+        getJSON(dir + "/work.json"),
+        getJSON(dir + "/i18n.json").catch(() => ({})),
       ]);
-      work = localize(raw, tr);
+      opened = localize(raw, tr);
     } catch (e) {
-      page.querySelector(".work-head h1").textContent = t("nothingFound");
+      if (my !== openToken) return;
+      // No such work: only the message, not an empty reader (or the last work).
+      page.classList.add("missing");
+      $("work-title").textContent = t("nothingFound");
       return;
     }
+    if (my !== openToken) return; // another work was opened meanwhile
+    work = opened;
+    page.classList.remove("missing");
     if (state.workId !== id) {
       state = { workId: id, panes: [], book: 1, selected: "omega" };
       choosePanes();
@@ -1496,6 +1632,12 @@ const Work = (() => {
     };
     $("text-smaller").addEventListener("click", () => resize(-1));
     $("text-larger").addEventListener("click", () => resize(1));
+    $("toggle-sync").addEventListener("change", (e) => setSync(e.target.checked));
+    $("reader").addEventListener("scroll", alignPaneBar, { passive: true });
+    $("pane-bar").addEventListener("scroll", () => {
+      const bar = $("pane-bar"), reader = $("reader");
+      if (reader.scrollLeft !== bar.scrollLeft) reader.scrollLeft = bar.scrollLeft;
+    }, { passive: true });
     $("toggle-numbers").addEventListener("change", (e) => {
       prefs.numbers = e.target.checked;
       savePrefs();
@@ -1513,8 +1655,8 @@ const Work = (() => {
         prefs.view = b.dataset.view;
         savePrefs();
         renderPaneBar();
-        setupPages();
-        if (paged()) $("reader").scrollIntoView({ block: "start" });
+        const show = () => { if (paged()) $("reader").scrollIntoView({ block: "start" }); };
+        if (prefs.sync) { setupPages(); show(); } else renderReader().then(show);
       });
     });
     // Leaving page view: back to scrolling, at the text that was on the page.
@@ -1524,7 +1666,7 @@ const Work = (() => {
       prefs.view = "scroll";
       savePrefs();
       renderPaneBar();
-      setupPages();
+      if (prefs.sync) setupPages(); else renderReader();
       if (anchor && anchor.isConnected) anchor.scrollIntoView({ block: "start" });
       $("view-scroll-btn").focus({ preventScroll: true });
     };
