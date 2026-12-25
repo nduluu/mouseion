@@ -1,0 +1,10 @@
+# Where this digital text came from. Fingerprints (SHA-256) show whether a file
+# has changed: 'downloads' are the scans as received, 'files' the master copy.
+source: Mouseion, from scans
+scans: https://it.wikisource.org/wiki/Iliade_(Monti)
+scan_terms: Wikisource scan of a public-domain book
+scan_quality: ''
+ocr: {}
+downloads: {}
+files:
+  01.txt: 6ca4939cdd6f2bd395fa85e8821a12c371e8357b90ab06d7cfcffbc5cf8c553a
