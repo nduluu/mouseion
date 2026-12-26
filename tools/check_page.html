@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Check the scan</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:17px/1.5 -apple-system,Helvetica,Arial,sans-serif;margin:0;color:#1a1a1a;background:#fff}
+main{max-width:980px;margin:0 auto;padding:18px 24px 60px}
+.top{display:flex;gap:16px;align-items:center;font-size:14px;color:#666}
+.bar{flex:1;height:6px;background:#eee;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:#1a1a1a}
+#strip{position:relative;height:250px;overflow:hidden;border:1px solid #ddd;border-radius:10px;margin:14px 0;background:#f6f6f6}
+#strip img{position:absolute;left:-19%;width:160%;max-width:none}
+#strip .band{position:absolute;left:0;right:0;border-top:2px solid #c96;border-bottom:2px solid #c96;pointer-events:none}
+#strip.big{height:640px}
+#msg{color:#a00;font-size:15px}
+input[type=text]{width:100%;box-sizing:border-box;font:22px Georgia,serif;padding:10px 12px;border:1px solid #bbb;border-radius:8px}
+.lab{font-size:14px;color:#666;margin:14px 0 4px}
+button{font:16px inherit;font-family:inherit;padding:9px 16px;border:1px solid #1a1a1a;border-radius:20px;background:#fff;cursor:pointer;margin:0 6px 8px 0}
+button.main{background:#1a1a1a;color:#fff}button.on{background:#f3e3cf}
+.words button{font-family:Georgia,serif;font-size:19px}
+.typed{color:#777;font-family:Georgia,serif}
+</style></head><body><main>
+<div class="top"><span id="count"></span><div class="bar"><i id="fill"></i></div><button id="save">Save my answers</button></div>
+<div class="top" id="where"></div>
+<div id="strip"><img id="img" alt=""><div class="band" id="band"></div></div>
+<div><button id="up">↑</button><button id="down">↓</button><button id="big">Show more of the page</button> <span id="msg"></span></div>
+<div id="ask"></div>
+<p><button class="main" id="ok">This is right → next</button><button id="back">← Back</button><button id="skip">Can’t read it, skip</button></p>
+<p class="top">Enter = right, next. Your answers are kept in this browser; “Save my answers” makes the file for the project.</p>
+</main><script>
+const D=/*DATA*/null;
+const KEY="check."+D.id;let ans={};try{ans=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+for(const k in D.done)if(!ans[k]||ans[k].t<D.done[k].t)ans[k]=D.done[k];
+let n=D.q.findIndex(q=>!ans[q.id]);if(n<0)n=D.q.length-1;let shift=0;
+const $=id=>document.getElementById(id);
+function keep(){try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){$("msg").textContent="This browser does not keep answers: press “Save my answers” before closing."}}
+function place(){const q=D.q[n],im=$("img"),H=im.clientHeight,box=$("strip").clientHeight;if(!im.naturalWidth)return;
+ im.style.top=Math.min(0,Math.max(box-H,box/2-q.y*H+shift))+"px";const y=q.y*H+parseFloat(im.style.top),h=H*0.0133;
+ $("band").style.top=(y-h*0.6)+"px";$("band").style.height=h*1.2+"px"}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function show(){const q=D.q[n],a=ans[q.id],done=D.q.filter(q=>ans[q.id]).length;shift=0;
+ $("count").textContent=done+" of "+D.q.length+" done";$("fill").style.width=100*done/D.q.length+"%";
+ $("where").textContent="Question "+(n+1)+" · book "+q.b+", verse "+q.i+" · printed page "+(q.p-D.offset);
+ $("msg").textContent="";const src=D.images+String(q.p).padStart(4,"0")+".png";
+ if($("img").getAttribute("src")!==src)$("img").src=src;else place();
+ const box=$("ask");box.textContent="";$("ok").style.display=q.choices?"none":"";
+ if(q.choices){box.append(el("p","",q.ask));for(const c of q.choices){const b=el("button",a&&a.choice===c?"on":"",c);b.onclick=()=>{ans[q.id]={choice:c,t:Date.now()};next()};box.append(b)}return}
+ box.append(el("div","lab","The verse between the two lines, exactly as printed (old spelling, accents, commas):"));
+ const i=el("input");i.type="text";i.id="txt";i.spellcheck=false;i.autocomplete="off";i.setAttribute("autocapitalize","off");i.value=a&&a.text||q.text;box.append(i);
+ const w=q.words.filter(x=>x.length>1);if(w.length){box.append(el("div","lab","The programs read these differently. Click one to put it in:"));
+  for(const g of w){const r=el("div","words");for(const x of g){const b=el("button","",x);b.onclick=()=>{for(const y of g)if(y!==x&&i.value.includes(y)){i.value=i.value.replace(y,()=>x);break}i.focus()};r.append(b)}box.append(r)}}
+ else box.append(el("div","lab","Look at this word: "+q.words.map(x=>x[0]).join(", ")));
+ box.append(el("div","lab","For comparison, the same verse in modern spelling:"),el("div","typed",q.typed));i.focus({preventScroll:true})}
+function next(){keep();if(n<D.q.length-1)n++;show()}
+$("ok").onclick=()=>{const q=D.q[n];if(q.choices)return;ans[q.id]={text:$("txt").value.trim(),t:Date.now()};next()};
+$("skip").onclick=()=>{ans[D.q[n].id]={skip:true,t:Date.now()};next()};
+$("back").onclick=()=>{if(n)n--;show()};
+$("up").onclick=()=>{shift+=80;place()};$("down").onclick=()=>{shift-=80;place()};
+$("big").onclick=()=>{$("big").textContent=$("strip").classList.toggle("big")?"Show less of the page":"Show more of the page";place()};
+$("img").onload=place;$("img").onerror=()=>{$("msg").textContent="I can’t find the page image. Is the drive plugged in?"};window.onresize=place;
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName!=="BUTTON"){e.preventDefault();$("ok").click()}});
+$("save").onclick=()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(ans,null,1)],{type:"application/json"}));a.download=D.id+"-answers.json";a.click()};
+show();
+</script></body></html>
