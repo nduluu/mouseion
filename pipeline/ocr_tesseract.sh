@@ -17,11 +17,25 @@ TD="$(brew --prefix)/share/tessdata/best"
 FILES=$(ls "$IN"/*.png | sort)
 if [ -n "$RANGE" ]; then
   A=${RANGE%-*}; B=${RANGE#*-}
-  FILES=$(for f in $FILES; do n=$((10#$(basename "$f" .png))); [ $n -ge $A ] && [ $n -le $B ] && echo "$f"; done)
+  FILES=$(for f in $FILES; do n=$((10#$(basename "$f" .png))); if [ $n -ge $A ] && [ $n -le $B ]; then echo "$f"; fi; done)
 fi
+[ -z "$FILES" ] && { echo "No page images for this range in $IN"; exit 1; }
+ERR="$D/logs/tesseract-$W.err"; : > "$ERR"
+for f in $FILES; do rm -f "$OUT/$(basename "$f" .png).txt"; done   # no old results left to mislead
 START=$(date +%s)
-echo "$FILES" | parallel -j 3 --bar \
-  "tesseract {} $OUT/{/.} --tessdata-dir $TD -l $L --psm $PSM -c preserve_interword_spaces=1 txt hocr 2>/dev/null"
+export OMP_THREAD_LIMIT=1   # one processor per page; otherwise the 3 pages slow each other down
+# The outputs are switched on with settings (-c), not with the "txt" and "hocr" files of
+# Tesseract's configs folder: those are missing next to the models in best/.
+echo "$FILES" | parallel --will-cite -j 3 \
+  "tesseract {} $OUT/{/.} --tessdata-dir $TD -l $L --psm $PSM -c preserve_interword_spaces=1 -c tessedit_create_txt=1 -c tessedit_create_hocr=1 2>>$ERR && echo '  page {/.} read'" || true
 N=$(echo "$FILES" | wc -l | tr -d ' ')
 S=$(( $(date +%s) - START ))
+MISSING=$(for f in $FILES; do b=$(basename "$f" .png); [ -s "$OUT/$b.txt" ] || echo -n "$b "; done)
+if [ -n "$MISSING" ]; then
+  echo
+  echo "PROBLEM: no text for these pages: $MISSING"
+  echo "What Tesseract said (first lines of $ERR):"
+  { grep -v "Estimating resolution" "$ERR" || true; } | sort | uniq -c | head -8
+  echo "(A blank page has no text either. Otherwise send these lines to Claude.)"
+fi
 echo "$(date '+%F %T') tesseract $W $L psm$PSM: $N pages in ${S}s" | tee -a "$D/logs/ocr.log"

@@ -12,6 +12,7 @@ The step-by-step guides are `docs/mouseion-pipeline-guide.pdf` (scans to text) a
 | `pages.sh` | Turns the downloaded JP2 images or a PDF into numbered PNG pages. |
 | `ocr_tesseract.sh` | OCR of a folder of pages with Tesseract, 3 pages at a time. |
 | `ocr_vision.py` | OCR of a folder of pages with Apple's built-in text recognition (macOS only). |
+| `send_ocr.sh` | Copies the recognised text (not the images) into `~/mouseion/workshop/`, so it can go to GitHub and Claude can compare and structure it. |
 | `cer.py` | Measures the error rate of an OCR text against a page you corrected by hand. |
 | `charset.py` | Lists every character in a text with its count, to catch wrong scripts and stray symbols. |
 | `night.sh` | Runs the queued jobs overnight while keeping the Mac awake. |
