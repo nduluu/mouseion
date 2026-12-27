@@ -32,6 +32,7 @@ are joined with a space. End a line with ` \` to keep a line break inside a para
 |---|---|
 | `[p. 12]` | printed page 12 starts here (own line before a line or paragraph, or inside a prose paragraph) |
 | `[p. 12, vol. II, scan 38]` | … in volume II, on scan image 38 |
+| `[=] text` | verse: a line the book prints but does not count, such as one the printer set twice. It is shown in its place without a number of its own |
 | `[l. 462]` | verse: the next line is line 462 (where the edition skips numbers). Prose: the paragraph below corresponds to line 462 of the original |
 
 Full details: `tools/textformat.py`. New books arrive here through

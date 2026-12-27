@@ -1906,3 +1906,6 @@ a.btn { text-decoration: none; }
   .print-view .reader-apart { grid-template-columns: repeat(var(--panes, 2), minmax(0, 1fr)); }
   .print-view .apart-col { height: auto; overflow: visible; border: 0; }
 }
+
+/* A line the book prints but does not count stands in the row of its neighbour. */
+.line .lt { white-space: pre-line; }

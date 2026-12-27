@@ -11,6 +11,10 @@ Format (UTF-8, one file per book: 01.txt is book 1)
     A blank line marks a gap in the printed text (a new paragraph).
     [l. 462]                 on its own line: the next line is line 462
                              (where the edition skips numbers)
+    [=] text                 a line the book prints but does not count (one the printer
+                             set twice, say). It is shown without a number of its own,
+                             after the line before it; at the top of a page, before the
+                             line that follows.
     [p. 12]                  on its own line: printed page 12 starts with the next line
     [p. 12, vol. II, scan 38]  … in volume II, shown on scan image 38
 
@@ -25,6 +29,7 @@ Format (UTF-8, one file per book: 01.txt is book 1)
 import re
 
 MARK_P = re.compile(r"\[p\. ((?:\[[^\]]*\]|[^,\]])+)(?:, vol\. ([^,\]]+))?(?:, scan (\d+))?\]")
+UNCOUNTED = "[=] "
 LINE_L = re.compile(r"^\[l\. (\d+)\]$")
 
 
@@ -57,11 +62,15 @@ def to_text(data):
             if n in breaks and i > 0:
                 out.append("")
             breaks.discard(n)
-            for pg in pages.pop(n, []):
+            here = pages.pop(n, [])
+            for pg in here:
                 out.append(page_mark(pg[1], pg[2] if len(pg) > 2 else None, pg[3] if len(pg) > 3 else None))
             if n != expect:
                 out.append("[l. %d]" % n)
-            out.append(text)
+            # Lines the book does not count sit in the same row (see _verse).
+            parts = text.split("\n")
+            counted = len(parts) - 1 if here else 0
+            out += [x if k == counted else UNCOUNTED + x for k, x in enumerate(parts)]
             expect = n + 1
     else:
         for i, p in enumerate(data["passages"]):
@@ -99,7 +108,7 @@ def from_text(txt, fmt):
 
 def _verse(rows):
     out, pages, breaks = [], [], []
-    n, gap, pending_pages = 1, False, []
+    n, gap, pending_pages, lead = 1, False, [], []
     for row in rows:
         if row.strip() == "":
             gap = True
@@ -112,13 +121,20 @@ def _verse(rows):
         if pm:
             pending_pages.append(_page(pm))
             continue
+        if row.startswith(UNCOUNTED):
+            if pending_pages or not out:
+                lead.append(row[len(UNCOUNTED):])
+            else:
+                out[-1][1] += "\n" + row[len(UNCOUNTED):]
+            continue
         if gap and out:
             breaks.append(n)
         gap = False
         for label, scan, vol in pending_pages:
             pages.append([n, label] + ([scan] if scan is not None or vol else []) + ([vol] if vol else []))
         pending_pages = []
-        out.append([n, row])
+        out.append([n, "\n".join(lead + [row])])
+        lead = []
         n += 1
     data = {"lines": out}
     if breaks:

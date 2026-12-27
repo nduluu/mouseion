@@ -274,7 +274,8 @@ def main(wid):
             if answers.get(key, {}).get("text"):
                 s = answers[key]["text"]
                 stats["decided by a person"] += 1
-            out.append(s)
+            extra = lambda where: ["[=] " + u["text"] for u in cfg.get("uncounted", []) if u.get(where) == [b, i + 1]]
+            out += extra("before") + [s] + extra("after")
         text[b] = out
     return base, cfg, ref, read, A, text, doubts, stats, answers
 
@@ -301,7 +302,7 @@ def check_page(wid, base, cfg, ref, read, A, text, doubts, answers):
         t = A["tesseract"][b].get(i)
         return (read["tesseract"][t][0] if t is not None else 0), 0.1
 
-    lines = {b: [x for x in t if not x.startswith("[p. ")] for b, t in text.items()}
+    lines = {b: [x for x in t if not x.startswith(("[p. ", "[=] "))] for b, t in text.items()}
     Q = []
     for q in cfg.get("questions", []):       # written by hand in merge.yaml
         b, i = q["verse"]
