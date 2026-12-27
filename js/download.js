@@ -226,7 +226,7 @@ const Download = (() => {
       if (b.lines) {
         for (const [n, text] of b.lines) {
           if (b.pages.has(n)) out.push(" ".repeat(7) + doc.page(b.pages.get(n)));
-          out.push((n % 5 === 0 ? String(n) : "").padStart(5) + "  " + text);
+          out.push((n % 5 === 0 ? String(n) : "").padStart(5) + "  " + text.replace(/\n/g, "\n" + " ".repeat(7)));
         }
       } else {
         for (const ps of b.passages) {
@@ -245,7 +245,7 @@ const Download = (() => {
     if (b.lines) {
       for (const [n, text] of b.lines) {
         if (b.pages.has(n)) h += '<p class="pgb">' + esc(doc.page(b.pages.get(n))) + "</p>\n";
-        h += '<p class="l"><span class="n">' + (n % 5 === 0 ? n : "") + "</span>" + esc(text) + "</p>\n";
+        h += '<p class="l"><span class="n">' + (n % 5 === 0 ? n : "") + "</span>" + esc(text).replace(/\n/g, "<br/>") + "</p>\n";
       }
     } else {
       for (const ps of b.passages) {

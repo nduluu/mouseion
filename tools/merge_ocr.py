@@ -266,11 +266,16 @@ def main(wid):
             s = " ".join(res)
             s = re.sub(r"\s+([;:?!,.»)])", r"\1", s)
             s = re.sub(r"([«(])\s+", r"\1", s)
+            if cfg.get("accent_on_a") == "acute":
+                # Settled in front of the scan: this book prints á, ás; the capital is A'.
+                s = re.sub(r"[àá]*à[àáã]*", "á", s)
+                s = re.sub(r"\b[ÀÁ](s?)(?!\w|')", (lambda m: "A" + m.group(1) + "'") if re.search(r"\bÀs?\b", r) else r"A\1", s)
             key = "%d.%d" % (b, i + 1)
             if answers.get(key, {}).get("text"):
                 s = answers[key]["text"]
                 stats["decided by a person"] += 1
-            out.append(s)
+            extra = lambda where: ["[=] " + u["text"] for u in cfg.get("uncounted", []) if u.get(where) == [b, i + 1]]
+            out += extra("before") + [s] + extra("after")
         text[b] = out
     return base, cfg, ref, read, A, text, doubts, stats, answers
 
@@ -297,7 +302,7 @@ def check_page(wid, base, cfg, ref, read, A, text, doubts, answers):
         t = A["tesseract"][b].get(i)
         return (read["tesseract"][t][0] if t is not None else 0), 0.1
 
-    lines = {b: [x for x in t if not x.startswith("[p. ")] for b, t in text.items()}
+    lines = {b: [x for x in t if not x.startswith(("[p. ", "[=] "))] for b, t in text.items()}
     Q = []
     for q in cfg.get("questions", []):       # written by hand in merge.yaml
         b, i = q["verse"]
@@ -324,7 +329,9 @@ def check_page(wid, base, cfg, ref, read, A, text, doubts, answers):
             words.append(list(dict.fromkeys(w)))
         Q.append({"id": "%d.%d" % (b, v), "b": b, "i": v, "p": p, "y": y, "text": lines[b][v - 1], "typed": ref[b][v - 1], "words": words})
     html = open(os.path.join(ROOT, "tools", "check_page.html"), encoding="utf-8").read()
-    data = json.dumps({"id": wid, "images": cfg["images"], "offset": cfg["page_offset"], "q": Q, "done": answers}, ensure_ascii=False).replace("</", "<\\/")
+    count = collections.Counter(w.lower() for t in lines.values() for x in t for w in tokens(x) if isword(w))
+    known = sorted(w for w, k in count.items() if k >= 3)
+    data = json.dumps({"id": wid, "known": known, "images": cfg["images"], "offset": cfg["page_offset"], "q": Q, "done": answers}, ensure_ascii=False).replace("</", "<\\/")
     with open(os.path.join(base, "check.html"), "w", encoding="utf-8") as fh:
         fh.write(html.replace("/*DATA*/null", data))
     return len(Q)
