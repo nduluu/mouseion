@@ -353,7 +353,7 @@ if __name__ == "__main__":
     # Slips of the printer, confirmed in front of the scan: for the notes on the edition.
     with open(os.path.join(base, "misprints.tsv"), "w", encoding="utf-8") as fh:
         fh.write("book.verse\tprinted\ttyped text (modern)\n")
-        for k in sorted((k for k, a in answers.items() if a.get("sure") and a.get("text")), key=lambda k: [int(x) for x in k.split(".")]):
+        for k in sorted((k for k, a in answers.items() if a.get("text") and (a.get("sure") or k in [str(x) for x in cfg.get("misprints", [])])), key=lambda k: [int(x) for x in k.split(".")]):
             b, v = (int(x) for x in k.split("."))
             fh.write("%s\t%s\t%s\n" % (k, answers[k]["text"], ref[b][v - 1]))
     n = check_page(sys.argv[1], base, cfg, ref, read, A, text, doubts, answers)

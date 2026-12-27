@@ -22,9 +22,10 @@ uncounted:               # before / after which counted verse
 old_spellings: [ufanêa, idades, conloiou, madrugou, acommettel-o, descança, scheno, scolo, argeo, magestade, alalcomenea, olhal-o, caimbas, coixas,
   vel-os, voltêam, rodêa, strophida, scamandrio, mãi, chicotêa-os, florêa, ultrages, fatiga, apêam-se, reaes, pulidos, dir-te, hão, saltéa, seos,
   epéa, anthéa, lympha, foco, divinaes, escolhas, cubiçoso, scyros, forçal-o, eri-agudo, hastêa, pretendem, "d'onde", alçado, desforme]   # looked at: spelling of 1874, no need to ask twice
-# Printed with letters upside down or out of order, so that it cannot be read; the text has the word meant.
+# Settled in the chat, in front of the scan. 6.174 stays exactly as printed: "ouəgr", for "gerou".
 corrections:
-  6.174: {text: "O deiforme gerou pugnaz Sorpédon.", printed: "O deiforme ouəgr pugnaz Sorpédon."}
+  6.27: {text: "Teucro ao divo Etaon, a Ablero Antilocho;"}   # the » was a speck
+misprints: [2.676]       # "frisoes", without the tilde: confirmed
 questions:
   - id: line-reclamo
     verse: [13, 301]
