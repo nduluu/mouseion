@@ -4,7 +4,8 @@
   "text": "Canta-me, ó deusa, do Peleio Achilles:"
  },
  "1.169": {
-  "t": 1798350589380,
+  "sure": true,
+  "t": 1798390259347,
   "text": "E por entr os Acheus lho embeba todo,"
  },
  "1.2": {
@@ -16,7 +17,8 @@
   "text": "Criaram-se com elle, idades duas"
  },
  "1.239": {
-  "t": 1798350609618,
+  "sure": true,
+  "t": 1798390450351,
   "text": "Attendel os vos praza. Ao mais extrenuo"
  },
  "1.247": {
@@ -24,7 +26,8 @@
   "text": "Sê brando para quem nesta ardua empreza"
  },
  "1.260": {
-  "t": 1798350634028,
+  "sure": true,
+  "t": 1798390464389,
   "text": "Al do que encerro em leve bojo escnro."
  },
  "1.275": {
@@ -52,11 +55,12 @@
   "text": "Madrugou te abraçando-te os joelhos;"
  },
  "1.514": {
-  "t": 1798350782548,
-  "text": "A Lemnos, posto o Sol, fui ter exahime,"
+  "t": 1798390482128,
+  "text": "A Lemnos, posto o Sol, fui ter exanime,"
  },
  "1.523": {
-  "t": 1798350803351,
+  "sure": true,
+  "t": 1798390508558,
   "text": "De iguaes porções de opiperos manjares."
  },
  "1.529": {
@@ -80,7 +84,8 @@
   "text": "De mais prestante e augusto se ufanêa.»"
  },
  "10.109": {
-  "t": 1798388009306,
+  "sure": true,
+  "t": 1798391496072,
   "text": "Rigo eri-agudo pique hastêa, e parte."
  },
  "10.113": {
@@ -104,7 +109,8 @@
   "text": "Reis congregados; á consulta accrescem"
  },
  "10.209": {
-  "t": 1798388094405,
+  "sure": true,
+  "t": 1798391502199,
   "text": "Cede Mirion a Ulysses o terçado,"
  },
  "10.264": {
@@ -120,7 +126,8 @@
   "text": "Para as naus, de hasta em reste, o impelle sempre,"
  },
  "10.317": {
-  "t": 1798389121424,
+  "sure": true,
+  "t": 1798391509981,
   "text": "Explorar deligente, ao pé da frota,"
  },
  "10.34": {
@@ -132,11 +139,13 @@
   "text": "Lança o infeliz; a adaga os tendões ambos"
  },
  "10.381": {
-  "t": 1798389140626,
+  "sure": true,
+  "t": 1798391517012,
   "text": "Ao pé de cadaum. No centro o Eionides"
  },
  "10.422": {
-  "t": 1798389154698,
+  "sure": true,
+  "t": 1798391547426,
   "text": "Dos corséis e os guerreires palpitantes"
  },
  "10.424": {
@@ -156,7 +165,8 @@
   "text": "Surgindo a Aurora do Tithonio leito,"
  },
  "11.133": {
-  "t": 1798389232592,
+  "sure": true,
+  "t": 1798391569893,
   "text": "Pulvereas nuvens ergue eri- alçado"
  },
  "11.141": {
@@ -176,11 +186,69 @@
   "text": "Cisseu, pae da pulcherrima Teano;"
  },
  "11.200": {
-  "t": 1798389381471,
+  "sure": true,
+  "t": 1798391578551,
   "text": "Tripolando, ancorou-os em Percope,"
  },
+ "11.227": {
+  "t": 1798391593515,
+  "text": "Arrastando e a gritar que o soccorressem:"
+ },
+ "11.246": {
+  "t": 1798391608890,
+  "text": "O attribulado rei do prelio afastam."
+ },
+ "11.259": {
+  "t": 1798391625107,
+  "text": "Ao conflicto se arroja impetuoso,"
+ },
+ "11.261": {
+  "t": 1798391638647,
+  "text": "Salta e encapella o ferrugineo pego."
+ },
+ "11.282": {
+  "t": 1798391657665,
+  "text": "Do assento ao rei Thymbreu; no emtanto Ulysses"
+ },
+ "11.296": {
+  "t": 1798391674605,
+  "text": "E as mortes fervem. Lanceou Diomedes"
+ },
+ "11.309": {
+  "t": 1798391695406,
+  "text": "Desapparece Heitor, e a poucos passos"
+ },
+ "11.324": {
+  "t": 1798391724631,
+  "text": "Ilo, Dardanio padre: o heroe despia"
+ },
+ "11.325": {
+  "t": 1798391767157,
+  "text": "Do hasteiro extincto Agastropho a coiraça"
+ },
+ "11.327": {
+  "t": 1798391786123,
+  "text": "O arco dispara, a vira não desmente,"
+ },
+ "11.337": {
+  "t": 1798391799923,
+  "text": "Vem cara a cara, e o arco e pleno coldre"
+ },
+ "11.338": {
+  "t": 1798391817691,
+  "text": "Verás se te aproveitam: vanglorias"
+ },
+ "11.342": {
+  "t": 1798391838591,
+  "text": "Meu dardo, sim, he ruina do em que toca,"
+ },
+ "11.346": {
+  "t": 1798391854329,
+  "text": "Mais que a mulheres os abutres chama.»"
+ },
  "11.5": {
-  "t": 1798389182892,
+  "sure": true,
+  "t": 1798391556769,
   "text": "Parou no centro, na de Olysses, d'onde"
  },
  "11.6": {
@@ -236,12 +304,13 @@
   "text": "Sob o veloz Prothôo Tenthredonio."
  },
  "2.668": {
-  "t": 1798351135212,
+  "sure": true,
+  "t": 1798390523373,
   "text": "Qnaes dos ginetes os melhores eram."
  },
  "2.676": {
-  "t": 1798351143441,
-  "text": "Os mais guapos frisces, raivoso estava"
+  "t": 1798390536586,
+  "text": "Os mais guapos frisoes, raivoso estava"
  },
  "2.741": {
   "t": 1798351165692,
@@ -272,11 +341,12 @@
   "text": "Decoro e magestade: um rei parece.»"
  },
  "3.148": {
-  "t": 1798383850309,
-  "text": "«Amado sogro, temo-to e venero;"
+  "t": 1798390657515,
+  "text": "«Amado sogro, temo-te e venero;"
  },
  "3.155": {
-  "t": 1798383869783,
+  "sure": true,
+  "t": 1798390748581,
   "text": "O pnjante Agamemnon; que vergonha!"
  },
  "3.158": {
@@ -316,7 +386,8 @@
   "text": "O Argeo comado, que pugnaz te cria,"
  },
  "3.37": {
-  "t": 1798351200043,
+  "sure": true,
+  "t": 1798390550068,
   "text": "A navegar, poltrão, ferçaste amigos,"
  },
  "3.38": {
@@ -328,7 +399,8 @@
   "text": "E es a teu pae flagello, aos teus e á patria,"
  },
  "3.51": {
-  "t": 1798351276884,
+  "sure": true,
+  "t": 1798390629367,
   "text": "Coração, qnal secure que, augmentando"
  },
  "3.61": {
@@ -368,7 +440,8 @@
   "text": "E os que titubam reprehende amargo:"
  },
  "4.208": {
-  "t": 1798384893413,
+  "sure": true,
+  "t": 1798390757089,
   "text": "Por entre a chuma, em tudo pondo cobro,"
  },
  "4.212": {
@@ -380,11 +453,12 @@
   "text": "A conter seus corseis avisa os donos,"
  },
  "4.292": {
-  "t": 1798384938847,
-  "text": "Nós que atroz morte aos picadores Teucios"
+  "t": 1798390770037,
+  "text": "Nós que atroz morte aos picadores Teucros"
  },
  "4.354": {
-  "t": 1798384957322,
+  "sure": true,
+  "t": 1798390874890,
   "text": "Crêras a turba tola emmndecida:"
  },
  "4.355": {
@@ -392,11 +466,13 @@
   "text": "Na marcha o vario arnez lampeja e fulge."
  },
  "4.362": {
-  "t": 1798385004061,
+  "sure": true,
+  "t": 1798391002614,
   "text": "Uns Gradivo, ontros insta a gazea Pallas,"
  },
  "4.372": {
-  "t": 1798385013312,
+  "sure": true,
+  "t": 1798391015112,
   "text": "Gloreia o vencedor; soluça arcando"
  },
  "4.375": {
@@ -404,8 +480,8 @@
   "text": "Do monte ao valle, rios dous voltêam"
  },
  "4.376": {
-  "t": 1798385131230,
-  "text": "Num mesino abysmo, e longe o estrondo escuta"
+  "t": 1798391037279,
+  "text": "Num mesmo abysmo, e longe o estrondo escuta"
  },
  "4.4": {
   "t": 1798383997278,
@@ -504,7 +580,8 @@
   "text": "Guerreiros dous, Anchialo e Menesthes."
  },
  "5.525": {
-  "t": 1798385603353,
+  "sure": true,
+  "t": 1798391045479,
   "text": "Contra Serpédon concitou divino;"
  },
  "5.540": {
@@ -520,7 +597,8 @@
   "text": "Afflicto e lasso, da rodela a soga"
  },
  "5.686": {
-  "t": 1798385662399,
+  "sure": true,
+  "t": 1798391056794,
   "text": "E essa fatiga te amollesse os membros,"
  },
  "5.752": {
@@ -548,7 +626,8 @@
   "text": "Logo os Solymos debellou, façanha"
  },
  "6.174": {
-  "t": 1798385804940,
+  "sure": true,
+  "t": 1798391095731,
   "text": "O deiforme ouəgr pugnaz Sorpédon."
  },
  "6.192": {
@@ -572,8 +651,8 @@
   "text": "Os porticos reaes pulidos passa:"
  },
  "6.27": {
-  "t": 1798385698974,
-  "text": "» Tleucro ao divo Etaon, a Ablero Antilocho;"
+  "t": 1798391073180,
+  "text": "» Teucro ao divo Etaon, a Ablero Antilocho;"
  },
  "6.272": {
   "t": 1798385907468,
@@ -616,11 +695,13 @@
   "text": "«Não mais, dilectos filhos: do Tonante"
  },
  "7.232": {
-  "t": 1798386193311,
+  "sure": true,
+  "t": 1798391132509,
   "text": "Acode o bravo Teucrou «Ajax, dos Gregos"
  },
  "7.276": {
-  "t": 1798386208028,
+  "sure": true,
+  "t": 1798391151507,
   "text": "Na cidadella, ao portice Priameo"
  },
  "7.285": {
@@ -644,7 +725,8 @@
   "text": "Do gran Priamo aos seos vedado o choro,"
  },
  "7.365": {
-  "t": 1798386266144,
+  "sure": true,
+  "t": 1798391166544,
   "text": "A Leomedonte a custo levantamos.»"
  },
  "7.83": {
@@ -652,7 +734,8 @@
   "text": "Siso, alumno de Jove, a dor sopêa;"
  },
  "7.93": {
-  "t": 1798386036683,
+  "sure": true,
+  "t": 1798391115032,
   "text": "Os serves seus com jubilo o desarmam."
  },
  "8.103": {
@@ -676,7 +759,8 @@
   "text": "Commmette a Cebrion, que alli presente,"
  },
  "8.261": {
-  "t": 1798386507155,
+  "sure": true,
+  "t": 1798391248460,
   "text": "Bramindo horrondamente, um seixo aferra,"
  },
  "8.266": {
@@ -684,15 +768,16 @@
   "text": "Separa da cerviz, lugar funesto:"
  },
  "8.267": {
-  "t": 1798386564387,
-  "text": "Rota a corda, a munheca amortecita,"
+  "t": 1798391268225,
+  "text": "Rota a corda, a munheca amortecida,"
  },
  "8.274": {
   "skip": true,
   "t": 1798386587255
  },
  "8.301": {
-  "t": 1798386598453,
+  "sure": true,
+  "t": 1798391281866,
   "text": "O urbi-frago Pelidis; mas ainda"
  },
  "8.304": {
@@ -700,7 +785,8 @@
   "text": "Vou me arnezar, a ver se o nosso aspecto"
  },
  "8.319": {
-  "t": 1798386622637,
+  "sure": true,
+  "t": 1798391290410,
   "text": "Da summa casa atherea, a cuja entrada"
  },
  "8.320": {
@@ -708,8 +794,8 @@
   "text": "Fechar e abrir lhes toca a nuvem densa;"
  },
  "8.323": {
-  "t": 1798386656768,
-  "text": "Iris ali-doarada: «Eia, a caminho,"
+  "t": 1798391337777,
+  "text": "Iris ali-dourada: «Eia, a caminho,"
  },
  "8.329": {
   "t": 1798386716201,
@@ -768,7 +854,8 @@
   "text": "Que ao foco atira as divinaes primicias."
  },
  "9.190": {
-  "t": 1798387338645,
+  "sure": true,
+  "t": 1798391428875,
   "text": "Já da trincheira á visa acampam feros"
  },
  "9.202": {
@@ -792,7 +879,8 @@
   "text": "Que tirei de crueis padecimentos,"
  },
  "9.27": {
-  "t": 1798386763299,
+  "sure": true,
+  "t": 1798391422573,
   "text": "Perantes jovens e anciãos, primeiro"
  },
  "9.318": {
@@ -808,8 +896,8 @@
   "text": "Hecatompyla Thebas enthesoura,"
  },
  "9.327": {
-  "t": 1798387611099,
-  "text": "Venus fosse em belleza, em laver Pallas:"
+  "t": 1798391436048,
+  "text": "Venus fosse em belleza, em lavor Pallas:"
  },
  "9.335": {
   "t": 1798387627398,
@@ -828,7 +916,8 @@
   "text": "Sem que o percebam guardas, nem mulheres."
  },
  "9.398": {
-  "t": 1798387718263,
+  "sure": true,
+  "t": 1798391446451,
   "text": "Lavras doeu-me; os Dolopes governo."
  },
  "9.405": {
@@ -836,7 +925,8 @@
   "text": "Por ti que soffrimentos, que fadigas!"
  },
  "9.411": {
-  "t": 1798387735630,
+  "sure": true,
+  "t": 1798391457306,
   "text": "Com libações e votos e holocautos."
  },
  "9.420": {
@@ -844,15 +934,18 @@
   "text": "Como os demais heròes tambem se curvam."
  },
  "9.450": {
-  "t": 1798387783560,
+  "sure": true,
+  "t": 1798391465826,
   "text": "Pela cabeça horrenta e hirsuta pelle,"
  },
  "9.460": {
-  "t": 1798387793360,
+  "sure": true,
+  "t": 1798391477634,
   "text": "De arco arrojou-se a Phebo: Alcyon en casa"
  },
  "9.493": {
-  "t": 1798387803295,
+  "sure": true,
+  "t": 1798391484928,
   "text": "He peior soccorrer as naus cembustas:"
  },
  "9.506": {
@@ -868,7 +961,8 @@
   "text": "Como se eu fôra ignobil vagabundo."
  },
  "9.548": {
-  "t": 1798387863660,
+  "sure": true,
+  "t": 1798391492739,
   "text": "Do ingrime Scyros, de Euyeu cidade."
  },
  "9.566": {
@@ -938,6 +1032,14 @@
  "accent-7.239": {
   "choice": "á  (leans right, like /)",
   "t": 1798350462611
+ },
+ "line-dispor": {
+  "choice": "dispôr",
+  "t": 1798390239586
+ },
+ "line-reclamo": {
+  "choice": "rclamo",
+  "t": 1798390226240
  },
  "twice-1": {
   "choice": "yes, it is printed here",
