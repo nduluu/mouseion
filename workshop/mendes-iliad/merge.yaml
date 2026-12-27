@@ -9,12 +9,8 @@ notes_images: [62, 63, 78, 79, 88, 89, 100, 101, 116, 117, 128, 138, 150, 164, 1
   226, 240, 241, 256, 257, 270, 282, 292, 302, 314, 315, 324, 325, 340, 341, 354]
 archive_first_line: 2030   # where the poem begins in the Archive reading
 images: file:///Volumes/Mouseion/pages/mendes-iliad/   # where the page images are, for the checking page
-questions:
-  - id: twice-1
-    verse: [1, 328]
-    ask: 'Is the line “O esplendido resgate afio approvam,” printed at the top of this page?'
-    choices: ["yes, it is printed here", "no, it is not here"]
-  - id: twice-2
-    verse: [13, 299]
-    ask: 'Are the three lines “Dos mortaes rei te acclamo … / Te afiançou … / Ao teu dispôr …” printed twice, one after the other?'
-    choices: ["yes, twice", "no, only once"]
+accent_on_a: acute       # 12 of 12 places looked up in the scan have á, not à
+# Four lines the printer set twice, each time slightly differently (looked up in the scan):
+#   end of p. 16 "O esplendido resgate, afio approvam" / top of p. 17 the same without the comma
+#   p. 168 "Dos mortaes rei te acclamo … Te afiançou … Ao teu dispôr" / again with "reclamo"
+# They are left out of the text: the verse count printed in the book (13116) does not include them.
