@@ -274,6 +274,9 @@ def main(wid):
             if answers.get(key, {}).get("text"):
                 s = answers[key]["text"]
                 stats["decided by a person"] += 1
+            fixed = {str(k): v for k, v in cfg.get("corrections", {}).items()}.get(key)
+            if fixed:
+                s = fixed["text"]
             extra = lambda where: ["[=] " + u["text"] for u in cfg.get("uncounted", []) if u.get(where) == [b, i + 1]]
             out += extra("before") + [s] + extra("after")
         text[b] = out
@@ -347,6 +350,12 @@ if __name__ == "__main__":
         fh.write("kind\tbook\tverse\timage\ttesseract\tvision\ttyped text\twhy\n")
         for d in doubts:
             fh.write("\t".join(str(x) for x in d) + "\n")
+    # Slips of the printer, confirmed in front of the scan: for the notes on the edition.
+    with open(os.path.join(base, "misprints.tsv"), "w", encoding="utf-8") as fh:
+        fh.write("book.verse\tprinted\ttyped text (modern)\n")
+        for k in sorted((k for k, a in answers.items() if a.get("sure") and a.get("text")), key=lambda k: [int(x) for x in k.split(".")]):
+            b, v = (int(x) for x in k.split("."))
+            fh.write("%s\t%s\t%s\n" % (k, answers[k]["text"], ref[b][v - 1]))
     n = check_page(sys.argv[1], base, cfg, ref, read, A, text, doubts, answers)
     print("questions on the checking page:", n)
     for e in A:

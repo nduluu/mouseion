@@ -22,6 +22,9 @@ uncounted:               # before / after which counted verse
 old_spellings: [ufanêa, idades, conloiou, madrugou, acommettel-o, descança, scheno, scolo, argeo, magestade, alalcomenea, olhal-o, caimbas, coixas,
   vel-os, voltêam, rodêa, strophida, scamandrio, mãi, chicotêa-os, florêa, ultrages, fatiga, apêam-se, reaes, pulidos, dir-te, hão, saltéa, seos,
   epéa, anthéa, lympha, foco, divinaes, escolhas, cubiçoso, scyros, forçal-o, eri-agudo, hastêa, pretendem, "d'onde", alçado, desforme]   # looked at: spelling of 1874, no need to ask twice
+# Printed with letters upside down or out of order, so that it cannot be read; the text has the word meant.
+corrections:
+  6.174: {text: "O deiforme gerou pugnaz Sorpédon.", printed: "O deiforme ouəgr pugnaz Sorpédon."}
 questions:
   - id: line-reclamo
     verse: [13, 301]
