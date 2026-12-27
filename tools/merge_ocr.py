@@ -330,7 +330,7 @@ def check_page(wid, base, cfg, ref, read, A, text, doubts, answers):
         Q.append({"id": "%d.%d" % (b, v), "b": b, "i": v, "p": p, "y": y, "text": lines[b][v - 1], "typed": ref[b][v - 1], "words": words})
     html = open(os.path.join(ROOT, "tools", "check_page.html"), encoding="utf-8").read()
     count = collections.Counter(w.lower() for t in lines.values() for x in t for w in tokens(x) if isword(w))
-    known = sorted(w for w, k in count.items() if k >= 3)
+    known = sorted({w for w, k in count.items() if k >= 3} | set(cfg.get("old_spellings", [])))
     data = json.dumps({"id": wid, "known": known, "images": cfg["images"], "offset": cfg["page_offset"], "q": Q, "done": answers}, ensure_ascii=False).replace("</", "<\\/")
     with open(os.path.join(base, "check.html"), "w", encoding="utf-8") as fh:
         fh.write(html.replace("/*DATA*/null", data))

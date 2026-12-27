@@ -19,6 +19,9 @@ uncounted:               # before / after which counted verse
   - {after: [13, 300], text: "Dos mortaes rei te rclamo: a filha sua"}
   - {after: [13, 300], text: "Te afiançou; nós chamaremos de Argos"}
   - {after: [13, 300], text: "Ao teu dispôr do Atrida a mais formosa,"}
+old_spellings: [ufanêa, idades, conloiou, madrugou, acommettel-o, descança, scheno, scolo, argeo, magestade, alalcomenea, olhal-o, caimbas, coixas,
+  vel-os, voltêam, rodêa, strophida, scamandrio, mãi, chicotêa-os, florêa, ultrages, fatiga, apêam-se, reaes, pulidos, dir-te, hão, saltéa, seos,
+  epéa, anthéa, lympha, foco, divinaes, escolhas, cubiçoso, scyros, forçal-o, eri-agudo, hastêa, pretendem, "d'onde", alçado, desforme]   # looked at: spelling of 1874, no need to ask twice
 questions:
   - id: line-reclamo
     verse: [13, 301]
