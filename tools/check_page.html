@@ -24,12 +24,15 @@ button.main{background:#1a1a1a;color:#fff}button.on{background:#f3e3cf}
 <div><button id="up">↑</button><button id="down">↓</button><button id="big">Show more of the page</button> <span id="msg"></span></div>
 <div id="ask"></div>
 <p><button class="main" id="ok">This is right → next</button><button id="back">← Back</button><button id="skip">Can’t read it, skip</button></p>
-<p class="top">Enter = right, next. Your answers are kept in this browser; “Save my answers” makes the file for the project.</p>
+<p class="top" id="foot">Enter = right, next. Your answers are kept in this browser; “Save my answers” makes the file for the project.</p>
 </main><script>
 const D=/*DATA*/null;
 const KEY="check."+D.id;let ans={};try{ans=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 for(const k in D.done)if(!ans[k]||ans[k].t<D.done[k].t)ans[k]=D.done[k];
-let n=D.q.findIndex(q=>!ans[q.id]);if(n<0)n=D.q.length-1;let shift=0;
+const LOCAL=location.protocol==="http:";if(LOCAL)D.images="/page/";
+let n=0;let shift=0;
+function start(){n=D.q.findIndex(q=>!ans[q.id]);if(n<0)n=D.q.length-1;show()}
+function send(x){if(LOCAL)fetch("/save",{method:"POST",body:JSON.stringify(x)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{$("msg").textContent="Not saved! Is the Terminal window still open?"})}
 const $=id=>document.getElementById(id);
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){$("msg").textContent="This browser does not keep answers: press “Save my answers” before closing."}}
 function place(){const q=D.q[n],im=$("img"),H=im.clientHeight,box=$("strip").clientHeight;if(!im.naturalWidth)return;
@@ -49,14 +52,15 @@ function show(){const q=D.q[n],a=ans[q.id],done=D.q.filter(q=>ans[q.id]).length;
   for(const g of w){const r=el("div","words");for(const x of g){const b=el("button","",x);b.onclick=()=>{for(const y of g)if(y!==x&&i.value.includes(y)){i.value=i.value.replace(y,()=>x);break}i.focus()};r.append(b)}box.append(r)}}
  else box.append(el("div","lab","Look at this word: "+q.words.map(x=>x[0]).join(", ")));
  box.append(el("div","lab","For comparison, the same verse in modern spelling:"),el("div","typed",q.typed));i.focus({preventScroll:true})}
-function next(){keep();if(n<D.q.length-1)n++;show()}
+function next(){keep();const id=D.q[n].id;setTimeout(()=>send({[id]:ans[id]}));if(n<D.q.length-1)n++;show()}
 $("ok").onclick=()=>{const q=D.q[n];if(q.choices)return;ans[q.id]={text:$("txt").value.trim(),t:Date.now()};next()};
 $("skip").onclick=()=>{ans[D.q[n].id]={skip:true,t:Date.now()};next()};
 $("back").onclick=()=>{if(n)n--;show()};
 $("up").onclick=()=>{shift+=80;place()};$("down").onclick=()=>{shift-=80;place()};
 $("big").onclick=()=>{$("big").textContent=$("strip").classList.toggle("big")?"Show less of the page":"Show more of the page";place()};
-$("img").onload=place;$("img").onerror=()=>{$("msg").textContent="I can’t find the page image. Is the drive plugged in?"};window.onresize=place;
+$("img").onload=place;$("img").onerror=()=>{$("msg").textContent="I can’t find the page image. Is the drive plugged in, and did you open the page with check.py?"};window.onresize=place;
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName!=="BUTTON"){e.preventDefault();$("ok").click()}});
 $("save").onclick=()=>{const a=el("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(ans,null,1)],{type:"application/json"}));a.download=D.id+"-answers.json";a.click()};
-show();
+if(LOCAL){$("save").style.display="none";$("foot").textContent="Enter = right, next. Every answer is saved at once. You can close the page whenever you like and go on later.";
+ fetch("/answers").then(r=>r.json()).then(s=>{for(const k in s)if(!ans[k]||ans[k].t<s[k].t)ans[k]=s[k];if(Object.keys(ans).length)send(ans)}).catch(()=>{}).then(start)}else start();
 </script></body></html>
