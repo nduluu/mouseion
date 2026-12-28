@@ -8,6 +8,7 @@ once in workshop/<work>/<work>-answers.json. Only this computer can reach the pa
 import json
 import os
 import re
+import subprocess
 import sys
 import threading
 import webbrowser
@@ -18,10 +19,25 @@ DRIVE = os.environ.get("MOUSEION_DRIVE", "/Volumes/Mouseion")
 PORT = 4180
 
 
+def newest():
+    """Fetches the newest questions from GitHub, so that nobody works on an old page."""
+    try:
+        r = subprocess.run(["git", "-C", ROOT, "pull", "--ff-only", "--quiet"], capture_output=True, text=True,
+                           timeout=60, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+        if r.returncode == 0:
+            return print("This is the newest version of the page.")
+        why = r.stderr.strip().split("\n")[-1]
+    except (OSError, subprocess.TimeoutExpired) as e:
+        why = str(e)
+    print("NOTE: I could not fetch the newest version (%s)." % why)
+    print("In GitHub Desktop: Commit, Push origin, Fetch origin, Pull origin. Then start this again.")
+
+
 def main():
     if len(sys.argv) != 2 or not re.fullmatch(r"[a-z0-9-]+", sys.argv[1]):
         sys.exit("Usage: python3 pipeline/check.py WORK_ID      e.g. mendes-iliad")
     wid = sys.argv[1]
+    newest()
     base = os.path.join(ROOT, "workshop", wid)
     page, saved = os.path.join(base, "check.html"), os.path.join(base, wid + "-answers.json")
     images = os.path.join(DRIVE, "pages", wid)
