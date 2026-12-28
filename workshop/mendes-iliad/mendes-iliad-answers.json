@@ -186,8 +186,8 @@
   "text": "Pulvereas nuvens ergue eri- alçado"
  },
  "11.141": {
-  "skip": true,
-  "t": 1798389244476
+  "t": 1798439889788,
+  "text": "Rojam arduos corseis vazios carros,"
  },
  "11.153": {
   "t": 1798389257976,
@@ -849,8 +849,8 @@
   "text": "Com seus primipilares o Priameo:"
  },
  "16.496": {
-  "skip": true,
-  "t": 1798407856877
+  "t": 1798439941623,
+  "text": "Quanto, ou no jogo ou na homecida guerra,"
  },
  "16.497": {
   "sure": true,
@@ -2365,8 +2365,8 @@
   "text": "Rota a corda, a munheca amortecida,"
  },
  "8.274": {
-  "skip": true,
-  "t": 1798386587255
+  "t": 1798439877975,
+  "text": "Acuam o inimigo; Heitor á testa"
  },
  "8.283": {
   "t": 1798437148828,
@@ -2671,6 +2671,413 @@
  "line-reclamo": {
   "choice": "rclamo",
   "t": 1798390226240
+ },
+ "proof-217-0": {
+  "rows": {
+   "17.1": "Menelao, no conflcto percebendo",
+   "17.2": "Que jaz Patroclo, a proteger seu corpo",
+   "17.3": "Entre a vanguarda marcha eri-fulgureo:",
+   "17.4": "Que gemente primipara novilha",
+   "17.5": "Meiga cerca o filhinho, o louro Atrida",
+   "17.6": "Pugnaz, de hasta e rodela, ameaça firme"
+  },
+  "t": 1798441266704
+ },
+ "proof-217-1": {
+  "rows": {
+   "17.10": "Anda, abandona-me o cruento espolio;",
+   "17.11": "A mim que, dos belligeros consocios,",
+   "17.12": "O heroe feri primeiro. A immensa gloria",
+   "17.7": "A quem se appropinquar. Mas ante o morto",
+   "17.8": "O galhardo Panthoides pára ousado:",
+   "17.9": "«Vai-te, potente rei de Jove alumno,"
+  },
+  "t": 1798441317300
+ },
+ "proof-217-2": {
+  "rows": {
+   "17.13": "Tu não me empeças, ou te arranco a vida.»",
+   "17.14": "Suspira o Danao: «Que indecoro orgulho,",
+   "17.15": "Saturnio pae! Javardo nem panthera,",
+   "17.16": "Nem leão, de natura truculentos,",
+   "17.17": "Certo alojam nos peitos a fereza",
+   "17.18": "Que respiram de Pantho os guapos filhos."
+  },
+  "t": 1798441370272
+ },
+ "proof-217-3": {
+  "rows": {
+   "17.19": "O equite Hyperenor, que fronte a fronte",
+   "17.20": "Chamou-me o Acheu mais fraco, sem dos annos",
+   "17.21": "Lograr-se, creio, a pé não foi dar gosto",
+   "17.22": "Aos venerandos paes e á cara esposa:",
+   "17.23": "Desgraça igual terás, se aqui me arrostas;",
+   "17.24": "Escondido na turba, o fado evites."
+  },
+  "t": 1798441438278
+ },
+ "proof-217-4": {
+  "rows": {
+   "17.25": "O mal tarde os estultos reconhecem.»",
+   "17.26": "Indocil torna Euphorbo: «O' fero Atrida,",
+   "17.27": "Pagarás a ufania, o irmão defunto,",
+   "17.28": "O recente seu thalamo viuvo,",
+   "17.29": "Dos nossos paes o lucto e magoa infanda.",
+   "17.30": "Por consolar a Pantho e a nobre Phrontis,"
+  },
+  "t": 1798441497558
+ },
+ "proof-217-5": {
+  "rows": {
+   "17.31": "Essa cabeça e arnez eu lhes offerte.",
+   "17.32": "Mas cessem moras; de provar he tempo",
+   "17.33": "A quem assista o medo, a quem o esforço.»",
+   "17.34": "Então, brandida, a cuspide recurva",
+   "17.35": "Embaça no broquel. Porem o Atrida",
+   "17.36": "Ora a Jove, e ao contrario, que recúa,"
+  },
+  "t": 1798441545457
+ },
+ "proof-217-6": {
+  "rows": {
+   "17.37": "A gola espeta; com robusto afinco,",
+   "17.38": "Lhe afunda a ponta e o brando collo passa:",
+   "17.39": "Ao fragoroso baque as armas fremem;",
+   "17.40": "Como a das Graças, lhes salpica o sangue"
+  },
+  "t": 1798441594277
+ },
+ "proof-255-0": {
+  "rows": {
+   "20.100": "Se informado não for por nós Achilles,",
+   "20.101": "Temerá qualquer deus que infenso veja;",
+   "20.102": "Que a presença de um deus sempre he terrivel.»",
+   "20.103": "O Ennosigeu responde: «Não te assustes,",
+   "20.104": "Fica-te mal, Saturnia. Por mais fortes,",
+   "20.99": "Curto que desde o berço as Parcas dobam."
+  },
+  "t": 1798441643675
+ },
+ "proof-255-1": {
+  "rows": {
+   "20.105": "Nos abstenhamos, e os mortaes que hriguem:",
+   "20.106": "De atalaia espreitemos. Entre em liça",
+   "20.107": "Marte ou Phebo, de Achilles a acção tolham,",
+   "20.108": "Que travaremos guerra; e estou que em breve",
+   "20.109": "A' divina assembléa e sscro Olympo",
+   "20.110": "Terão de reverter, por nós domados.»"
+  },
+  "t": 1798441710358
+ },
+ "proof-255-2": {
+  "rows": {
+   "20.111": "Então sobe á muralha o azul monarca",
+   "20.112": "Por Minerva e os Troianos construida,",
+   "20.113": "Refugio para Alcides, se a tremenda",
+   "20.114": "Orca da praia o perseguisse ao plaino:",
+   "20.115": "Sentan-se alli Neptuno e os soçios deuses,",
+   "20.116": "De insoluvel nublado circumfusos."
+  },
+  "t": 1798441777976
+ },
+ "proof-255-3": {
+  "rows": {
+   "20.117": "D'alem, Arcitenente, nesses colles",
+   "20.118": "Os teus com Marte urbi-frago te cercam.",
+   "20.119": "Uns e outros espaçosos deliberam,",
+   "20.120": "Estrear duvidando o morticinio;",
+   "20.121": "O Saturnio de cima os esporêa.",
+   "20.122": "Luzem no cheio campo homens e carros,"
+  },
+  "t": 1798441825540
+ },
+ "proof-255-4": {
+  "rows": {
+   "20.123": "Treme e reboa do estrupido a terra;",
+   "20.124": "Mas dous varões ao meio ardentes marcham,",
+   "20.125": "O Anchiseo bellicoso e o divo Achilles.",
+   "20.126": "De elmo a mutar pesado, avança Enéas,",
+   "20.127": "Minaz agita o escudo e o peito cobre,",
+   "20.128": "Brande eneo pique; vem de encontro o Grego."
+  },
+  "t": 1798441882923
+ },
+ "proof-255-5": {
+  "rows": {
+   "20.129": "Sevo leão, que um pago todo investe,",
+   "20.130": "Primeiro desdenhoso encara a turba;",
+   "20.131": "Se de azagaia o sangra ousado moço,",
+   "20.132": "Torcido e hiante mostra espumeos dentes,",
+   "20.133": "Geme, de cauda açouta ilhaes e coxas,",
+   "20.134": "Raiva, olhos gazeos rola, aos dianteiros"
+  },
+  "t": 1798441942656
+ },
+ "proof-255-6": {
+  "rows": {
+   "20.135": "Pular ensaia ou perecer com brio:",
+   "20.136": "Tal furia invade o coraçã de Achilles",
+   "20.137": "Contra o galhardo corajoso Enéas.",
+   "20.138": "Já fronte a fronte, o pè-veloz começa:",
+   "20.139": "«Porque, Enéas, tam fóra estás da linha?",
+   "20.140": "Vens combator comigo, e imperar contas"
+  },
+  "t": 1798442002122
+ },
+ "proof-255-7": {
+  "rows": {
+   "20.141": "Nos cavalleiros Teucros? Se venceres,",
+   "20.142": "Priamo em tuas mãos não larga o sceptro,",
+   "20.143": "Que ha prole e mente sã. Talvez esperas,",
+   "20.144": "Por matar-me, vinhedo e ferteis veigas?",
+   "20.145": "Ardua empresa, pois cuido que esta lança",
+   "20.146": "Talvez te afugentou. Lembras-te quando,"
+  },
+  "t": 1798442055739
+ },
+ "proof-255-8": {
+  "rows": {
+   "20.147": "Longe dos bois, do Ida rechacei-te?",
+   "20.148": "Nem para trás olhavas na carreira,",
+   "20.149": "Até Lynesso. Com Minerva e o Padre,",
+   "20.150": "A Lyrnesso abati, privei do livre",
+   "20.151": "Dia as mulheres e comigo as trouxe;",
+   "20.152": "Mas Jupiter salvou-te: hoje em vão pensas"
+  },
+  "t": 1798442094338
+ },
+ "proof-255-9": {
+  "rows": {
+   "20.153": "Que elle te salve. A's linhas te recolhas;",
+   "20.154": "Evita o meu furor, foge, que he tempo.",
+   "20.155": "Do erro tarde o insensato se arrepende,»",
+   "20.156": "Retorque Enéas: «Eu não sou, Pelides,"
+  },
+  "t": 1798442153636
+ },
+ "proof-67-0": {
+  "rows": {
+   "5.330": "Impio o heroe façanhudo, arcipotente",
+   "5.331": "Violava assim do Olympo os moradores.",
+   "5.332": "Por Minerva assulado, ora Tydides",
+   "5.333": "Nescio atreveu-se a ti, não cogitando",
+   "5.334": "Que pouco dura quem se atreve aos numes,",
+   "5.335": "Nem da guerra tornado, em seus joelhos"
+  },
+  "t": 1798440021806
+ },
+ "proof-67-1": {
+  "rows": {
+   "5.336": "Meigos filhos papae lhe balbuciam.",
+   "5.337": "Tydides guarde-se hoje de que o dome",
+   "5.338": "Quem te exceda em valor; que o somno quebre",
+   "5.339": "Sua Adastrina Egiale á familia,",
+   "5.340": "Casta chorando o Grego mais galhardo,",
+   "5.341": "Que lhe colheu mancebo a flor virginea.»"
+  },
+  "t": 1798440084876
+ },
+ "proof-67-2": {
+  "rows": {
+   "5.342": "Aqui da filha á palma o ichor enxuga;",
+   "5.343": "Sara a ferida, ácalmam-se-lhe as dores.",
+   "5.344": "Mordentes Juno Pallas, que isto observam,",
+   "5.345": "Tentam Jove, e começa a de olhos garços:",
+   "5.346": "«Padre, irritar-te irei? se não me illudo,",
+   "5.347": "Venus estimulando alguma Argiva"
+  },
+  "t": 1798440170275
+ },
+ "proof-67-3": {
+  "rows": {
+   "5.348": "Seus Teucros a seguir, por quem se fina,",
+   "5.349": "Indo animar a dama bem velada,",
+   "5.350": "N'aurea fivela a mão rascou mimosa.»",
+   "5.351": "Elle surrindo a loura Venus chama:",
+   "5.352": "«Não te compete, filha, deixa a guerra",
+   "5.353": "Entregue a Pallas e ao fogoso Marte;"
+  },
+  "t": 1798440233523
+ },
+ "proof-67-4": {
+  "rows": {
+   "5.354": "Cuida no doce amor, nas doces bodas.»",
+   "5.355": "Enquanto assim dircursam, contra Enéas",
+   "5.356": "Insiste o gran Diomedes, conhecendo",
+   "5.357": "Que o protegia Apollo, e sem respeito",
+   "5.358": "Quer prostral-o e despir de insignes armas.",
+   "5.359": "Phebo, em tres investidas, repulsou-lhe"
+  },
+  "t": 1798440318522
+ },
+ "proof-67-5": {
+  "rows": {
+   "5.360": "O escudo refulgente; mas á quarta,",
+   "5.361": "Quando igual a um demonio arremetia,",
+   "5.362": "O Longe-vibrador minaz troveja:",
+   "5.363": "«Tem-te, mortal, aos deuses não te afoutes;",
+   "5.364": "Siderea he nossa raça, e humano rojas.»",
+   "5.365": "Lento recúa o heroe ao bote certo."
+  },
+  "t": 1798440375939
+ },
+ "proof-67-6": {
+  "rows": {
+   "5.366": "Poz fóra o Delio, em Pergamo sagrada,",
+   "5.367": "Num seu delubro a Enéas, de quem tratam",
+   "5.368": "No adyto vasto com decoro e zelo",
+   "5.369": "Diana sagittaria e a mãe Latona.",
+   "5.370": "Forma o deus arci-argenteo uma figura,",
+   "5.371": "Do Teucro simulando o arnez e o vulto;"
+  },
+  "t": 1798440435807
+ },
+ "proof-67-7": {
+  "rows": {
+   "5.372": "E em torno mutuamente os contendores",
+   "5.373": "Aos peitos frangem de bovino espolio",
+   "5.374": "Ou redondos broqueis ou leves tarjas.",
+   "5.375": "Depois a Marte: «O' Marte, exicio de homens,",
+   "5.376": "De muros destructor, sangrento Marte,",
+   "5.377": "Não lançarás do prelio esse atrevido,"
+  },
+  "t": 1798440493337
+ },
+ "proof-67-8": {
+  "rows": {
+   "5.378": "Capaz de acommetter ao padre summo?",
+   "5.379": "Feriu de perto a Venus junto ao carpo,",
+   "5.380": "E a mim qual nume de arrojar se acaba.",
+   "5.381": "Dice, e na celsa Pergamo assentou-se.",
+   "5.382": "Marte no ardente Acamas se disfarça,",
+   "5.383": "Dos Thraces capitão; de fila em fila,"
+  },
+  "t": 1798440551189
+ },
+ "proof-67-9": {
+  "rows": {
+   "5.384": "Excita os Priamidas: «Até quando,",
+   "5.385": "Vos principes, de Jupiter alumnos,",
+   "5.386": "Consentireis aos Gregos a matança?",
+   "5.387": "As vossas portas esperais que assaltem?"
+  },
+  "t": 1798440589821
+ },
+ "proof-93-0": {
+  "rows": {
+   "7.216": "Circumsoa o metal. Mór pedra erguida,",
+   "7.217": "Ajax com furia immensa a expede e roda:",
+   "7.218": "U molar seixo quebra a Heitor a tarja,",
+   "7.219": "Que, aos joelhos magoado e a tarja aos peitos,",
+   "7.220": "Cahe de espinhaço; mas levanta-o Phebo.",
+   "7.221": "Já se iam vulnerar de espadas, quando"
+  },
+  "t": 1798440653905
+ },
+ "proof-93-1": {
+  "rows": {
+   "7.222": "Nuncios de Jove e dos mortaes, o Achaico",
+   "7.223": "Talthybio e Ideu Troiano, cautelosos",
+   "7.224": "Os sceptros seus na briga interposeram,",
+   "7.225": "E Ideu fallou perito nos conselhos:",
+   "7.226": "«Não mais, dilectos filhos: do Tonante",
+   "7.227": "Ambos amados sois, terriveis ambos,"
+  },
+  "t": 1798440711174
+ },
+ "proof-93-2": {
+  "rows": {
+   "7.228": "Confessamol-o todos; mas he noite,",
+   "7.229": "Cumpre á noite ceder.» - E o Telamonio:",
+   "7.230": "«Ideu, prompto obedeço; Heitor comece,",
+   "7.231": "Que os Danaos provocou mais destimidos.»",
+   "7.232": "Acode o bravo Teucrou «Ajax, dos Gregos",
+   "7.233": "Es lanceiro o mais guapo; o Céo doou-te"
+  },
+  "t": 1798440792467
+ },
+ "proof-93-3": {
+  "rows": {
+   "7.234": "A grandeza, a prudencia, a valentia:",
+   "7.235": "Suspendamos, até que noutro encontro",
+   "7.236": "A um de nós a fortuna entregue a palma.",
+   "7.237": "Noite he, ceda-se á noite: ás naus Achivas",
+   "7.238": "A alegrar volve amigos e consocios;",
+   "7.239": "Volvo de Priamo á cidade vasta"
+  },
+  "t": 1798440849684
+ },
+ "proof-93-4": {
+  "rows": {
+   "7.240": "A consolar os meus e as pias donas",
+   "7.241": "D roçagantes vestes, que supplicam",
+   "7.242": "Por mim no santuario. Mutuemos",
+   "7.243": "Cmmemoraveis dons; e os nossos digam:",
+   "7.244": "- Elles em voraz sanha combateram,",
+   "7.245": "Mas com sinaes de estima se apartaram.»"
+  },
+  "t": 1798440918367
+ },
+ "proof-93-5": {
+  "rows": {
+   "7.246": "Nisto, offertou-lhe a espada clavi-argentea,",
+   "7.247": "De primor a bainha e fino balteo;",
+   "7.248": "Purpureo cinto recebeu lustroso.",
+   "7.249": "Aos Acheus um regressa e o outro aos Phrygios;",
+   "7.250": "Que, em susto ha pouco, ao vel-o exultam salvo",
+   "7.251": "Do invicto braço, e às portas o acompanham."
+  },
+  "t": 1798440994769
+ },
+ "proof-93-6": {
+  "rows": {
+   "7.252": "Ovante Ajax, á tenda Agamemnonia",
+   "7.253": "Seus grevados Grajugenas o escoltam.",
+   "7.254": "O amplo-reinante alli sacrificava",
+   "7.255": "Quinquenne touro ao padre omnipotente:",
+   "7.256": "Esfolam-no, retalham-no, espostejam,",
+   "7.257": "De espeto as carnes cuidadosos assam."
+  },
+  "t": 1798441053616
+ },
+ "proof-93-7": {
+  "rows": {
+   "7.258": "Prompto o festim, regalam-se os convivas",
+   "7.259": "De iguaes porções; a Ajax embora désse",
+   "7.260": "O rei dos reis em honra o dorso inteiro.",
+   "7.261": "Exhausta a fome e a sêde, abre a consulta",
+   "7.262": "O facundo Nestor, cordato sempre:",
+   "7.263": "«Atridas e mais chefes, confundido"
+  },
+  "t": 1798441114931
+ },
+ "proof-93-8": {
+  "rows": {
+   "7.264": "O atro sangue no limpido Scamandro,",
+   "7.265": "Muitos crinitos Graios Marte acerbo",
+   "7.266": "Tem mandado a Plutão; na aurora, tregoas.",
+   "7.267": "De mus e bois em carroções colhidos,",
+   "7.268": "Queimem-se os mortos junto á frota; as cinzas,",
+   "7.269": "De volta á patria, aos filhos seus rendamos."
+  },
+  "t": 1798441177980
+ },
+ "proof-93-9": {
+  "rows": {
+   "7.270": "Todos numa fogueira e num sepulcro,",
+   "7.271": "Das naus e delles em defeza, torres",
+   "7.272": "Com portões para carros perto alcemos;",
+   "7.273": "Cave-se em roda um fosso, que prohiba"
+  },
+  "t": 1798441210365
+ },
+ "quote-24.519": {
+  "choice": "«",
+  "t": 1798439846455
+ },
+ "quote-7.259": {
+  "choice": "De iguaes…",
+  "t": 1798439832159
  },
  "twice-1": {
   "choice": "yes, it is printed here",
