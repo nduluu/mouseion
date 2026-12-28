@@ -9,6 +9,7 @@ main{max-width:980px;margin:0 auto;padding:18px 24px 60px}
 #strip{position:relative;height:250px;overflow:hidden;border:1px solid #ddd;border-radius:10px;margin:14px 0;background:#f6f6f6}
 #strip img{position:absolute;left:-19%;width:160%;max-width:none}
 #strip .band{position:absolute;left:0;right:0;border-top:2px solid #c96;border-bottom:2px solid #c96;pointer-events:none}
+#strip.six{height:330px}.six+div{display:none}.rows input{margin:0 0 3px;padding:5px 12px;font-size:21px}
 #strip.big{height:640px}
 #sure{color:#a00;font-size:17px;margin-top:12px}
 #msg{color:#a00;font-size:15px}
@@ -36,22 +37,24 @@ let n=0,shift=0,asked="";
 const known=new Set(D.known),bareKnown=new Set(D.known.map(fold));
 function fold(w){w=w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");for(const [a,b] of [["ph","f"],["th","t"],["chr","cr"],["ch","k"],["qu","k"],["sce","ce"],["sci","ci"],["y","i"],["h",""],["mpt","nt"],["pt","t"],["ct","t"],["gm","m"],["mn","n"],["z","s"],["k","c"]])w=w.split(a).join(b);return w.replace(/(.)\1+/g,"$1")}
 function odd(q,text){const W=/[\p{L}]+(?:['’-][\p{L}]+)*'?/gu,T=new Set((q.typed.match(W)||[]).map(fold));return(text.match(W)||[]).filter(w=>!known.has(w.toLowerCase())&&!T.has(fold(w))&&!(bareKnown.has(fold(w))&&w.length>3))}
-function done(q){const a=ans[q.id];return !!a&&(q.choices||a.skip||a.sure||!a.text||!odd(q,a.text).length)}
+function done(q){const a=ans[q.id];return !!a&&(q.choices||q.rows||(a.skip&&!q.again)||a.sure||(!a.text&&!a.skip)||!odd(q,a.text).length)}
 function start(){n=D.q.findIndex(q=>!done(q));if(n<0)n=D.q.length-1;show()}
 function send(x){if(LOCAL)fetch("/save",{method:"POST",body:JSON.stringify(x)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{$("msg").textContent="Not saved! Is the Terminal window still open?"})}
 const $=id=>document.getElementById(id);
 function keep(){try{localStorage.setItem(KEY,JSON.stringify(ans))}catch(e){$("msg").textContent="This browser does not keep answers: press “Save my answers” before closing."}}
 function place(){const q=D.q[n],im=$("img"),H=im.clientHeight,box=$("strip").clientHeight;if(!im.naturalWidth)return;
- im.style.top=Math.min(0,Math.max(box-H,box/2-q.y*H+shift))+"px";const y=q.y*H+parseFloat(im.style.top),h=H*0.0133;
+ im.style.top=Math.min(0,Math.max(box-H,box/2-q.y*H+shift))+"px";const y=q.y*H+parseFloat(im.style.top),h=H*0.0133*(q.span?q.span/1.1:1);
  $("band").style.top=(y-h*0.6)+"px";$("band").style.height=h*1.2+"px"}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function show(){const q=D.q[n],a=ans[q.id],ready=D.q.filter(done).length;shift=0;
  $("count").textContent=ready+" of "+D.q.length+" done";$("fill").style.width=100*ready/D.q.length+"%";
  $("where").textContent="Question "+(n+1)+" · book "+q.b+", verse "+q.i+" · printed page "+(q.p-D.offset);
- $("msg").textContent="";const src=D.images+String(q.p).padStart(4,"0")+".png";
+ $("strip").classList.toggle("six",!!q.rows);$("msg").textContent="";const src=D.images+String(q.p).padStart(4,"0")+".png";
  if($("img").getAttribute("src")!==src)$("img").src=src;else place();
  const box=$("ask");box.textContent="";$("ok").style.display=q.choices?"none":"";
  if(q.choices){box.append(el("p","",q.ask));for(const c of q.choices){const b=el("button",a&&a.choice===c?"on":"",c);b.onclick=()=>{ans[q.id]={choice:c,t:Date.now()};next()};box.append(b)}return}
+ if(q.rows){box.append(el("div","lab","FINAL TEST. Read slowly, letter by letter: do these "+q.rows.length+" verses match the scan exactly? Correct what is wrong, then press Enter."));
+  const d=el("div","rows");q.rows.forEach(([k,x])=>{const i=el("input");i.type="text";i.spellcheck=false;i.dataset.k=k;i.value=a&&a.rows&&a.rows[k]||x;d.append(i)});box.append(d);window.scrollTo(0,0);return}
  box.append(el("div","lab","The verse between the two lines, exactly as printed (old spelling, accents, commas):"));
  const i=el("input");i.type="text";i.id="txt";i.spellcheck=false;i.autocomplete="off";i.setAttribute("autocapitalize","off");i.value=a&&a.text||q.text;box.append(i);
  const w=q.words.filter(x=>x.length>1);if(w.length){box.append(el("div","lab","The programs read these differently. Click one to put it in:"));
@@ -60,7 +63,9 @@ function show(){const q=D.q[n],a=ans[q.id],ready=D.q.filter(done).length;shift=0
  box.append(el("div","lab","For comparison, the same verse in modern spelling:"),el("div","typed",q.typed));const su=el("div");su.id="sure";box.append(su);i.focus({preventScroll:true});
  const o=odd(q,i.value);if(a&&a.text&&!a.sure&&o.length){asked=q.id+i.value;su.textContent="You saw this one already. Look once more: is “"+o.join(", ")+"” really printed like this? Enter = yes, exactly like this."}}
 function next(){keep();const id=D.q[n].id;setTimeout(()=>send({[id]:ans[id]}));if(n<D.q.length-1)n++;while(n<D.q.length-1&&done(D.q[n]))n++;show()}
-$("ok").onclick=()=>{const q=D.q[n];if(q.choices)return;const x=$("txt").value.trim(),o=odd(q,x).join(", ");
+$("ok").onclick=()=>{const q=D.q[n];if(q.choices)return;
+ if(q.rows){const o={};document.querySelectorAll(".rows input").forEach(i=>o[i.dataset.k]=i.value.trim());ans[q.id]={rows:o,t:Date.now()};next();return}
+ const x=$("txt").value.trim(),o=odd(q,x).join(", ");
  if(o&&asked!==q.id+x){asked=q.id+x;$("sure").textContent="Look once more: is “"+o+"” really printed like this? Enter = yes, exactly like this.";return}
  ans[q.id]={text:x,t:Date.now()};if(o)ans[q.id].sure=true;next()};
 $("skip").onclick=()=>{ans[D.q[n].id]={skip:true,t:Date.now()};next()};

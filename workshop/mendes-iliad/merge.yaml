@@ -25,7 +25,19 @@ old_spellings: [ufanêa, idades, conloiou, madrugou, acommettel-o, descança, sc
 # Settled in the chat, in front of the scan. 6.174 stays exactly as printed: "ouəgr", for "gerou".
 corrections:
   6.27: {text: "Teucro ao divo Etaon, a Ablero Antilocho;"}   # the » was a speck
-misprints: [2.676]       # "frisoes", without the tilde: confirmed
+  2.47: {text: "«Socios, visão divina eu tive á noite;"}     # one «, two specks
+  2.644: {text: "Da alva serra Titane, Hyperia fonte,"}
+  9.25: {text: "«A tal delirio opponho-me, Agamemnon"}
+  16.159: {text: "Do Sol o deu cruissima Ilithya,"}
+  23.201: {text: "Faceis de conhecer, porque elle em meio"}
+  # skipped in front of the scan, but the three programs agree:
+  3.349: {text: "Quero a fabula ser das Tsucras damas,"}
+  4.66: {text: "Ou da matança lenovar as scenas.»"}
+  6.192: {text: "Coube-lhe um balteo fulgido e puniceo;"}
+  9.202: {text: "Que, lenge das fecundas patria veigas,"}
+misprints: [2.676, 3.349, 4.66, 9.202]       # "frisoes", without the tilde: confirmed
+ask_again: [11.141, 16.496, 8.274]
+proof_pages: [67, 93, 217, 255]       # drawn at random, one from each quarter of the poem
 questions:
   - id: line-reclamo
     verse: [13, 301]
@@ -35,3 +47,11 @@ questions:
     verse: [13, 301]
     ask: 'And in the line just above the orange ones: “Ao teu … do Atrida”?'
     choices: ["dispôr", "dispór", "dispor", "something else"]
+  - id: quote-7.259
+    verse: [7, 259]
+    ask: 'How does this line begin: “«e iguaes porções; a Ajax embora désse”?'
+    choices: ["«e iguaes…", "De iguaes…", "Em iguaes…", "something else"]
+  - id: quote-24.519
+    verse: [24, 519]
+    ask: 'What stands at the end, after “as fauces humedeço.”?'
+    choices: ["nothing", "«", "»", "a dash —", "something else"]

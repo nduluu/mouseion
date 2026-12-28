@@ -136,7 +136,7 @@ def isword(t):
     return any(c.isalpha() for c in t)
 
 
-def main(wid):
+def main(wid, proof=True):
     base, cfg, ref, read = load(wid)
     third = os.path.join(base, "ocr", "archive.txt")
     if os.path.exists(third):
@@ -200,6 +200,11 @@ def main(wid):
             for k, a in json.load(open(os.path.join(base, f), encoding="utf-8")).items():
                 if k not in answers or a.get("t", 0) >= answers[k].get("t", 0):
                     answers[k] = a
+
+    if proof:
+        for k, a in list(answers.items()):
+            for v, x in a.get("rows", {}).items():
+                answers[v] = {"text": x, "t": a["t"], "proof": True}
 
     text = {}
     for b in ref:
@@ -298,6 +303,14 @@ def main(wid):
                 # Settled in front of the scan: this book prints á, ás; the capital is A'.
                 s = re.sub(r"[àá]*à[àáã]*", "á", s)
                 s = re.sub(r"\b[ÀÁ](s?)(?!\w|')", (lambda m: "A" + m.group(1) + "'") if re.search(r"\bÀs?\b", r) else r"A\1", s)
+            # Leftovers where the two readings gave a different sign for the same speck of ink.
+            s = re.sub(r"^[.,;:»\s]+(?=\w)", "", s)
+            def one_sign(m, r=r):
+                a = m.group(0)
+                if a in ("...", "....") or len(set(a)) == 1:
+                    return a if len(a) > 2 else a[0]
+                return next((c for c in a if c in r[-3:]), a[0])
+            s = re.sub(r"[.,;:]{2,}", one_sign, s)
             key = "%d.%d" % (b, i + 1)
             if answers.get(key, {}).get("text"):
                 s = answers[key]["text"]
@@ -354,11 +367,24 @@ def check_page(wid, base, cfg, ref, read, A, text, doubts, answers):
         by.setdefault((d[1], d[2]), []).append(d)
     for (b, v), ds in by.items():
         p, y = spot(b, v - 1)
+        k = "%d.%d" % (b, v)
         words = []
         for d in ds:
             w = [x for x in (d[4], d[5]) if x]
             words.append(list(dict.fromkeys(w)))
         Q.append({"id": "%d.%d" % (b, v), "b": b, "i": v, "p": p, "y": y, "text": lines[b][v - 1], "typed": ref[b][v - 1], "words": words})
+        if k in [str(x) for x in cfg.get("ask_again", [])]:
+            Q[-1]["again"] = True
+    # The final test: whole pages, six verses at a time.
+    for page in cfg.get("proof_pages", []):
+        rows_ = [(b, i) for b in ref for i in range(len(ref[b])) if A["tesseract"][b].get(i) is not None
+                 and read["tesseract"][A["tesseract"][b][i]][0] == page + cfg["page_offset"]]
+        for k in range(0, len(rows_), 6):
+            part = rows_[k:k + 6]
+            ys = [spot(b, i)[1] for b, i in part]
+            Q.append({"id": "proof-%d-%d" % (page, k // 6), "b": part[0][0], "i": part[0][1] + 1, "p": page + cfg["page_offset"],
+                      "y": round(sum(ys) / len(ys), 4), "span": len(part),
+                      "rows": [["%d.%d" % (b, i + 1), lines[b][i]] for b, i in part]})
     html = open(os.path.join(ROOT, "tools", "check_page.html"), encoding="utf-8").read()
     count = collections.Counter(w.lower() for t in lines.values() for x in t for w in tokens(x) if isword(w))
     known = sorted(({w for w, k in count.items() if k >= 3} | set(cfg.get("old_spellings", []))) - cfg["look_at"])
@@ -390,6 +416,16 @@ if __name__ == "__main__":
                 fh.write("%d.%d\t%s\t%s\n" % (b, v, w, r))
     n = check_page(sys.argv[1], base, cfg, ref, read, A, text, doubts, answers)
     print("questions on the checking page:", n)
+    if any(a.get("rows") for a in answers.values()):
+        before = main(sys.argv[1], proof=False)[5]
+        flat = lambda t: {"%d.%d" % (b, k + 1): x for b, L in t.items() for k, x in enumerate(y for y in L if not y.startswith(("[p. ", "[=] ")))}
+        now, was = flat(text), flat(before)
+        tested = [v for a in answers.values() for v in a.get("rows", {})]
+        wrong = [(v, was[v], now[v]) for v in tested if was[v] != now[v]]
+        errors, chars = sum(distance(x, y) for _, x, y in wrong), sum(len(now[v]) for v in tested)
+        print("FINAL TEST: %d verses, %d characters, %d wrong = %.2f %%" % (len(tested), chars, errors, 100 * errors / max(chars, 1)))
+        for w in wrong:
+            print("  ", *w, sep=" | ")
     for e in A:
         print(e, "verses found", sum(len(a) for a in A[e].values()), "of", sum(len(r) for r in ref.values()))
     print(dict(stats), "doubts", len(doubts))
