@@ -155,7 +155,8 @@ def main(wid):
                         lex[w.lower()] += 1
                         bare[strip(w.lower())][w.lower()] += 1
 
-    doubts, stats = [], collections.Counter()
+    doubts, stats, misread3 = [], collections.Counter(), []
+    cfg["misread3"] = misread3
 
     def near(w, R, at):
         """How well word w fits the typed text around its place (0-1), and that word."""
@@ -188,6 +189,11 @@ def main(wid):
         return sc
 
     # What a person decided in front of the scan always wins (saved by the checking page).
+    look_at = set()
+    if os.path.exists(os.path.join(base, "look_at.txt")):
+        with open(os.path.join(base, "look_at.txt"), encoding="utf-8") as fh:
+            look_at = {x.strip() for x in fh if x.strip() and not x.startswith("#")}
+    cfg["look_at"] = look_at
     answers = {}
     for f in sorted(os.listdir(base)):
         if re.match(re.escape(wid) + r"-answers.*\.json$", f):
@@ -227,6 +233,8 @@ def main(wid):
                                 # Only if the third reading saw it here too is it taken; an old spelling
                                 # (fatiga, deuzes) must never be modernised silently.
                                 saw = [x for x in a3 if x.lower() == word.lower()]
+                                if saw and w.lower() != saw[0].lower():
+                                    doubts.append((5, b, i + 1, p, w, saw[0], r, "two programs against one"))
                                 if saw:
                                     stats["both misread, third reading right"] += 1
                                     w = saw[0]
@@ -266,6 +274,26 @@ def main(wid):
             s = " ".join(res)
             s = re.sub(r"\s+([;:?!,.»)])", r"\1", s)
             s = re.sub(r"([«(])\s+", r"\1", s)
+            F = [fold(w) for w in R if isword(w)]
+            W = tokens(s)
+            for k in range(len(W) - 1):          # a word torn in two: linh gem
+                x, y = W[k], W[k + 1]
+                if isword(x) and isword(y) and {x.lower(), y.lower()} & look_at and fold(x + y) in F:
+                    s = re.sub(r"(?<!\w)%s %s(?!\w)" % (re.escape(x), re.escape(y)), x + y, s, count=1)
+                    stats["torn words joined"] += 1
+            for x in W:                          # two words stuck together: murosdos
+                for f, g in zip(F, F[1:]) if x.lower() in look_at else ():
+                    cut = [c for c in range(1, len(x)) if fold(x[:c]) == f and fold(x[c:]) == g]
+                    if cut:
+                        s = s.replace(x, x[:cut[0]] + " " + x[cut[0]:], 1)
+                        stats["stuck words parted"] += 1
+                        break
+            for w in dict.fromkeys(tokens(s)):
+                if w.lower() in look_at and w.lower() in (x.lower() for x in a3) :
+                    stats["odd, but all three programs read it"] += 1
+                    misread3.append((b, i + 1, w, r))
+                elif w.lower() in look_at:
+                    doubts.append((5, b, i + 1, p, w, w, r, "both read this, but it looks wrong"))
             if cfg.get("accent_on_a") == "acute":
                 # Settled in front of the scan: this book prints á, ás; the capital is A'.
                 s = re.sub(r"[àá]*à[àáã]*", "á", s)
@@ -333,7 +361,7 @@ def check_page(wid, base, cfg, ref, read, A, text, doubts, answers):
         Q.append({"id": "%d.%d" % (b, v), "b": b, "i": v, "p": p, "y": y, "text": lines[b][v - 1], "typed": ref[b][v - 1], "words": words})
     html = open(os.path.join(ROOT, "tools", "check_page.html"), encoding="utf-8").read()
     count = collections.Counter(w.lower() for t in lines.values() for x in t for w in tokens(x) if isword(w))
-    known = sorted({w for w, k in count.items() if k >= 3} | set(cfg.get("old_spellings", [])))
+    known = sorted(({w for w, k in count.items() if k >= 3} | set(cfg.get("old_spellings", []))) - cfg["look_at"])
     data = json.dumps({"id": wid, "known": known, "images": cfg["images"], "offset": cfg["page_offset"], "q": Q, "done": answers}, ensure_ascii=False).replace("</", "<\\/")
     with open(os.path.join(base, "check.html"), "w", encoding="utf-8") as fh:
         fh.write(html.replace("/*DATA*/null", data))
@@ -356,6 +384,10 @@ if __name__ == "__main__":
         for k in sorted((k for k, a in answers.items() if a.get("text") and (a.get("sure") or k in [str(x) for x in cfg.get("misprints", [])])), key=lambda k: [int(x) for x in k.split(".")]):
             b, v = (int(x) for x in k.split("."))
             fh.write("%s\t%s\t%s\n" % (k, answers[k]["text"], ref[b][v - 1]))
+        fh.write("# Read the same way by all three programs, not looked up by a person:\n")
+        for b, v, w, r in cfg["misread3"]:
+            if "%d.%d" % (b, v) not in answers:
+                fh.write("%d.%d\t%s\t%s\n" % (b, v, w, r))
     n = check_page(sys.argv[1], base, cfg, ref, read, A, text, doubts, answers)
     print("questions on the checking page:", n)
     for e in A:
