@@ -4,6 +4,13 @@ Small scripts for collecting public-domain texts on a Mac (Apple Silicon, 8 GB R
 The step-by-step guides are `docs/mouseion-pipeline-guide.pdf` (scans to text) and
 `docs/mouseion-library-guide.pdf` (from a checked text to the website, with GitHub Desktop and a trial run).
 
+## The first rule: as printed
+
+The text shows what stands on the page, misprints included (see `library/README.md`).
+OCR settings, scripts and comparisons with other texts may only help to find out what
+is printed; they never improve it. Wherever a rule would change a reading, the checking
+page asks a person.
+
 | Script | What it does |
 |---|---|
 | `setup_mac.sh` | Installs the tools with Homebrew and creates two Python environments. Run once. |

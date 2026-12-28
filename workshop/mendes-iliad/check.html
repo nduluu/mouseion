@@ -58,7 +58,9 @@ function show(){const q=D.q[n],a=ans[q.id],ready=D.q.filter(done).length;shift=0
  box.append(el("div","lab","The verse between the two lines, exactly as printed (old spelling, accents, commas):"));
  const i=el("input");i.type="text";i.id="txt";i.spellcheck=false;i.autocomplete="off";i.setAttribute("autocapitalize","off");i.value=a&&a.text||q.text;box.append(i);
  const w=q.words.filter(x=>x.length>1);if(w.length){box.append(el("div","lab","The programs read these differently. Click one to put it in:"));
-  for(const g of w){const r=el("div","words");for(const x of g){const b=el("button","",x);b.onclick=()=>{for(const y of g)if(y!==x&&i.value.includes(y)){i.value=i.value.replace(y,()=>x);break}i.focus()};r.append(b)}box.append(r)}}
+  for(const g of w){const r=el("div","words");for(const x of g){const b=el("button","",x);b.onclick=()=>{for(const y of g)if(y!==x&&i.value.includes(y)){
+   const e=y.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),whole=new RegExp("(?<!\\p{L})"+e+"(?!\\p{L})","u");
+   i.value=i.value.replace(whole.test(i.value)?whole:y,()=>x);break}i.focus()};r.append(b)}box.append(r)}}
  else box.append(el("div","lab","Look at this word: "+q.words.map(x=>x[0]).join(", ")));
  box.append(el("div","lab","For comparison, the same verse in modern spelling:"),el("div","typed",q.typed));const su=el("div");su.id="sure";box.append(su);i.focus({preventScroll:true});
  const o=odd(q,i.value);if(a&&a.text&&!a.sure&&o.length){asked=q.id+i.value;su.textContent="You saw this one already. Look once more: is “"+o.join(", ")+"” really printed like this? Enter = yes, exactly like this."}}
