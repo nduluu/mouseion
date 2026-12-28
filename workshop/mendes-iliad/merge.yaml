@@ -9,7 +9,7 @@ notes_images: [62, 63, 78, 79, 88, 89, 100, 101, 116, 117, 128, 138, 150, 164, 1
   226, 240, 241, 256, 257, 270, 282, 292, 302, 314, 315, 324, 325, 340, 341, 354]
 archive_first_line: 2030   # where the poem begins in the Archive reading
 images: file:///Volumes/Mouseion/pages/mendes-iliad/   # where the page images are, for the checking page
-accent_on_a: acute       # 12 of 12 places looked up in the scan have á, not à
+accent_on_a: vision       # both á and à are printed; see tools/merge_ocr.py
 # Four lines the printer set twice, each time slightly differently (looked up in the scan):
 #   end of p. 16 "O esplendido resgate, afio approvam" / top of p. 17 the same without the comma
 #   p. 168 "Dos mortaes rei te acclamo … Te afiançou … Ao teu dispôr" / again with "reclamo"
@@ -25,15 +25,11 @@ old_spellings: [ufanêa, idades, conloiou, madrugou, acommettel-o, descança, sc
 # Settled in the chat, in front of the scan. 6.174 stays exactly as printed: "ouəgr", for "gerou".
 corrections:
   6.27: {text: "Teucro ao divo Etaon, a Ablero Antilocho;"}   # the » was a speck
-  # skipped in front of the scan, but the three programs agree:
-  3.349: {text: "Quero a fabula ser das Tsucras damas,"}
-  4.66: {text: "Ou da matança lenovar as scenas.»"}
-  6.192: {text: "Coube-lhe um balteo fulgido e puniceo;"}
-  9.202: {text: "Que, lenge das fecundas patria veigas,"}
 misprints: [2.676, 3.349, 4.66, 9.202]       # "frisoes", without the tilde: confirmed
-look_again: [2.47, 2.644, 9.25, 16.159, 23.201]   # stray quotation marks
-ask_again: [11.141, 16.496, 8.274]
+look_again: [3.349, 4.66, 6.192, 9.202, 2.47, 2.644, 9.25, 16.159, 23.201]   # stray quotation marks
+ask_again: [3.349, 4.66, 6.192, 9.202, 11.141, 16.496, 8.274]
 accents_fine: [2.112, "8.60", 11.354, 17.263, 21.81, 24.18, 24.45, 13.322, 13.518, 13.649, 3.121, 3.334]   # "mao" is mau, "eneas" is of bronze
+# Result of the final test, before its corrections: 14 of 7967 characters wrong (0.18 %).
 proof_pages: [67, 93, 217, 255]       # drawn at random, one from each quarter of the poem
 questions:
   - id: line-reclamo
@@ -52,3 +48,7 @@ questions:
     verse: [24, 519]
     ask: 'What stands at the end, after “as fauces humedeço.”?'
     choices: ["nothing", "«", "»", "a dash —", "something else"]
+  - id: end-2.133
+    verse: [2, 133]
+    ask: 'What stands at the very end of this line, after “a Pallas Juno”?'
+    choices: [":", ",", ":,  (both)", "something else"]

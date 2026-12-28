@@ -201,6 +201,8 @@ def main(wid, proof=True):
                 if k not in answers or a.get("t", 0) >= answers[k].get("t", 0):
                     answers[k] = a
 
+    if not proof:                   # the text as it was before the final test
+        answers = {k: a for k, a in answers.items() if not a.get("proof")}
     if proof:
         for k, a in list(answers.items()):
             for v, x in a.get("rows", {}).items():
@@ -304,15 +306,18 @@ def main(wid, proof=True):
                     misread3.append((b, i + 1, w, r))
                 elif w.lower() in look_at:
                     doubts.append((5, b, i + 1, p, w, w, r, "both read this, but it looks wrong"))
-            for w in dict.fromkeys(T):                 # both good readings saw a grave accent
-                if isword(w) and re.search("[àÀ]", w) and w in V:
-                    ask(w, re.sub("à", "á", w).replace("À", "Á"), "both programs read a grave accent here")
+            grave = [w for w in dict.fromkeys(V) if isword(w) and re.search("[àÀ]", w)]
+            for w in grave:
+                ask(w, re.sub("à", "á", w).replace("À", "Á"), "Vision read a grave accent here")
             if key in [str(x) for x in cfg.get("look_again", [])]:
                 ask(lt, lv, "changed by a rule, not yet seen by a person")
-            if cfg.get("accent_on_a") == "acute":
-                # Settled in front of the scan: this book prints á, ás; the capital is A'.
+            if cfg.get("accent_on_a") == "vision":
+                # The book prints both á and à. Tesseract often sees à where á stands; Vision's
+                # reading was right in 113 of 114 places looked up, so it decides. The capital is A'.
                 s = re.sub(r"[àá]*à[àáã]*", "á", s)
                 s = re.sub(r"\b[ÀÁ](s?)(?!\w|')", (lambda m: "A" + m.group(1) + "'") if re.search(r"\bÀs?\b", r) else r"A\1", s)
+                for w in grave:
+                    s = re.sub(r"(?<!\w)%s(?!\w)" % re.escape(w.replace("à", "á")), w, s, count=1)
             # Leftovers where the two readings gave a different sign for the same speck of ink.
             s = re.sub(r"^[.,;:»\s]+(?=\w)", "", s)
             def one_sign(m, r=r):
