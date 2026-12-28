@@ -321,7 +321,53 @@ def main(wid, proof=True):
             extra = lambda where: ["[=] " + u["text"] for u in cfg.get("uncounted", []) if u.get(where) == [b, i + 1]]
             out += extra("before") + [s] + extra("after")
         text[b] = out
+    accents(ref, text, answers, lambda e, b, i: line(e, b, i)[1] if e in A else "", doubts, stats,
+            [str(x) for x in cfg.get("accents_fine", [])])
     return base, cfg, ref, read, A, text, doubts, stats, answers
+
+
+def accents(ref, text, answers, line, doubts, stats, fine=()):
+    """Words with another accent or cedilla than everywhere else in the book (nao, Gracas):
+    the usual form if one of the two good readings saw it there, otherwise a question."""
+    forms = collections.defaultdict(collections.Counter)
+    rows = [(b, k) for b, t in text.items() for k, x in enumerate(t) if not x.startswith(("[p. ", "[=] "))]
+    for b, k in rows:
+        for w in tokens(text[b][k]):
+            if isword(w):
+                forms[strip(w.lower())][w.lower()] += 1
+    count, page = collections.Counter(), 0
+    for b, k in rows:
+        i = count[b]
+        count[b] += 1
+        s, typed = text[b][k], ref[b][i]
+        if answers.get("%d.%d" % (b, i + 1), {}).get("text") or "%d.%d" % (b, i + 1) in fine:
+            continue
+        new = re.sub(r"\b([NnDd]') (?=\w)", r"\1", s)          # d' alem
+        T, R = [w for w in tokens(new)], [w.lower() for w in tokens(typed)]
+        ask = []
+        for w in T:
+            if not isword(w) or len(w) < 3 or w.lower() in R:
+                continue
+            f, like = forms[strip(w.lower())], [x for x in R if strip(x) == strip(w.lower())]
+            if not f:
+                continue
+            top, n = f.most_common(1)[0]
+            if not (top != w.lower() and n >= 3 and f[w.lower()] * 4 <= n):
+                top = like[0] if like and (set(like[0]) & set("çãõ")) - set(w.lower()) else None
+            if not top:
+                continue
+            if any(top in [x.lower() for x in tokens(line(e, b, i))] for e in ("tesseract", "vision")):
+                new = re.sub(r"(?<!\w)%s(?!\w)" % re.escape(w), w[0] + top[1:] if strip(top[0]) == top[0] else top, new, count=1)
+                stats["accent or cedilla repaired"] += 1
+            else:
+                ask.append((w, w[0] + top[1:]))
+        for w, o, near_ in ((T[0], T[1:2], R[:2]), (T[-1], T[-2:-1], R[-2:])) if len(T) > 2 else ():
+            if isword(w) and len(w) == 1 and w.lower() not in [strip(x) for x in near_]:
+                ask.append((w, w))                              # a single letter astray at the edge
+        text[b][k] = new
+        for w, o in ask:
+            stats["accent, ask"] += 1
+            doubts.append((6, b, i + 1, 0, w, o, typed, "an accent unlike the rest of the book, or a stray letter"))
 
 
 def check_page(wid, base, cfg, ref, read, A, text, doubts, answers):

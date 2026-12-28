@@ -37,6 +37,7 @@ corrections:
   9.202: {text: "Que, lenge das fecundas patria veigas,"}
 misprints: [2.676, 3.349, 4.66, 9.202]       # "frisoes", without the tilde: confirmed
 ask_again: [11.141, 16.496, 8.274]
+accents_fine: [2.112, "8.60", 11.354, 17.263, 21.81, 24.18, 24.45, 13.322, 13.518, 13.649, 3.121, 3.334]   # "mao" is mau, "eneas" is of bronze
 proof_pages: [67, 93, 217, 255]       # drawn at random, one from each quarter of the poem
 questions:
   - id: line-reclamo
