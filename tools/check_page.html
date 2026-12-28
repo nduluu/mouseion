@@ -37,7 +37,7 @@ let n=0,shift=0,asked="";
 const known=new Set(D.known),bareKnown=new Set(D.known.map(fold));
 function fold(w){w=w.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");for(const [a,b] of [["ph","f"],["th","t"],["chr","cr"],["ch","k"],["qu","k"],["sce","ce"],["sci","ci"],["y","i"],["h",""],["mpt","nt"],["pt","t"],["ct","t"],["gm","m"],["mn","n"],["z","s"],["k","c"]])w=w.split(a).join(b);return w.replace(/(.)\1+/g,"$1")}
 function odd(q,text){const W=/[\p{L}]+(?:['’-][\p{L}]+)*'?/gu,T=new Set((q.typed.match(W)||[]).map(fold));return(text.match(W)||[]).filter(w=>!known.has(w.toLowerCase())&&!T.has(fold(w))&&!(bareKnown.has(fold(w))&&w.length>3))}
-function done(q){const a=ans[q.id];return !!a&&(q.choices||q.rows||(a.skip&&!q.again)||a.sure||(!a.text&&!a.skip)||!odd(q,a.text).length)}
+function done(q){const a=ans[q.id];if(!a)return false;if(q.choices||q.rows||a.sure)return true;if(a.skip)return !q.again;return !a.text||!odd(q,a.text).length}
 function start(){n=D.q.findIndex(q=>!done(q));if(n<0)n=D.q.length-1;show()}
 function send(x){if(LOCAL)fetch("/save",{method:"POST",body:JSON.stringify(x)}).then(r=>{if(!r.ok)throw 0}).catch(()=>{$("msg").textContent="Not saved! Is the Terminal window still open?"})}
 const $=id=>document.getElementById(id);
