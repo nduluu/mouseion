@@ -3,7 +3,11 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	1	2	52	( úregos	furegos	A ira tenaz, que, lutuosa aos Gregos,	took: ( úregos
 2	1	3	52	fo » tes .	fo' rtes	Verdes no Orco lançou mil fortes almas,	took: fo' rtes
 2	1	4	52	àb ntres	ab , utres	Corpos de heróis a cães e abutres pasto:	took: ab , utres
+7	1	6	52	My rmidon	Myrmidon	O de homens chefe e o Mirmidon divino.	one word or two?
+7	1	7	52	mal quistasse	malquistasse	Nume há que os malquistasse? O que o Supremo	one word or two?
 2	1	8	52	Infens , o	Intenso	Teve em Latona. Infenso um letal morbo	took: Intenso
+7	1	44	53	à	á	Vem semelhante à noite, e a cada passo	both programs read a grave accent here
+7	1	55	53	empinha	em pinha	Ele, em pinha o congresso, velocípede	one word or two?
 2	1	82	53	ufanêa	uranêa	De mais prestante e augusto se ufaneia.”	took: ufanêa
 1	1	169	55	entr	entr	E por entre os Aqueus lho embeba todo,	all read this; misread, or the spelling of 1874?
 1	1	219	56	idades	idades	Criaram-se com ele, idade duas	all read this; misread, or the spelling of 1874?
@@ -12,6 +16,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	1	260	56	escnro	esenro	Al do que encerro em leve bojo escuro.	took: escnro
 2	1	275	57	etfeitua	effeitua	Ali mesmo efeitua o chefe Argivo	took: etfeitua
 5	1	278	57	lde	Ide	“Ide ao Pelides e agarrai-me a escrava;	two programs against one
+7	1	279	57	à	á	Aliás, mais agro transe, à força aberta	both programs read a grave accent here
 2	1	428	59	heróss	heróes	De heróis não comparece ou nas batalhas;	took: heróss
 2	1	466	60	Fóra	Hora	Fora de mim se conluiou contigo?	took: Fóra
 2	1	480	60	Madrugzou :	Madrugou	Madrugou-te abraçando-te os joelhos;	took: Madrugou
@@ -23,16 +28,20 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	1	532	61	Dorms-lho	Dormo-lhe	Dorme-lhe em braços a auritrônia Juno.	took: Dormo-lhe
 1	2	12	64	paite	paite	De cor este recado, o Sonho parte	all read this; misread, or the spelling of 1874?
 2	2	19	64	descanea	descança	E dorme em cheio o próprio em quem descansa,	took: descanea
+7	2	47	65	“«Socios, visão divina eu tive á noite;	«Socios, visão divina eu tive á noite;	“Sócios, visão divina eu tive à noite;	changed by a rule, not yet seen by a person
 2	2	85	65	áà	á	Lá cede à voz dos reis, do Olimpo alunos.	took: á
 2	2	95	65	O	O'	“Ó fâmulos de Marte, amigos Dânaos,	took: O'
+7	2	133	66	:	,	Se não se dirigisse a Palas Juno:	the programs read different signs
 2	2	147	66	dee	,	Na embarcação, de apelamento pronta,	took: dee
 2	2	157	66	comprehende	compreende	Ele a compreende, e arremessando a capa,	took: comprehende
 2	2	286	69	succumbir	sucumbir	Té sucumbir a soberana Tróia.”	took: succumbir
+7	2	337	70	à	á	Porém se algum, para fugir à pugna,	both programs read a grave accent here
 2	2	364	70	àá	á	Esparso o farro, à vítima o pescoço	took: á
 2	2	431	71	Seheno	Scheno	De Aulide pétrea, Esqueno, Téspia, Escolo,	took: Scheno
 5	2	469	72	Chaleis	Chaleis	São de Estira e Caristo, Erétria e Cálcis,	both read this, but it looks wrong
 2	2	471	72	Calcodonceio	Calcodoncio	E litoral Cerinto. O Calcodôncio	took: Calcodoncio
 2	2	594	74	, pusillanime , arrebanha poucos .	pusilanim tipebs a pancos enchem	Mas, pusilânime, arrebanha poucos.	took: , pusillanime , arrebanha poucos .
+7	2	644	75	Da alva serra "Titaâane, Hyperia fonte,	Da alva serra litane, Hyperia fonte,	Da alva serra Titane, Hipéria fonte,	changed by a rule, not yet seen by a person
 2	2	651	75	Ethicos	Ethices	Nesse dia em que às Étices montanhas	took: Ethices
 2	2	653	75	agaregou	aggregou	Leonteu se lhe agregou de Márcio esforço,	took: aggregou
 2	2	665	75		veloz Prothôo Teuthredonio	Sob o veloz Protôo Tentredônio.	took: veloz Prothôo Teuthredonio
@@ -41,6 +50,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 1	2	676	75	frisces	frisces	Os mais guapos frisões, raivoso estava	all read this; misread, or the spelling of 1874?
 2	2	741	77	Hipothôõôo	Hipothôo	Lanceiros com Pileu manda de Hipotoo,	took: Hipothôõôo
 2	2	757	77	Ennone ,	Ennonc	Os Mísios Crómis guia, e o vate Enono,	took: Ennone ,
+7	2	776	77	manchaGlauco	mancha Glauco	Conduz Sarpédon, e o sem mancha Glauco.	one word or two?
 5	3	2	80	avanção	avanção	Gritando avançam: tal se eleva às nuvens	both read this, but it looks wrong
 1	3	35	80	Argeo	Argeo	O Argeu comado, que pugnaz te cria,	all read this; misread, or the spelling of 1874?
 2	3	37	80	ferçasto	ferçaste	A navegar, poltrão, forçaste amigos,	took: ferçaste
@@ -77,6 +87,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 5	4	112	92	esfiora	esfiora	Reparo derradeiro, e a pele esflora:	both read this, but it looks wrong
 2	4	115	92	purourêa	purpuréa	Para cãibas eqüinas purpureia,	took: purpuréa
 1	4	119	92	Coixas	Coixas	Coxas, pernas, luzidos tornozelos.	all read this; misread, or the spelling of 1874?
+7	4	122	92	onervo	o nervo	Mas, fora vendo a seta e o nervo e as barbas,	one word or two?
 2	4	129	92	dextra	dextras	Hóstias, nem libações, nem destras dadas:	took: dextras
 2	4	133	92	que Hio	queilio	Cuido próximo o dia em que Ílio sacra	took: que Hio
 5	4	160	93	Machanon	Machanon	“Já já, Taltíbio, a Macaon procures,	both read this, but it looks wrong
@@ -86,6 +97,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 5	4	202	93	ch	oh	“Valentões de balhesta, oh! pejo e opróbrio!	two programs against one
 1	4	208	93	chuma	chuma	Por entre a chusma, em tudo pondo cobro,	all read this; misread, or the spelling of 1874?
 2	4	212	93	BE	F .	Os incitava Merion. De vê-los	took: BE
+7	4	215	94	à	á	Dos crinitos varões, té quando à mesa	both programs read a grave accent here
 2	4	249	94	dor . os	donos	A conter seus corcéis avisa os donos,	took: donos
 1	4	292	95	Teucios	Teucios	Nós que atroz morte aos picadores Teucros	all read this; misread, or the spelling of 1874?
 5	4	341	96	gioria	gioria	Se destrói Ílio santa, a glória é sua,	both read this, but it looks wrong
@@ -96,17 +108,22 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	4	375	96	vAtêam	voltêam	Do monte ao vale, rios dois volteiam	took: voltêam
 2	4	376	96	mes : no	mesino	Num mesmo abismo, e longe o estrondo escuta	took: mes : no
 5	4	380	96	Tenero	Tenero	No Teucro Talisíada Ecepolo,	both read this, but it looks wrong
+7	4	403	97	arrama	a rrama	Que a rama e o cimo exalta, o carpinteiro	one word or two?
 2	4	415	97	rodéêa	rodea	Tem-se, os lumes rodeia, a lança brande.	took: rodéêa
 2	4	456	98	aceuzara	accuzara	A nenhum dos guerreiros acusara.	took: accuzara
 2	5	24	102	O »	O'	A mão tomando a Marte: “Ó Marte, exclama,	took: O'
 2	5	42	103	Seamandrio	Scamandrio	Ao bom monteiro Estrófida Escamândrio	took: Scamandrio
 2	5	78	103	Ta	la	Ia arrasando os batalhões Troianos,	took: Ta
+7	5	186	105	olatego	o latego	Sus, toma o látego e as brunidas rédeas,	one word or two?
 1	5	242	106	morro	morro	Ele, exangue e esvaído, arqueja e morre.	all read this; misread, or the spelling of 1874?
 1	5	249	106	Troianno	Troianno	Dá na perna ao Troiano, onde encaixado	all read this; misread, or the spelling of 1874?
 1	5	275	107	N'um	N'um	Num salto esflora a tenra mão celeste,	all read this; misread, or the spelling of 1874?
+7	5	278	107	ichordos	ichor dos	O icor dos imortais: que nem pão comem,	one word or two?
 2	5	288	107	dextra	destra	Cútis, sai do bulício pela destra	took: dextra
+7	5	294	107	Queaos	Que aos	Que aos celícolas pronto me conduza:	one word or two?
 1	5	302	107	mãi	mãi	A Dial ajoelhou-se à mãe Dione,	all read this; misread, or the spelling of 1874?
 2	5	334	108	nu'res	nures	Que pouco dura quem se atreve aos numes,	took: nu'res
+7	5	345	108	à	á	Tentam Jove, e começa a de olhos garços:	both programs read a grave accent here
 2	5	375	108	O »	O'	Depois a Marte: “Ó Marte, exício de homens,	took: O'
 2	5	379	108	Venns	Venas	Feriu de perto a Vênus junto ao carpo,	took: Venns
 2	5	391	109	TT	Z S o	E um por um ele anima e os fortalece.	took: TT
@@ -136,6 +153,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	6	162	121	os	OS	Logo os Solimos debelou, façanha	took: os
 1	6	174	121	Sorpédon	Sorpédon	O deiforme gerou pugnaz Sarpédon.	all read this; misread, or the spelling of 1874?
 2	6	192	121	urna	un	Coube-lhe um bálteo fúlgido e puníceo;	took: urna
+7	6	192	121	:	;	Coube-lhe um bálteo fúlgido e puníceo;	the programs read different signs
 5	6	197	121	hospele	hospele	Sou teu hóspede em Argos; sê na Lícia	both read this, but it looks wrong
 2	6	204	121	apéêam-se	apêam-se	Nisto, apeiam-se os dois, as destras cerram,	took: apéêam-se
 2	6	209	121	Scêas	Scôas	Vizinho à faia Heitor e às portas Ceias,	took: Scêas
@@ -146,16 +164,21 @@ kind	book	verse	image	tesseract	vision	typed text	why
 5	6	220	122	cirinhosa	cirinhosa	A carinhosa mãe, que no aposento	both read this, but it looks wrong
 5	6	263	122	ne	no	Ei-las no sumo templo, que a Cisseide	two programs against one
 2	6	272	122	Sceas	Scoas	O pó morda, ó Minerva, às portas Ceias;	took: Sceas
+7	6	283	123	enca vada	encavada	De onze cúbitos haste, onde encavada	one word or two?
 2	6	287	123	jo	i	E, entre as criadas suas, a Lacena	took: jo
 5	6	340	124	nenkuma	nenkuma	Com nenhuma cunhada ou tua ou dela	both read this, but it looks wrong
 5	6	363	124	vinva	vinva	Cedo viúva; que da Grega fúria	both read this, but it looks wrong
 2	6	387	124	emprehenderam	empreenderam	Vezes três os melhores a empreenderam,	took: emprehenderam
 1	6	406	125	hão	hão	E dir-te-ão, do choro teu movidos:	both read the same, the typed text has another word
+7	6	439	125	Atràs	Atrás	Atrás volvendo os olhos gotejantes.	both programs read a grave accent here
+7	6	447	126	à	á	De centeio cevado à manjedoura,	both programs read a grave accent here
 2	7	33	130	O	O'	Apresenta-se a Heitor: “Ó tu Priâmeo,	took: O'
+7	7	79	131	:	;	Loução já se arreiava; e ao Teucro braço,	the programs read different signs
 2	7	83	131	sopéa	sopia	Siso, aluno de Jove, a dor sopeia;	took: sopéa
 1	7	93	131	serves	serves	Os servos seus com júbilo o desarmam.	all read this; misread, or the spelling of 1874?
 2	7	112	132	saitéa	saltéa	De hasta o salteia, ressupino o calca,	took: saltéa
 2	7	128	132	reprehensão	repreensão	A repreensão do velho incitou nove:	took: repreensão
+7	7	164	133	à	á	Por Jove expostos à roaz discórdia	both programs read a grave accent here
 5	7	179	133	provrás	provrás	Troveja: “Agora provarás, Dardânio,	both read this, but it looks wrong
 2	7	186	133	O	O'	E o magno Heitor: “Ó maioral divino,	took: O'
 1	7	192	133	servo	servo	Do sevo Marte ao som medir meus passos,	all read this; misread, or the spelling of 1874?
@@ -163,6 +186,8 @@ kind	book	verse	image	tesseract	vision	typed text	why
 1	7	232	134	Teucrou	Teucrou	Acode o bravo Teucro: “Ajax, dos Gregos	all read this; misread, or the spelling of 1874?
 2	7	276	135	porticae	portice	Na cidadela, ao pórtico Priâmeo	took: Priameo
 2	7	285	135	Aggravas-Mme	Aggravas-me	“Agravas-me, Antenor; al tu podias	took: Aggravas-Mme
+7	7	288	135	à	á	Ah! não, declaro à face dos Troianos;	both programs read a grave accent here
+7	7	291	135	,	.	Então Príamo, igual no siso aos numes,	the programs read different signs
 2	7	293	135	Se	se	O que hei no peito. O exército se esparza,	took: se
 2	7	305	135	annunciou	anunciou	No meio anunciou com voz canora:	took: annunciou
 1	7	342	136	seos	seos	Do grã Príamo aos seus vedado o choro,	all read this; misread, or the spelling of 1874?
@@ -178,6 +203,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 5	8	143	142	Lostos	Lostos	Lestos cavalos saltarão seu fosso.	both read this, but it looks wrong
 5	8	190	143	cuito	cuito	Teu culto preteri na instruta popa?	both read this, but it looks wrong
 2	8	224	144	Lycophonte	Lycophonto	Menalipo e o disforme Licofonte;	took: Lycophonte
+7	8	225	144	almochão	almo chão	O almo chão de cadáveres juncando.	one word or two?
 2	8	256	144	solipodes	solpedes	Moribundo os solípedes recuam.	took: solipedes
 1	8	258	144	Cobrion	Cobrion	Comete a Cebrion, que ali presente,	all read this; misread, or the spelling of 1874?
 2	8	261	144	horrondamento	horrondamente	Bramindo horrendamente, um seixo aferra,	took: horrondamente
@@ -188,15 +214,19 @@ kind	book	verse	image	tesseract	vision	typed text	why
 1	8	301	145	Pelidis	Pelidis	O urbífrago Pelides; mas ainda	all read this; misread, or the spelling of 1874?
 2	8	304	145	Ver	ver	Vou me arnesar, a ver se o nosso aspecto	took: ver
 5	8	305	145	Alregra	Alregra	Alegra o herói famoso: a cães e abutres	both read this, but it looks wrong
+7	8	318	145	queas	que as	Portões que as Horas guardam, sentinelas	one word or two?
 2	8	319	145	alherea	atherea	Da suma casa etérea, a cuja entrada	took: atherea
 2	8	320	145	abrir lhos	abrirlhes	Fechar e abrir lhes toca a nuvem densa;	took: abrir lhos
 2	8	323	145	alizdourada	ali-doarada	Íris ali-dourada: “Eia, a caminho,	took: alizdourada
 2	8	329	145	hs	ho	Saiba quem é seu pai. Vezeira Juno	took: hs
 2	8	330	145	Menos	menos	Sempre a contrariar, me irrita menos.”	took: menos
 2	8	345	146	O	O'	“Ó do Egífero prole, eu já não quero	took: O'
+7	8	350	146	Queas	Que as	Que as Horas desjungidos ao presepe	one word or two?
 5	8	359	146	oercebe-as	oercebe-as	Nem boquejavam; mas percebe-as Jove:	both read this, but it looks wrong
 5	8	403	147	llio	llio	Em Ílio entrar ovantes; mas na praia	both read this, but it looks wrong
+7	8	405	147	à	á	Ceda-se à noite, e a ceia preparemos.	both programs read a grave accent here
 5	8	447	147	esirellas	esirellas	As formosas estrelas aparecem,	both read this, but it looks wrong
+7	9	25	152	«À taldelirio opponho-me, Agamemnon'	" A tal delirio opponho-me, Agamemnon•	“A tal delírio oponho-me, Agamêmnon.	changed by a rule, not yet seen by a person
 1	9	27	152	Perantes	Perantes	Perante jovens e anciãos, primeiro	all read this; misread, or the spelling of 1874?
 5	9	43	153	ete	te	Aqueu não há quem impugne e te conteste,	two programs against one
 1	9	52	153	sentinellas	sentinellas	Fora, esperta vigia e sentinelas:	all read this; misread, or the spelling of 1874?
@@ -231,6 +261,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	9	420	159	herdes	heròes	Como os demais heróis também se curvam.	took: heròes
 1	9	450	160	horrenta	horrenta	Pela cabeça horrenda e hirsuta pele,	all read this; misread, or the spelling of 1874?
 1	9	460	160	en	en	De arco arrojou-se a Febo: Alcion em casa	all read this; misread, or the spelling of 1874?
+7	9	468	160	à	á	E à medonha Prosérpina que a vinguem	both programs read a grave accent here
 2	9	493	160	soccorrer	socorrer	É pior socorrer as naus combustas:	took: soccorrer
 2	9	506	161	vollem	voltem	Estes que voltem, reina tu comigo.	took: voltem
 2	9	531	161	vasabundo	vagabunio	Como se eu fora ignóbil vagabundo.	took: vagabundo
@@ -250,10 +281,15 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	10	149	168	Somno	somno	A quem morreu nas pálpebras o sono:	took: somno
 2	10	152	168	att-ntos	attontos	Ao mais leve rumor atentos eram.	took: att-ntos
 2	10	157	169	accrescem	acrescem	Reis congregados; à consulta acrescem	took: accrescem
+7	10	157	169	à	á	Reis congregados; à consulta acrescem	both programs read a grave accent here
+7	10	182	169	jà	já	Querem-no já seguir de Marte servos	both programs read a grave accent here
 1	10	209	169	Mirion	Mirion	Cede Merion a Ulisses o terçado,	all read this; misread, or the spelling of 1874?
 2	10	264	170	pegu Heitor	peg : leitor	O cetro pega Heitor: “Fico ao de Juno	took: pegu Heitor
+7	10	271	170	às	ás	Toma dardo pontudo, e às naus caminha,	both programs read a grave accent here
+7	10	273	171	dotropel	do tropel	Já, fora do tropel, cortava a trilha,	one word or two?
 2	10	276	171	pretondem	pretendem	Ou despir os cadáveres pretende?	took: pretendem
 2	10	279	171	resve	resie	Para as naus, de hasta em reste, o impele sempre,	took: reste
+7	10	298	171	destalança	desta lança	Ou desta lança ao bote a vida rendes.”	one word or two?
 2	10	317	171	delisente	deligente	Explorar diligente, ao pé da frota,	took: deligente
 2	10	363	172	lança	Lança	Lança o infeliz; a adaga os tendões ambos	took: Lança
 5	10	373	172	ea	e	Disse, eleva o despojo, e a tamargueira	two programs against one
@@ -264,7 +300,10 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	11	5	178	Oiysses	Olysses	Parou no centro, na de Ulisses, donde	took: Olysses
 1	11	5	178	d'onde	d'onde	Parou no centro, na de Ulisses, donde	all read this; misread, or the spelling of 1874?
 2	11	6	178	Jim	Im	Em tendas e baixéis ouvida fosse	took: Im
+7	11	8	178	,	.	No seu valor seguros, alojavam.	the programs read different signs
+7	11	52	179	à	á	A imortais parecido; à frente a enorme	both programs read a grave accent here
 5	11	61	179	espigis	espigis	O agro juncam de espigas: tais se prostram,	both read this, but it looks wrong
+7	11	80	179	Agame nnon	Agamennon	Agamêmnon precede, e abate o régio	one word or two?
 5	11	87	179	lsios	lsios	Foi-se a Ísios e Antifo Priameios,	both read this, but it looks wrong
 1	11	133	180	eri	eri	Pulvéreas nuvens ergue ericalçado	both read the same, the typed text has another word
 2	11	141	180	cnrse : s	corses	Rojam árduos corcéis vazios carros,	took: corses
@@ -284,6 +323,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	11	325	183	coiraça	a coraça	Do hasteiro extinto Agástrofo a couraça	took: a coraça
 2	11	327	183	disosra	dispera	O arco dispara, a vira não desmente,	took: dispera
 5	11	332	184	Profunuado	Profunuado	Profundado as entranhas! De ti, monstro,	both read this, but it looks wrong
+7	11	332	184	,	.	Profundado as entranhas! De ti, monstro,	the programs read different signs
 2	11	337	184	coidre		Vem cara a cara, e o arco e pleno coldre	took: coidre
 2	11	338	184	aproveitain	aproveltam	Verás se te aproveitam: vanglorias	took: aproveltam
 2	11	342	184	dai » to	dario	Meu dardo, sim, é ruína do em que toca,	took: dario
@@ -296,23 +336,29 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	11	424	185	Sustêm	sustêm	A Ulisses Menelau sustém nos braços,	took: sustêm
 2	11	427	185	eo mata	e o mati	Dóriclo e o mata; a Pândaco vulnera,	took: e o mati
 2	11	436	185	cabhindo	cabindo	Bastas caindo, há grita imensa em torno	took: cabhindo
+7	11	474	186	à	á	Atento à chusma, atônito se aparta,	both programs read a grave accent here
 2	11	500	186	joslhos	joalhos	E afrouxa-lhe os joelhos. A apear-se	took: joelbos
 1	11	538	187	meza	meza	Põe de azulados pés à lisa mesa	all read this; misread, or the spelling of 1874?
 5	11	552	187	Patrelo	Patrelo	A um nume igual apareceu Patroclo:	both read this, but it looks wrong
 2	11	560	187	innocente	inocente	Em seus furores o inocente culpa.”	took: innocente
 1	11	572	188	Eleus	Eleus	Qual dos Epeus e Pílios na discórdia	all read this; misread, or the spelling of 1874?
+7	11	604	188	à	á	A íngreme Trioessa à margem fica	both programs read a grave accent here
 2	11	657	189	suceulentas	succulentas	Vós preparáveis suculentas carnes.	took: succulentas
+7	11	676	189	à	á	Dos Mirmidões à testa a esperançar-nos.	both programs read a grave accent here
 5	11	700	190	cresse	Cresce	Cresce a força Troiana e cresce a fúria.	two programs against one
 2	12	73	195	toar-eiro	terreiro	Ao terceiro, os Priâmeos sábio Heleno	took: terreiro
 2	12	75	195	Hvstacio	Hystacio	Ásio Hirtácio, que em nítidos cavalos	took: Hystacio
+7	12	89	195	às	ás	Não larga e às naus se envia; mas ovante	both programs read a grave accent here
 2	12	110	196	exhortação	exbortação	À exortação dos Lápitas acodem	took: exhortação
 2	12	127	196	O	O'	A blasfemar: “Ó Júpiter, mentiste!	took: O'
+7	12	133	196	à	á	Ferram-se aos crestadores: tais à entrada	both programs read a grave accent here
 2	12	211	197	afflieção	affliccão	Necessitamos na aflição que vedes;	took: affliccão
 1	12	237	198	empreza	empreza	Nem sofre ser da empresa repelido,	all read this; misread, or the spelling of 1874?
 1	12	247	198	afim	afim	Na ardente luta, a fim que um Lício diga:	all read this; misread, or the spelling of 1874?
 2	12	287	199	socceorrel-o	socorrel-o	Vou socorrê-lo, e cá serei de volta,	took: socorrel-o
 2	12	305	199	subtranhiu-se	subtrahiu-se	Saltou furtivo, aos olhos subtraiu-se	took: subtrahiu-se
 2	12	320	199	O	O'	Vira-se e clama: “Ó sócios, esquecei-vos	took: O'
+7	12	322	199	à	á	Rasgar sozinho a brecha e abrir a estrada?	both programs read a grave accent here
 2	12	329	199	comuum	commum	Quando em campo comum seus marcos fixam,	took: commum
 2	12	361	200	portaºss	portaes	Batentes e portais horrendo estralam;	took: portaºss
 2	12	368	200	améêa	amea	Quais a ameia superam, quais transcendem	took: améêa
@@ -326,13 +372,22 @@ kind	book	verse	image	tesseract	vision	typed text	why
 1	13	245	208	mor	mor	Os dois Ajax e o nosso archeiro	both read the same, the typed text has another word
 1	13	258	208	Marion	Marion	Disse e o márcio Merion põe-se a caminho,	all read this; misread, or the spelling of 1874?
 5	13	267	208	Desiumbra	Desiumbra	Deslumbra e olhos comprime o fulgor d’elmos,	both read this, but it looks wrong
+7	13	302	209	às	ás	Vem às naus assentar nos desposórios:	both programs read a grave accent here
 2	13	306	209	. alrás	abrás	Segue atrás respirando: ávido busca	took: abrás
+7	13	317	209	vascasdo	vascas do	Ele em vascas do assento precioso	one word or two?
+7	13	369	210	postadona	postado na	A Eneias ir, postado na ala extrema,	one word or two?
 1	13	417	211	comsigo	comsigo	Ele de palmas deu consigo em terra.	all read this; misread, or the spelling of 1874?
 2	13	453	212	inflise Marte ;	inflige	Ferida a mais fatal que inflige Marte;	took: inflise Marte ;
+7	13	456	212	à	á	Trazem do monte à força; estrebuchando	both programs read a grave accent here
 1	13	483	212	Grgo	Grgo	N’alma se rega; mas de espada o Grego	all read this; misread, or the spelling of 1874?
 2	13	499	212	Riquezas	riquezas	Riquezas e a mulher que esposei virgem,	took: Riquezas
+7	13	578	214	à	á	Enquanto à frente opõem-se os lorigados	both programs read a grave accent here
 5	13	582	214	llio	llio	A Ílio ventosa, com matança enorme,	both read this, but it looks wrong
 5	13	597	214	Retrocendo	Retrocendo	Retrocedendo, os próceres convoca:	both read this, but it looks wrong
+7	13	617	214	lagrimosalide	lagrimosa lide	Da lagrimosa lide à extrema esquerda,	one word or two?
+7	13	622	215	dà-nos	dá-nos	De Otrioneu dá-nos conta. Ah! do fastígio	both programs read a grave accent here
+7	13	627	215	à	á	Gerou-me nossa mãe; depois que à frota	both programs read a grave accent here
+7	14	69	219	à	á	A quem, dos verdes anos à velhice,	both programs read a grave accent here
 5	14	80	219	rnina	rnina	E a nós ruína; que, à manobra voltos,	both read this, but it looks wrong
 1	14	100	220	mnito	mnito	De alamedas em torno, e muito gado;	all read this; misread, or the spelling of 1874?
 2	14	115	220	sem	Sem	Sem de senso haver sombra, está folgando:	took: Sem
@@ -363,6 +418,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 1	15	149	230	qeu	qeu	Bem que a bazófia tenhas de igualar-te	both read the same, the typed text has another word
 2	15	152	230	amerça	ameça	Orgulhoso ameaça constranger-me,	took: ameça
 2	15	212	231	infunde-lhe	infunde lhe	Disse, e o reforça e infunde-lhe alto brio.	took: infunde-lhe
+7	15	218	232	:	;	Aos notos sítios onde as éguas pastam:	the programs read different signs
 2	15	247	232	Emquanto	Enquanto	Enquanto às naus se retirava a tropa,	took: Enquanto
 2	15	264	232	salitêam	saltèam	Falto o pastor, salteiam duas feras,	took: saltèam
 5	15	310	233	onviu-lhe	onviu-lhe	Trovejou no éter Jove, a prece ouviu-lhe.	both read this, but it looks wrong
@@ -398,7 +454,9 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	16	9	242	Insta-lhe	insta-lhe	Insta-lhe até que em braços a receba.	took: Insta-lhe
 2	16	62	243	acelamam	acclamam	Guerreiros vivas o triunfo aclamam.	took: acclamam
 2	16	89	243	annelito	anhelito	De anélito açodado, os membros todos	took: annelito
+7	16	112	244	clavi argenteo	claviargenteo	Érea couraça; o claviargênteo gládio	one word or two?
 5	16	124	244	junje	junje	Este junge os ligeiros Xanto e Bálio,	both read this, but it looks wrong
+7	16	159	245	Do “Sol o deu eruissima!lithya,	Do Solo deu cruissima Ilithya,	Do sol o deu cruíssima Ilitia,	changed by a rule, not yet seen by a person
 2	16	166	245	Alcimsdon	Alcimodon	Alcimedon famoso Laerceio.	took: Alcimsdon
 2	16	173	245	cahiu-t ?	cahiu-te	Pois que a ira fatal caiu-te n’alma,	took: cahiu-te
 5	16	180	245	aelmo	elmo	Ajuntam-se, elmo a elmo, escudo a escudo,	two programs against one
@@ -406,11 +464,14 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	16	195	245	fuiminante	falminante	Nos céus a vista, ao fulminante Padre,	took: fuiminante
 2	16	226	246	O	O'	Grita Patroclo: “Ó sócios do Pelides,	took: O'
 5	16	256	246	ocampo	campo	Iam deixando o campo e resistindo.	two programs against one
+7	16	259	246	femure	femur e	Fratura o fêmur e o debruça em terra.	one word or two?
 2	16	262	246	laúncêa	lancea	Meges lanceia a perna, onde há mais polpa,	took: lancéa
 5	16	324	247	transpõom	transpõom	Dom preclaro a Peleu, transpõe o fosso	both read this, but it looks wrong
 2	16	331	248	desfegha	desfeeha	Com tal fúria desfecha, que em dilúvio	took: desfeeha
 1	16	342	248	Prosta	Prosta	Prostra o Enópio Testor, que perturbado	all read this; misread, or the spelling of 1874?
 2	16	357	248	Reprehende	Repreende	Repreende os nobres Lícios: “Que vergonha!	took: Reprehende
+7	16	373	248	à	á	Mortal à triste Parca já fadado!	both programs read a grave accent here
+7	16	373	248	jà	já	Mortal à triste Parca já fadado!	both programs read a grave accent here
 1	16	386	248	aquem	aquem	Mas pelo filho, a quem da pátria longe	all read this; misread, or the spelling of 1874?
 5	16	420	249	cocita	cocita	Por Sarpédon concita os cabos todos	both read this, but it looks wrong
 2	16	425	249	Kia	bia	Eia, as tropas inflama, inabalável.”	took: Eia
@@ -419,6 +480,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	16	440	249	hom wbro he pesado	bombro hepesado	O ombro é pesado, o pique mal sustento.	took: hom wbro he pesado
 2	16	441	249	emprenender	emprehender	Nada posso compreender; mas jaz Sarpédon,	took: emprehender
 5	16	470	250	cureciam	cureciam	De estímulo os Ajax não careciam.	both read this, but it looks wrong
+7	16	481	250	mortoum	morto um	E morto um primo audaz, súplice veio	one word or two?
 5	16	493	250	Ithemene	Ithemene	De seixo a Atenelau Itemeneides	both read this, but it looks wrong
 1	16	494	250	corviz	corviz	Os tendões rompes da cerviz; recua	all read this; misread, or the spelling of 1874?
 5	16	495	250	Pri	Pri	Com seus primipilares o Priâmeo:	both read this, but it looks wrong
@@ -439,8 +501,10 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	17	49	259	exaniime	exanime	Em terra e exânime, é do arnês despido.	took: exanime
 5	17	51	259	Ronba	Ronba	Rouba dos pastos a melhor bezerra,	both read this, but it looks wrong
 2	17	54	259	Z gaes	angaes	Zagais e cães de longe amiúdam gritos,	took: angaes
+7	17	56	259	à	á	Assim Teucro nenhum tinha a coragem	both programs read a grave accent here
 5	17	73	259	abandoro	abandoro	Fala à sua alma: “Se abandono o espólio	both read this, but it looks wrong
 5	17	97	259	flato	flato	Comoto parte Ajax, e o flavo chefe,	both read this, but it looks wrong
+7	17	102	260	à	á	Ele à turba se acolhe, ao coche pula,	both programs read a grave accent here
 2	17	103	260	frophêo	tropheo	E em troféu à cidade envia as armas.	took: tropheo
 2	17	107	260	eiferados	efferados	E os olhos eferados revolvendo,	took: efferados
 1	17	112	260	vae	vae	“Com esse garbo, Heitor, não vai teu brio;	all read this; misread, or the spelling of 1874?
@@ -451,9 +515,11 @@ kind	book	verse	image	tesseract	vision	typed text	why
 1	17	181	261	mnros	mnros	Quem a Ajax repelir e aos muros Teucros	all read this; misread, or the spelling of 1874?
 5	17	183	261	iguale-ine	iguale-ine	Do espólio todo, iguale-me na glória.”	both read this, but it looks wrong
 1	17	193	261	tubo	tubo	Heitor, bélica nuvem, tudo envolve;	all read this; misread, or the spelling of 1874?
+7	17	211	261	à	á	Que o mar vomita à praia; assim dos Teucros	both programs read a grave accent here
 2	17	223	262	Oceorre	Occorre	Acorre o Telamônio, que no aspecto	took: Occorre
 2	17	231	262	cireumdam	circumdam	Que a Patroclo circundam, na esperança	took: circumdam
 2	17	234	262	Phrygios eao Priameo	L'hrygios e ao friameo	Para agradar aos Frígios e ao Priâmeo,	took: L'hrygios e ao friameo
+7	17	238	262	,	.	Salta Ajax, o elmo aêneo lhe atravessa,	the programs read different signs
 5	17	254	262	Hoppotôo	Hoppotôo	Fórcis, que de Hipotoo contendia,	both read this, but it looks wrong
 2	17	280	263	commiltitões	commilitões	Será por nós. Comilitões, coragem!	took: commilitões
 2	17	283	263	Fóra	Hora	Fora eis avança e pára, e assim que os Teucros	took: Fóra
@@ -471,10 +537,13 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	17	359	264	Holiesponto	I llesponto	Do amplo Helesponto reverter às praias,	took: Holiesponto
 2	17	368	264	Qua	Quai	“Qual! Não sujeitos à velhice e à morte,	took: Qua
 2	17	371	264	infelizos :	iufelizos	As criaturas são mais infelizes	took: infelizos :
+7	17	372	264	movem se	movemse	Das que na terra movem-se e respiram!	one word or two?
 2	17	386	264	repelle-os	repelle-es	Ao mais basto; repele-os sem matá-los,	took: repelle-os
+7	17	417	265	às	ás	E às costas me respirem: não presumo	both programs read a grave accent here
 1	17	452	266	cerpo	cerpo	Sobre o corpo recresce a lagrimosa	all read this; misread, or the spelling of 1874?
 2	17	480	266	Patrocles	Patrocle	Próximo de Patroclo, a lança brande:	took: Patroclo
 1	17	482	266	Ection	Ection	Rico e forte plebeu, de Eetion nado,	all read this; misread, or the spelling of 1874?
+7	17	536	267	,	.	Que do amigo suponho ignora o fado,	the programs read different signs
 2	17	559	267	O ?	O'	Entregassem Patroclo, e disse: “Ó nobres	took: O'
 1	17	574	268	rão	rão	Um triste anúncio, que oxalá não fora.	all read this; misread, or the spelling of 1874?
 2	17	591	268	Encommendas	Encomendas	Encomendas, e volves a Patroclo,	took: Encommendas
@@ -489,9 +558,12 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	18	150	274	ultralam-ihe	ultrajam-the	Opróbrio é teu, se ultrajam-lhe o cadáver.”	took: ultrajam-the
 2	18	152	274	Tnaumancio	Thaumancin	Te envia aqui?” - Responde-lhe a Taumância:	took: Thaumanciì
 2	18	158	275	prohibiu-me	proibiu-me	Antes que volte, proibiu-me a guerra:	took: prohibiu-me
+7	18	179	275	à	á	Ei-lo ante o fosso, obediente à madre,	both programs read a grave accent here
 2	18	183	275	iuba	luba	Como o clangor da tuba, em duro cerco	took: tuba
 2	18	184	275	exiciass	exiciaes	De hostes exiciais, o alarma soa,	took: exiciaes
 1	18	200	275	pugna'	pugna'	O fido sócio que enviara à pugna,	all read this; misread, or the spelling of 1874?
+7	18	211	275	à	á	Ao passado e ao futuro, à mesma noite	both programs read a grave accent here
+7	18	231	276	à	á	A concordar-se, à noite nos munamos	both programs read a grave accent here
 2	18	251	276	cal - e	cal-ie	Ele outorgou-me Insano, cal-te e cessa;	took: cal-ie
 2	18	255	276	recçêa	recêa	Rondem, patrulhem. Quem receia e cuida	took: recêa
 2	18	317	277	incorxumptivel	incorrumotivel	À Vulcânea estrelada e incorruptível,	took: incorxumptivel
@@ -499,13 +571,16 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	18	360	278	Ladêammo	Ladeam-no	Ladeiam-no cuidosas. Tardo o passo,	took: Ladeam-no
 5	18	383	278	clle	clle	E honrosos dons prometem: nega-se ele,	both read this, but it looks wrong
 5	18	384	278	Patroelo	Patroclo	Mas no seu mesmo arnês manda a Patroclo	two programs against one
+7	18	385	278	às	ás	E os Mirmidões, que às portas Ceias pugnam	both programs read a grave accent here
 5	18	406	279	oria	oria	De orla alvíssima e triple, donde argênteo	both read this, but it looks wrong
 2	18	464	280	lhes	Lhes	Lhes verte um copo de suave baco;	took: Lhes
 2	18	499	280	cãos de balde	cas	Os vaqueiros seus cães debalde açulam;	took: cãos de balde
 2	18	513	281	Já	já	Rápida volve a roda, ou já desfilam:	took: já
 5	18	521	281	brunilo	brunilo	Grave brunido casco de áurea crista,	both read this, but it looks wrong
 2	19	22	284	dissolvidos membros lhe apodreçam	dissolvido meme te apete am	Os dissolvidos membros lhe apodreçam.”	took: dissolvidos membros lhe apodreçam
+7	19	44	285	,	.	Começa Aquiles: “Poderoso Atrida,	the programs read different signs
 1	19	50	285	Heiter	Heiter	Nem do ódio meu tenaz Heitor folgara:	all read this; misread, or the spelling of 1874?
+7	19	71	285	,	:	Naquele dia que roubei-te o prêmio,	the programs read different signs
 2	19	121	286	Llysses	Clysses	E o cauteloso Ulisses: “Bem que exímio	took: Clysses
 2	19	136	286	ajnntou	ajuntou	Teve em seu leito, ou se ajuntou com ela.	took: ajuntou
 1	19	139	286	uada	uada	Para nada omitir-se. De ora avante	all read this; misread, or the spelling of 1874?
@@ -514,12 +589,15 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	19	162	287	pages :		Para o pórtico os pés, de agudo bronze	took: nothing
 1	19	180	287	pompas	pompas	Nas popas se ficar! Num corpo, todos	all read this; misread, or the spelling of 1874?
 2	19	197	287	cncommenda	encommenda	Se encomenda ao Supremo. Respeitosos	took: cncommenda
+7	19	199	287	:	:	Ele o céu largo fita, e assim perora:	the programs read different signs
 1	19	228	288	maride	maride	Que gerou minha mãe; quando o marido	all read this; misread, or the spelling of 1874?
+7	19	243	288	Nes tor	Nestor	Nestor e Idomeneu, Fênix e Ulisses;	one word or two?
 2	19	254	288	Sceyro	scyro	Nem que em Ciro perdesse a prenda amada,	took: Sceyro
 2	19	262	288	EMA		Se inda respira, aguarda a cada passo	took: nothing
 2	19	285	289	. Ri-Se	Ri-se	Ri-se a terra, ao tropel freme a campanha.	took: Ri-se
 2	19	289	289	arnezáà :	arnezà	Às pernas afivela; o peito arnesa;	took: arnezà
 5	19	296	289	piscoço	piscoço	Dos amigos alonga em mar piscoso.	both read this, but it looks wrong
+7	19	312	289	:	;	Aos Peleios corcéis tremendo brada:	the programs read different signs
 2	19	315	289	A ANES S		Vosso auriga salvai no campo Graio:	took: nothing
 2	19	317	289	Xantho	xantho	Xanto a cabeça inclina, e esparsa a coma	took: Xantho
 1	20	2	294	Tencros	Tencros	Se armam na frota, e na colina os Teucros,	all read this; misread, or the spelling of 1874?
@@ -530,6 +608,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 1	20	140	296	combator	combator	Vens combater comigo, e imperar contas	all read this; misread, or the spelling of 1874?
 5	20	149	296	Lynesso	Lynesso	Até Lirnesso. Com Minerva e o Padre,	both read this, but it looks wrong
 1	20	162	297	Neireida	Neireida	Peleia e da pulcrícoma Nereida;	all read this; misread, or the spelling of 1874?
+7	20	166	297	Depueris	De pueris	De pueris bravatas satisfeitos.	one word or two?
 2	20	236	298	innocente	inocente	Por que inocente pagará por outros	took: innocente
 2	20	258	298	Muitas	muitas	Muitas filas de heróis, de carros muitas,	took: muitas
 2	20	278	299	ta i		Longe estais; barba a barba, arremessai-vos:	took: nothing
@@ -540,6 +619,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 1	20	319	299	derama	derama	Quebra ou derrama: o temerário tomba.	all read this; misread, or the spelling of 1874?
 2	20	323	299	Ennvsigeu	Ennsigeu	Que ante o Helicônio Enosigeu mancebos	took: Ennsigeu
 2	20	331	300	aursas	auroas	Onde encruzam do bálteo áureas fivelas	took: aureas
+7	20	363	300	in vocas	invocas	Que entre o márcio estampido invocas sempre.	one word or two?
 2	20	367	300	lançcêa	lancea	Nisto, a cerviz a Dríope lanceia.	took: lançcêa
 2	20	392	301	Arcithõôo	Arcithoo	De cima o arroja: ao fâmulo Arcitoo,	took: Arcithõôo
 1	21	49	305	Comsigo	Comsigo	Consigo o herói magnânimo se indigna:	all read this; misread, or the spelling of 1874?
@@ -566,19 +646,25 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	22	96	317	occultar	ocultar	Nada ocultar, e dividir ao meio	took: occultar
 2	22	99	318	sem	Sem	Sem mais dó nem resguardo, a mim sem armas,	took: Sem
 1	22	127	318	Tencras	Tencras	Cônjuges Teucras e engraçadas virgens	all read this; misread, or the spelling of 1874?
+7	22	146	318	à	á	Senhor do raio, à Parca já fadado	both programs read a grave accent here
 5	22	166	319	Apolio	Apolio	Evitara fatal, se ao lado Apolo	both read this, but it looks wrong
 1	22	193	319	Minerve	Minerve	Então Minerva: “Nossos pais augustos	all read this; misread, or the spelling of 1874?
 1	22	256	320	cimeia	cimeia	Pela cimeira derramou. Qual Vésper,	all read this; misread, or the spelling of 1874?
 5	22	345	322	cumnlou	cumnlou	Mormente a mim me cumulou de angústias:	both read this, but it looks wrong
+7	22	352	322	asmulheres	as mulheres	Gemente o chora o povo; entre as mulheres	one word or two?
 2	23	10	326	cireumdam	circumdam	Bigas circundam vezes três Patroclo,	took: circumdam
 1	23	16	326	Patrocolo	Patrocolo	“Salve, Patroclo, na Plutônia estância!	all read this; misread, or the spelling of 1874?
 1	23	17	326	Heide	Heide	Hei-de a palavra encher: Heitor em pasto	all read this; misread, or the spelling of 1874?
+7	23	69	327	murosdos	muros dos	Aos muros dos belígeros Troianos.	one word or two?
+7	23	80	327	À	Á	“A mim, dileto irmão, responde Aquiles,	both programs read a grave accent here
 2	23	118	328	O	o	A lenha empilham sobre. - O divo Aquiles	took: o
 5	23	127	328	desasttendeste	desasttendeste	Pois do ancião desatendeste as preces,	both read this, but it looks wrong
 1	23	130	328	Patrolo	Patrolo	Ao metê-lo nas mãos do seu Patroclo,	all read this; misread, or the spelling of 1874?
 1	23	133	328	Paras	Paras	Não dissesse a Agamêmnon: “Para choros	all read this; misread, or the spelling of 1874?
 5	23	142	328	Pelitles	Pelitles	Da gordura o Pelides unge-o todo	both read this, but it looks wrong
+7	23	173	329	:	.	Do Oceano e aos Etíopes retorno:	the programs read different signs
 1	23	178	329	Patrocolo	Patrocolo	Ante a qual a Patroclo os Dânaos gemem.”	all read this; misread, or the spelling of 1874?
+7	23	201	329	Faceis de conhecer, porque elle em meio «	Faceis de conhecer, porque elle em meio -	Fáceis de conhecer, porque ele em meio	changed by a rule, not yet seen by a person
 5	23	216	330	detem-nos	detem-nos	Feito o que, já voltavam; mas detém-os	both read this, but it looks wrong
 2	23	238	330	erinas ;		Os ungia e afagava as belas crinas;	took: erinas ;
 5	23	242	330	cavalios	cavalios	Os que em seus coches e cavalos fiam.”	both read this, but it looks wrong
@@ -587,6 +673,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 1	23	319	331	csche	csche	Ao coche as ventas protendidas bufam.	all read this; misread, or the spelling of 1874?
 2	23	327	331	Ristitue	Restitue	Restitui o chicote, alenta a biga:	took: Restitue
 1	23	356	332	sustos	sustos	Em susto Menelau: “Suspende, insano,	all read this; misread, or the spelling of 1874?
+7	23	394	333	às	ás	O Oiliades o argúi: “Falas às tontas,	both programs read a grave accent here
 2	23	395	333	TIdomenen	Idomenen	Idomeneu? Pela ampla arena as éguas	took: Idomeneu
 2	23	424	333	SEO :		Toma Estênelo a trípode e a cativa,	took: nothing
 1	23	436	333	larda	larda	O bote alcança; que era larga a biga,	all read this; misread, or the spelling of 1874?
@@ -605,9 +692,12 @@ kind	book	verse	image	tesseract	vision	typed text	why
 2	24	19	342	incumbem	incumben	Compadecendo-se, o Argicida incubem	took: incumbem
 2	24	81	343	CA	Ca	E o pai de homens e deuses: “Cá vieste,	took: CA
 1	24	147	344	exelso	exelso	De excelso teto, encerro de tesouros;	all read this; misread, or the spelling of 1874?
+7	24	155	344	às	ás	Sozinho ires às naus e ao cru verdugo	both programs read a grave accent here
+7	24	158	345	,	.	Sem dó, respeito ou fé, será contigo.	the programs read different signs
 2	24	163	345	fizado eu	figado	Do cruel, cujo fígado eu trincara	took: fizado eu
 5	24	200	345	priguiçosos	priguiçosos	E Polites belaz: “Sus, preguiçosos,	both read this, but it looks wrong
 5	24	247	346	Achillos	Achillos	Dá que benigno se apiade Aquiles;	both read this, but it looks wrong
+7	24	257	346	,	,	Do ruidoso vestíbulo, montado,	the programs read different signs
 5	24	304	347	gnardem	gnardem	Por ventura a estrangeiros, que tas guardem?	both read this, but it looks wrong
 1	24	399	349	veiho	veiho	Por teu bom pai, de um velho te apiades:	all read this; misread, or the spelling of 1874?
 5	24	438	349	consumos	consumos	A alma em luto perpétuo não consumas;	both read this, but it looks wrong
@@ -616,6 +706,7 @@ kind	book	verse	image	tesseract	vision	typed text	why
 5	24	518	351	enguio	enguio	Ora um bocado engulo a vez primeira,	both read this, but it looks wrong
 2	24	571	352	Se	se	Todos em nojo à entrada se apinhoam	took: se
 1	24	614	352	faesco	faesco	Mas fresco e belo estás, como a quem Febo	all read this; misread, or the spelling of 1874?
+7	24	617	352	,	.	“Heitor, ó meu cunhado e o mais querido,	the programs read different signs
 5	24	633	353	carroça	carroça	Ligam presto às carroças bois e mulos,	both read this, but it looks wrong
 5	24	638	353	Anrora	Aurora	E ateiam fogo. A dedirrósea Aurora	two programs against one
 2	24	651	353	lhes	Lhes	Lhes deu funéreo esplêndido convívio.	took: Lhes

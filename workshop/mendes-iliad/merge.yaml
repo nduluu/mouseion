@@ -25,17 +25,13 @@ old_spellings: [ufanêa, idades, conloiou, madrugou, acommettel-o, descança, sc
 # Settled in the chat, in front of the scan. 6.174 stays exactly as printed: "ouəgr", for "gerou".
 corrections:
   6.27: {text: "Teucro ao divo Etaon, a Ablero Antilocho;"}   # the » was a speck
-  2.47: {text: "«Socios, visão divina eu tive á noite;"}     # one «, two specks
-  2.644: {text: "Da alva serra Titane, Hyperia fonte,"}
-  9.25: {text: "«A tal delirio opponho-me, Agamemnon"}
-  16.159: {text: "Do Sol o deu cruissima Ilithya,"}
-  23.201: {text: "Faceis de conhecer, porque elle em meio"}
   # skipped in front of the scan, but the three programs agree:
   3.349: {text: "Quero a fabula ser das Tsucras damas,"}
   4.66: {text: "Ou da matança lenovar as scenas.»"}
   6.192: {text: "Coube-lhe um balteo fulgido e puniceo;"}
   9.202: {text: "Que, lenge das fecundas patria veigas,"}
 misprints: [2.676, 3.349, 4.66, 9.202]       # "frisoes", without the tilde: confirmed
+look_again: [2.47, 2.644, 9.25, 16.159, 23.201]   # stray quotation marks
 ask_again: [11.141, 16.496, 8.274]
 accents_fine: [2.112, "8.60", 11.354, 17.263, 21.81, 24.18, 24.45, 13.322, 13.518, 13.649, 3.121, 3.334]   # "mao" is mau, "eneas" is of bronze
 proof_pages: [67, 93, 217, 255]       # drawn at random, one from each quarter of the poem

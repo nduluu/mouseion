@@ -15,6 +15,23 @@ library/<first letter>/<author>/<work>/<folder>/
 `author.yaml` and `work.yaml` one and two levels up name the author and the
 work; their full records are in `data/`.
 
+## The first rule: as printed
+
+Mouseion preserves public domain editions **as they were printed**. Misprints,
+odd spellings, turned letters, lines set twice: all of it stays in the text. The
+so-called mistakes of an old edition are part of the history of the text and of
+how it was read, and later readers learn from them.
+
+- Never correct, modernise or tidy up the edition, not even an obvious slip.
+- A program may suggest; only a person who has looked at the printed page decides.
+- What we do correct are **our own** errors: places where our text differs from
+  the page.
+- Say it beside the text, not in it: known misprints are listed in the notes of
+  the card, with the word that was probably meant.
+- A text we take over from another project (Wikisource, Perseus, Project
+  Gutenberg …) may have been corrected or modernised there. Say so on its card,
+  and in its title if the spelling is modern.
+
 ## Writing a text file
 
 UTF-8, one file per book (`01.txt` is book 1). Copy the edition exactly: its

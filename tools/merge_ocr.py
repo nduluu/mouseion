@@ -279,6 +279,9 @@ def main(wid, proof=True):
             s = " ".join(res)
             s = re.sub(r"\s+([;:?!,.»)])", r"\1", s)
             s = re.sub(r"([«(])\s+", r"\1", s)
+            # Nothing is changed by a rule without a person looking at the page (library/README.md).
+            key = "%d.%d" % (b, i + 1)
+            ask = lambda w, o, why, b=b, i=i, p=p, r=r: doubts.append((7, b, i + 1, p, w, o, r, why))
             F = [fold(w) for w in R if isword(w)]
             W = tokens(s)
             for k in range(len(W) - 1):          # a word torn in two: linh gem
@@ -286,12 +289,14 @@ def main(wid, proof=True):
                 if isword(x) and isword(y) and {x.lower(), y.lower()} & look_at and fold(x + y) in F:
                     s = re.sub(r"(?<!\w)%s %s(?!\w)" % (re.escape(x), re.escape(y)), x + y, s, count=1)
                     stats["torn words joined"] += 1
+                    ask(x + " " + y, x + y, "one word or two?")
             for x in W:                          # two words stuck together: murosdos
                 for f, g in zip(F, F[1:]) if x.lower() in look_at else ():
                     cut = [c for c in range(1, len(x)) if fold(x[:c]) == f and fold(x[c:]) == g]
                     if cut:
                         s = s.replace(x, x[:cut[0]] + " " + x[cut[0]:], 1)
                         stats["stuck words parted"] += 1
+                        ask(x, x[:cut[0]] + " " + x[cut[0]:], "one word or two?")
                         break
             for w in dict.fromkeys(tokens(s)):
                 if w.lower() in look_at and w.lower() in (x.lower() for x in a3) :
@@ -299,6 +304,11 @@ def main(wid, proof=True):
                     misread3.append((b, i + 1, w, r))
                 elif w.lower() in look_at:
                     doubts.append((5, b, i + 1, p, w, w, r, "both read this, but it looks wrong"))
+            for w in dict.fromkeys(T):                 # both good readings saw a grave accent
+                if isword(w) and re.search("[àÀ]", w) and w in V:
+                    ask(w, re.sub("à", "á", w).replace("À", "Á"), "both programs read a grave accent here")
+            if key in [str(x) for x in cfg.get("look_again", [])]:
+                ask(lt, lv, "changed by a rule, not yet seen by a person")
             if cfg.get("accent_on_a") == "acute":
                 # Settled in front of the scan: this book prints á, ás; the capital is A'.
                 s = re.sub(r"[àá]*à[àáã]*", "á", s)
@@ -309,6 +319,7 @@ def main(wid, proof=True):
                 a = m.group(0)
                 if a in ("...", "....") or len(set(a)) == 1:
                     return a if len(a) > 2 else a[0]
+                ask(a[0], a[-1], "the programs read different signs")
                 return next((c for c in a if c in r[-3:]), a[0])
             s = re.sub(r"[.,;:]{2,}", one_sign, s)
             key = "%d.%d" % (b, i + 1)
